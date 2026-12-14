@@ -1,8 +1,0 @@
-export const sponsorWxName = 'sponsorWx'
-export const donorsName = 'donors'
-export const deriveWikiName = 'deriveWiki'
-export const deriveRailchessName = 'deriveRailchess'
-export const deriveMetroShuttleName = 'deriveMetroShuttle'
-export const forkAarcName = 'forkAarc'
-export const decouplingUpstreamAlertName = 'decouplingUpstreamAlert'
-export const clientDownloadName = 'clientDownload'

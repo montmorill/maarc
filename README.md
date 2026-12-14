@@ -7,11 +7,11 @@ Advanced Abstract Route Canvas
 
 ## ⚠重大架构调整⚠
 
-本项目于`2026/9/3`发生了重大架构调整，原`aarc`目录被**拆分**为`aarc-core`和`aarc-web`。Fork 项目如果需要同步更新，详情请查看 https://aarc.jowei19.com/#/decoupling-upstream-alert
+本项目于`2026/9/3`发生了重大架构调整，原`maarc`目录被**拆分**为`maarc-core`和`maarc-web`。Fork 项目如果需要同步更新，详情请查看 https://aarc.jowei19.com/#/decoupling-upstream-alert
 
-aarc 核心部分已分离，可自由移植到各种外围实现，例如 electron 或 tauri，或接入自己设计的保存/权限控制/分享/评论功能。
+maarc 核心部分已分离，可自由移植到各种外围实现，例如 electron 或 tauri，或接入自己设计的保存/权限控制/分享/评论功能。
 
-外围实现适配指南：`aarc-core\README.md`
+外围实现适配指南：`maarc-core\README.md`
 
 ## 使用地址
 http://aarc.jowei19.com
@@ -41,7 +41,7 @@ http://aarc.jowei19.com
 
 ## 开发和部署
 ### 前提条件
-1. （必需）[Bun](https://bun.sh/) 尽可能新版，用于运行后端 `aarc-server`
+1. （必需）[Bun](https://bun.sh/) 尽可能新版，用于运行后端 `maarc-server`
 2. （必需）[node客户端](https://nodejs.org/en) 尽可能新版，并确认命令行中有npm命令可用（以及 `pnpm`）
 3. [git客户端](https://git-scm.com/downloads) 用来下载代码和提交更新
 4. [visual studio code](https://code.visualstudio.com/download) 用来编辑代码
@@ -52,12 +52,12 @@ http://aarc.jowei19.com
 
 1. 下载代码文件  
     - 如果使用git，在命令行中输入`git clone 【本仓库链接】`
-2. 进入前端目录(`/aarc-web`)，按照该目录下的`README.md`文件进行操作，编译前端代码
+2. 进入前端目录(`/maarc-web`)，按照该目录下的`README.md`文件进行操作，编译前端代码
     - 编译完成后，会自动输出到后端的`wwwroot`目录下
-3. 启动后端服务（在 `aarc-server` 目录运行 `bun run src/index.ts`，默认端口 5250；数据库表会在首次启动时自动创建于 `aarc-server/Data/SqliteFiles/aarc.db`）
-4. 修改配置（`aarc-server/appsettings.json`）
+3. 启动后端服务（在 `maarc-server` 目录运行 `bun run src/index.ts`，默认端口 5250；数据库表会在首次启动时自动创建于 `maarc-server/Data/SqliteFiles/aarc.db`）
+4. 修改配置（`maarc-server/appsettings.json`）
     - 如果需要保存配置到git，直接修改（注意其中“必须修改”的部分）
-    - 如果不想保存配置到git，可新建 `aarc-server/appsettingsLocal.json`（git忽略，与 `appsettings.json` 深度合并）
+    - 如果不想保存配置到git，可新建 `maarc-server/appsettingsLocal.json`（git忽略，与 `appsettings.json` 深度合并）
 5. 开发
 
 ### 部署步骤（linux 服务器）
@@ -65,20 +65,20 @@ http://aarc.jowei19.com
 2. 克隆代码到服务器
     ```bash
     git clone 【本仓库链接】
-    cd aarc
+    cd maarc
     ```
 3. 构建镜像
     ```bash
-    docker build -t aarc .
+    docker build -t maarc .
     ```
 4. 启动容器（示例：映射到主机的 8080 端口）
     ```bash
     docker run -d \
-        --name aarc \
+        --name maarc \
         -p 8080:8080 \
         -v $(pwd)/data:/app/Data \
         --restart unless-stopped \
-        aarc
+        maarc
     ```
    - `-v $(pwd)/data:/app/Data`：将数据库等数据持久化到主机目录（自行选择合适的位置）
    - 首次启动时数据库表会自动创建，无需手动执行迁移
