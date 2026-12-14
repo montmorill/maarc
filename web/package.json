@@ -1,0 +1,60 @@
+{
+  "name": "@maarc/web",
+  "private": "true",
+  "version": "0.0.0",
+  "type": "module",
+  "author": {
+    "name": "Au"
+  },
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=11"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev-host": "vite --host",
+    "prebuild": "node scripts/copy-license.mjs",
+    "build": "node scripts/analyze-deps.mjs && tsx scripts/build.ts",
+    "build-here": "node scripts/analyze-deps.mjs && tsx scripts/build.ts --here",
+    "type-check": "tsx scripts/build.ts --check-only",
+    "toggleEnvLocal": "tsx env/toggleLocalEnvFile.ts",
+    "gitInfoGen": "tsx src/utils/gitInfo/gitInfoGen.ts",
+    "syncClientArtifacts": "node scripts/sync-client-artifacts.mjs",
+    "colorSetsGen": "tsx src/data/palette/colorSetsGen.ts",
+    "test": "pnpm --filter @maarc/core test",
+    "test:run": "pnpm --filter @maarc/core test:run"
+  },
+  "dependencies": {
+    "@anilkumarthakur/vue3-json-viewer": "^0.6.0",
+    "@aurouscia/au-color-picker": "^2.2.0",
+    "@aurouscia/image-compress": "0.2.0",
+    "@aurouscia/keyboard-shortcut": "^3.0.0",
+    "@aurouscia/vite-app-version": "^1.1.0",
+    "@elysiajs/eden": "^1.4.9",
+    "@maarc/core": "workspace:*",
+    "@maarc/server": "workspace:*",
+    "axios": "^1.20.0",
+    "color-convert": "3.1.3",
+    "copy-to-clipboard": "^4.0.2",
+    "js-file-download": "^0.4.12",
+    "lz-string": "^1.5.0",
+    "pinia": "^4.0.3",
+    "pinia-plugin-persistedstate": "^4.7.1",
+    "rfdc": "^1.4.1",
+    "vue": "^3.5.42",
+    "vue-router": "^5.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.1",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "archiver": "^8.0.0",
+    "execa": "^9.6.1",
+    "sass": "^1.103.1",
+    "tsx": "^4.23.13",
+    "typescript": "^6.0.3",
+    "vite": "^8.2.2",
+    "vite-plugin-full-reload": "^1.2.0",
+    "vue-tsc": "^3.3.11"
+  }
+}

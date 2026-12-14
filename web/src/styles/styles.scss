@@ -1,0 +1,96 @@
+@use '@maarc/core/styles/global.scss';
+@use './itemIntro.scss';
+@use './saveList.scss';
+
+html, body{
+    touch-action: pan-y pan-x;   /* 允许滑动，但禁止 pinch-zoom */
+}
+body{
+    background-color: white;
+}
+
+h1.h1WithBtns{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 20px;
+    row-gap: 10px;
+    label{
+        letter-spacing: normal;
+    }
+    div{
+        display: flex;
+        align-items: center;
+        button{
+            font-size: 18px;
+        }
+        button.lite{
+            font-size: 14px;
+        }
+        input{
+            font-size: 18px;
+        }
+    }
+    div.searchControl{
+        input{
+            width: 130px;
+        }
+    }
+    @media screen and (max-width:500px) {
+        div.searchControl{
+            flex-grow: 1;
+            flex-direction: column;
+            align-items: flex-end;
+        }   
+    }
+}
+.sidebar h1{
+    text-align: center;
+    padding: 0px 0px 4px;
+    margin: 6px 0px 4px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: none;
+}
+
+table.index tr:hover td{
+    background-color: #ddd;
+}
+table.index td{
+    min-width: 80px;
+}
+table tr.noBg td{
+    background:none;
+}
+.wideTableContainer{
+    overflow-x: scroll;
+}
+
+button.queryAdjust{
+    border: none;
+    background: none;
+    color:white;
+    margin: 0px;
+}
+
+hr{
+    margin: 20px 0px 20px 0px;
+    color: #ccc;
+}
+.dangerZone{
+    background-color: rgb(255, 219, 225);
+    border-radius: 10px;
+    border: 2px solid white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px;
+    padding: 10px;
+    gap: 8px;
+}
+.mediumNoteVital{
+    color: red;
+    font-size: 14px;
+}

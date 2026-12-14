@@ -8,7 +8,7 @@ importers:
 
   .: {}
 
-  maarc-core:
+  core:
     dependencies:
       '@aurouscia/au-color-picker':
         specifier: ^2.2.0
@@ -87,7 +87,7 @@ importers:
         specifier: ^3.3.11
         version: 3.3.11(typescript@6.0.3)
 
-  maarc-server:
+  server:
     dependencies:
       '@elysiajs/cors':
         specifier: ^1.4.0
@@ -127,74 +127,7 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
-  maarc-tauri:
-    dependencies:
-      '@aurouscia/au-color-picker':
-        specifier: ^2.2.0
-        version: 2.2.0(vue@3.5.42(typescript@6.0.3))
-      '@tauri-apps/api':
-        specifier: ^2.11.1
-        version: 2.12.0
-      '@tauri-apps/plugin-dialog':
-        specifier: ^2.7.3
-        version: 2.7.3
-      '@tauri-apps/plugin-fs':
-        specifier: ^2.5.2
-        version: 2.5.2
-      '@tauri-apps/plugin-opener':
-        specifier: ^2.4.3
-        version: 2.6.0
-      fflate:
-        specifier: ^0.8.3
-        version: 0.8.3
-      maarc-core:
-        specifier: workspace:*
-        version: link:../maarc-core
-      pinia:
-        specifier: ^4.0.3
-        version: 4.0.3(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.42(typescript@6.0.3))
-      pinia-plugin-persistedstate:
-        specifier: ^4.7.1
-        version: 4.7.1(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.42(typescript@6.0.3)))
-      tauri-plugin-android-fs-api:
-        specifier: 29.0.0
-        version: 29.0.0
-      vue:
-        specifier: ^3.5.42
-        version: 3.5.42(typescript@6.0.3)
-    devDependencies:
-      '@tauri-apps/cli':
-        specifier: ^2.11.4
-        version: 2.11.4
-      '@types/node':
-        specifier: ^25.6.0
-        version: 25.6.0
-      '@vitejs/plugin-vue':
-        specifier: ^6.0.6
-        version: 6.0.8(vite@7.3.1(@types/node@25.6.0)(lightningcss@1.33.0)(sass@1.103.1)(tsx@4.23.13))(vue@3.5.42(typescript@6.0.3))
-      png2icons:
-        specifier: ^2.0.1
-        version: 2.0.1
-      sass:
-        specifier: ^1.99.0
-        version: 1.103.1
-      sharp:
-        specifier: ^0.35.4
-        version: 0.35.4(@types/node@25.6.0)
-      typescript:
-        specifier: ^6.0.3
-        version: 6.0.3
-      vite:
-        specifier: ^7.3.1
-        version: 7.3.1(@types/node@25.6.0)(lightningcss@1.33.0)(sass@1.103.1)(tsx@4.23.13)
-      vite-plugin-full-reload:
-        specifier: ^1.2.0
-        version: 1.2.0
-      vue-tsc:
-        specifier: ^3.2.7
-        version: 3.3.11(typescript@6.0.3)
-
-  maarc-web:
+  web:
     dependencies:
       '@anilkumarthakur/vue3-json-viewer':
         specifier: ^0.6.0
@@ -214,6 +147,12 @@ importers:
       '@elysiajs/eden':
         specifier: ^1.4.9
         version: 1.4.9(elysia@1.4.32(@sinclair/typebox@0.34.52)(@types/bun@1.4.5)(exact-mirror@0.2.9(@sinclair/typebox@0.34.52))(file-type@22.3.0)(openapi-types@12.1.3)(typescript@6.0.3))
+      '@maarc/core':
+        specifier: workspace:*
+        version: link:../core
+      '@maarc/server':
+        specifier: workspace:*
+        version: link:../server
       axios:
         specifier: ^1.20.0
         version: 1.20.0
@@ -229,12 +168,6 @@ importers:
       lz-string:
         specifier: ^1.5.0
         version: 1.5.0
-      maarc-core:
-        specifier: workspace:*
-        version: link:../maarc-core
-      maarc-server:
-        specifier: workspace:*
-        version: link:../maarc-server
       pinia:
         specifier: ^4.0.3
         version: 4.0.3(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.42(typescript@6.0.3))
@@ -280,6 +213,73 @@ importers:
         version: 1.2.0
       vue-tsc:
         specifier: ^3.3.11
+        version: 3.3.11(typescript@6.0.3)
+
+  tauri:
+    dependencies:
+      '@aurouscia/au-color-picker':
+        specifier: ^2.2.0
+        version: 2.2.0(vue@3.5.42(typescript@6.0.3))
+      '@maarc/core':
+        specifier: workspace:*
+        version: link:../core
+      '@tauri-apps/api':
+        specifier: ^2.11.1
+        version: 2.12.0
+      '@tauri-apps/plugin-dialog':
+        specifier: ^2.7.3
+        version: 2.7.3
+      '@tauri-apps/plugin-fs':
+        specifier: ^2.5.2
+        version: 2.5.2
+      '@tauri-apps/plugin-opener':
+        specifier: ^2.4.3
+        version: 2.6.0
+      fflate:
+        specifier: ^0.8.3
+        version: 0.8.3
+      pinia:
+        specifier: ^4.0.3
+        version: 4.0.3(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.42(typescript@6.0.3))
+      pinia-plugin-persistedstate:
+        specifier: ^4.7.1
+        version: 4.7.1(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.42(typescript@6.0.3)))
+      tauri-plugin-android-fs-api:
+        specifier: 29.0.0
+        version: 29.0.0
+      vue:
+        specifier: ^3.5.42
+        version: 3.5.42(typescript@6.0.3)
+    devDependencies:
+      '@tauri-apps/cli':
+        specifier: ^2.11.4
+        version: 2.11.4
+      '@types/node':
+        specifier: ^25.6.0
+        version: 25.6.0
+      '@vitejs/plugin-vue':
+        specifier: ^6.0.6
+        version: 6.0.8(vite@7.3.1(@types/node@25.6.0)(lightningcss@1.33.0)(sass@1.103.1)(tsx@4.23.13))(vue@3.5.42(typescript@6.0.3))
+      png2icons:
+        specifier: ^2.0.1
+        version: 2.0.1
+      sass:
+        specifier: ^1.99.0
+        version: 1.103.1
+      sharp:
+        specifier: ^0.35.4
+        version: 0.35.4(@types/node@25.6.0)
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vite:
+        specifier: ^7.3.1
+        version: 7.3.1(@types/node@25.6.0)(lightningcss@1.33.0)(sass@1.103.1)(tsx@4.23.13)
+      vite-plugin-full-reload:
+        specifier: ^1.2.0
+        version: 1.2.0
+      vue-tsc:
+        specifier: ^3.2.7
         version: 3.3.11(typescript@6.0.3)
 
 packages:

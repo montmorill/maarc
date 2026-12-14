@@ -371,8 +371,8 @@ FodyWeavers.xsd
 /temp
 /temp-build
 # Bun 后端本地数据与前端构建产物
-maarc-server/Data/
-maarc-server/wwwroot/
+server/Data/
+server/wwwroot/
 
 # 后端本地配置
-maarc-server/appsettingsLocal.json
+server/appsettingsLocal.json

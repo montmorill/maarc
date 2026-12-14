@@ -1,8 +1,8 @@
 packages:
-  - 'maarc-web'
-  - 'maarc-core'
-  - 'maarc-tauri'
-  - 'maarc-server'
+  - 'server'
+  - 'core'
+  - 'web'
+  - 'tauri'
 
 allowBuilds:
   "@parcel/watcher": true
