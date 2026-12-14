@@ -1,4 +1,4 @@
-// 从 aarc-tauri 的构建产物目录复制产物到 AARC.WebApi/Data/ClientApp 供 WebApi 下发：
+// 从 aarc-tauri 的构建产物目录复制产物到 aarc-server/Data/ClientApp 供服务端下发：
 // - exe/msi 压缩为 zip（zipName 指定包内文件名），apk 原样复制
 // - 并写出元数据 json clientArtifacts.json（更新时间、git提交ID、文件大小、sha256，
 //   均为实际下发文件的值；产物本体的哈希另记 srcSha256 供幂等判断）
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url'
 
 const webDir = join(dirname(fileURLToPath(import.meta.url)), '..')
 const repoRoot = join(webDir, '..')
-const clientAppDir = join(repoRoot, 'AARC.WebApi', 'Data', 'ClientApp')
+const clientAppDir = join(repoRoot, 'aarc-server', 'Data', 'ClientApp')
 const jsonPath = join(clientAppDir, 'clientArtifacts.json')
 
 const artifacts = [

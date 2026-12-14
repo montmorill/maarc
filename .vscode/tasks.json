@@ -2,40 +2,25 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "build",
-            "command": "dotnet",
-            "type": "process",
-            "args": [
-                "build",
-                "${workspaceFolder}/AARC.WebApi/AARC.WebApi.csproj",
-                "/property:GenerateFullPaths=true",
-                "/consoleloggerparameters:NoSummary;ForceNoAlign"
-            ],
-            "problemMatcher": "$msCompile"
+            "label": "server dev",
+            "type": "shell",
+            "command": "bun run dev",
+            "options": { "cwd": "${workspaceFolder}/aarc-server" },
+            "problemMatcher": []
         },
         {
-            "label": "publish",
-            "command": "dotnet",
-            "type": "process",
-            "args": [
-                "publish",
-                "${workspaceFolder}/AARC.WebApi/AARC.WebApi.csproj",
-                "/property:GenerateFullPaths=true",
-                "/consoleloggerparameters:NoSummary;ForceNoAlign"
-            ],
-            "problemMatcher": "$msCompile"
+            "label": "type-check server",
+            "type": "shell",
+            "command": "bunx tsc --noEmit",
+            "options": { "cwd": "${workspaceFolder}/aarc-server" },
+            "problemMatcher": "$tsc"
         },
         {
-            "label": "watch",
-            "command": "dotnet",
-            "type": "process",
-            "args": [
-                "watch",
-                "run",
-                "--project",
-                "${workspaceFolder}/AARC.WebApi/AARC.WebApi.csproj"
-            ],
-            "problemMatcher": "$msCompile"
+            "label": "type-check web",
+            "type": "shell",
+            "command": "pnpm --filter aarc-web type-check",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
         }
     ]
 }

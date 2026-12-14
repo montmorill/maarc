@@ -46,7 +46,7 @@ onMounted(()=>window.setTimeout(()=>{show.value = true}, 10))
             <div class="feature">
                 <span class="feature-icon">🐳/🪟</span>
                 <h3 class="feature-title">跨平台后端</h3>
-                <p class="feature-text">提供 Dockerfile，支持在 Linux 或 Windows 部署，稍加修改即可<a href="https://learn.microsoft.com/zh-cn/ef/core/providers/?tabs=dotnet-core-cli">适配任意主流数据库</a></p>
+                <p class="feature-text">提供 Dockerfile，支持在 Linux 或 Windows 部署，使用 Bun + Elysia + Drizzle，可切换数据库适配</p>
             </div>
             <div class="feature">
                 <span class="feature-icon">🔄</span>

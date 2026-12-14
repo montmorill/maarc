@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { UserFileDto, UserFavoriteType, UserFileType } from '@/app/com/apiGenerated';
+import { UserFileDto, UserFavoriteType, UserFileType } from '@/app/com/apiTypes';
 import { useApiStore } from '@/app/com/apiStore';
 import { useUniqueComponentsStore } from 'aarc-core/app/globalStores/uniqueComponents';
 import SideBar from 'aarc-core/components/common/SideBar.vue';
@@ -14,7 +14,7 @@ const sidebar = ref<InstanceType<typeof SideBar>>()
 const search = ref('')
 const files = ref<UserFileDto[]>()
 const loading = ref(false)
-const urlBase = import.meta.env.VITE_ApiUrlBase
+const urlBase = import.meta.env.VITE_ApiUrlBase ?? ''
 
 // core 打开收藏夹时传入的过滤类型（fileType 字符串 → 后端枚举）
 const fileTypeFilter = computed<UserFileType | undefined>(() => {
@@ -93,7 +93,7 @@ defineExpose({ open })
         <div v-else class="file-list">
             <div v-if="files?.length === 0" class="empty-state">暂无收藏的资源</div>
             <div v-for="file in files" :key="file.id" class="file-item">
-                <img class="file-thumb" :src="urlBase + file.urlThumb" :alt="file.displayName" />
+                <img class="file-thumb" :src="urlBase + (file.urlThumb || '')" :alt="file.displayName" />
                 <span class="file-name" :title="file.displayName">{{ file.displayName || '未命名文件' }}</span>
                 <button class="lite confirm" @click="select(file)">取用</button>
             </div>

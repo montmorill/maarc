@@ -4,7 +4,7 @@ import { useKickedFromCanvasStore } from '@/app/globalStores/kickedFromCanvas'
 import { useUserInfoStore } from '@/app/globalStores/userInfo'
 import { useApiStore } from '@/app/com/apiStore'
 import { useUniqueComponentsStore } from 'aarc-core/app/globalStores/uniqueComponents'
-import { UserType } from '@/app/com/apiGenerated'
+import { UserType } from '@/app/com/apiTypes'
 import { guideInfo } from 'aarc-core/app/guideInfo'
 import { useChatMsgsReadStore } from '@/app/globalStores/chatMsgsReadStore'
 import SideBar from 'aarc-core/components/common/SideBar.vue'
@@ -18,7 +18,7 @@ import {
     SECOND_MS
 } from './consts'
 import { computed, nextTick, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue'
-import { HubConnectionState } from '@microsoft/signalr'
+import { HubConnectionState } from '@/app/com/wsHubConnection'
 import Notice from 'aarc-core/components/common/Notice.vue'
 import Prompt from 'aarc-core/components/common/Prompt.vue'
 

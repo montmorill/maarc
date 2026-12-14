@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue';
 import Prompt from 'aarc-core/components/common/Prompt.vue';
 import { useApiStore } from '@/app/com/apiStore';
-import { UserFavoriteType, GroupWithStatus } from '@/app/com/apiGenerated';
+import { UserFavoriteType, GroupWithStatus } from '@/app/com/apiTypes';
 import gearIcon from '@/assets/ui/gear.svg';
 
 const props = defineProps<{

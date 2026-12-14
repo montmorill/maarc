@@ -370,3 +370,9 @@ FodyWeavers.xsd
 
 /temp
 /temp-build
+# Bun 后端本地数据与前端构建产物
+aarc-server/Data/
+aarc-server/wwwroot/
+
+# 后端本地配置
+aarc-server/appsettingsLocal.json

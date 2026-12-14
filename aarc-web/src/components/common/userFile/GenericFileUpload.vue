@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import { UserFileType } from '@/app/com/apiGenerated';
+import { UserFileType } from '@/app/com/apiTypes';
 import { uploadUserFileGuarded } from '@/app/com/userFileUploadGuard';
 import { useUniqueComponentsStore } from 'aarc-core/app/globalStores/uniqueComponents';
 import { dataSizeStr } from '@/utils/fileUtils/dataSizeStr';

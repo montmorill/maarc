@@ -2,7 +2,7 @@ import { defineStore } from "pinia"
 import { useApiStore } from "../com/apiStore"
 import { computed, ref } from "vue"
 import { timestampMS } from "aarc-core/utils/timeUtils/timestamp"
-import { HttpUserInfo, UserType } from "../com/apiGenerated"
+import { HttpUserInfo, UserType } from "../com/apiTypes"
 
 
 export const useUserInfoStore = defineStore('userInfo', ()=>{

@@ -1,4 +1,4 @@
-import { UserType } from "@/app/com/apiGenerated"
+import { UserType } from "@/app/com/apiTypes"
 
 export function userTypeReadable(t?:UserType){
     if(t===UserType.Admin)

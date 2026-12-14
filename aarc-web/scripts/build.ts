@@ -1,5 +1,4 @@
 import { execa, Options as ExecaOptions } from 'execa'
-import fs from 'fs'
 
 build()
 
@@ -20,6 +19,5 @@ async function build(){
     }
     const gitInfoGen = execa('npx', ['tsx', './src/utils/gitInfo/gitInfoGen.ts', '--silence'], {...execaOptions})
     const viteBuild = execa("npx", ["vite", "build", ...viteBuildArgs], {...execaOptions})
-    fs.copyFileSync('./src/app/com/apiGenerated.ts', './public/apiGenerated.ts')
     await Promise.all([gitInfoGen, vueTsc, viteBuild])
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { UserFavoriteType } from '@/app/com/apiGenerated';
+import { UserFavoriteType } from '@/app/com/apiTypes';
 import iconStarSolid from '@/assets/ui/starSolid.svg';
 import iconStarHollow from '@/assets/ui/starHollow.svg';
 import UserFavoriteGroupPrompt from './UserFavoriteGroupPrompt.vue';

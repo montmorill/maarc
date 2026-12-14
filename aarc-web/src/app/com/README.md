@@ -1,3 +1,4 @@
 # 注意
-此处的`apiGenerated.ts`文件是由后端自动生成的，不要手动修改。  
-生成方法见前端根目录的`README.md`文件。
+此目录的 API 客户端基于 Eden Treaty：`apiStore.ts` 通过 `treaty<App>()` 直接引用 `aarc-server` 导出的 `App` 类型，
+类型定义与枚举位于 `apiTypes.ts`（由后端 DTO 手动对齐维护），实时通信客户端位于 `wsHubConnection.ts`。
+修改后端 DTO 时需要同步检查 `apiTypes.ts` 与 `apiShapesAssert.ts` 的编译期断言。

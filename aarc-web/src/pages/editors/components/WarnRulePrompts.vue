@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SaveDto } from '@/app/com/apiGenerated';
+import { SaveDto } from '@/app/com/apiTypes';
 import { useSaveListLocalConfigStore } from '@/app/localConfig/saveListLocalConfig';
 import iconWarn from '@/assets/ui/warn.svg';
 import Prompt from 'aarc-core/components/common/Prompt.vue'

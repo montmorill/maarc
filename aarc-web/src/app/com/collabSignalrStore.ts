@@ -1,9 +1,9 @@
 import { defineStore } from "pinia"
-import { HubConnectionBuilder, HubConnection, HubConnectionState, LogLevel } from "@microsoft/signalr"
+import { HubConnectionBuilder, HubConnection, HubConnectionState, LogLevel } from "./wsHubConnection"
 import { compressToBase64, decompressFromBase64 } from "lz-string"
 import { useApiStore } from "./apiStore"
 import { useUserInfoStore } from "../globalStores/userInfo"
-import { ApiException } from "./apiGenerated"
+import { ApiException } from "./apiTypes"
 import {
     CollabMemberInfo, CollabOpMsg, CollabSnapshotInfo, CollabTransport,
     CollabTransportHandlers, JoinCollabRoomInfo, SyncCollabOpsInfo,

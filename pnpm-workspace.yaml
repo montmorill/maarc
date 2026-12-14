@@ -2,6 +2,7 @@ packages:
   - 'aarc-web'
   - 'aarc-core'
   - 'aarc-tauri'
+  - 'aarc-server'
 
 allowBuilds:
   "@parcel/watcher": true

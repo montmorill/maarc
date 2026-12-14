@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SaveDto } from '@/app/com/apiGenerated';
+import { SaveDto } from '@/app/com/apiTypes';
 import { useApiStore } from '@/app/com/apiStore';
 import { onMounted, ref, computed } from 'vue';
 import Loading from '@/components/common/Loading.vue';

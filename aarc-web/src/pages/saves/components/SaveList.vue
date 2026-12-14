@@ -9,10 +9,10 @@ import fileDownload from 'js-file-download';
 import Loading from '@/components/common/Loading.vue';
 import { Save, saveLineCount, saveStaCount } from 'aarc-core/models/save';
 import defaultMini from '@/assets/defaultMini.svg'
-import { SaveDto, SaveFolderDto } from '@/app/com/apiGenerated';
+import { SaveDto, SaveFolderDto } from '@/app/com/apiTypes';
 import { WithIntroShow } from '@/utils/type/WithIntroShow';
 import AuthGrantEdit from '../../components/AuthGrantEdit.vue';
-import { AuthGrantOn, AuthGrantTypeOfSave } from '@/app/com/apiGenerated';
+import { AuthGrantOn, AuthGrantTypeOfSave } from '@/app/com/apiTypes';
 import SwitchingTabs from 'aarc-core/components/common/SwitchingTabs.vue';
 import SaveAvatar from '../../components/SaveAvatar.vue';
 import { useSavesRoutesJump } from '../routes/routesJump';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SaveBackupInfo } from '@/app/com/apiGenerated';
+import { SaveBackupInfo } from '@/app/com/apiTypes';
 import { useApiStore } from '@/app/com/apiStore';
 import { fileSizeDisplay } from '@/utils/dataUtils/fileSizeDisplay';
 import { onMounted, ref } from 'vue';
@@ -24,7 +24,7 @@ async function download(fileName?:string) {
     if(!fileName) return
     const res = await api.save.downloadBackup(props.saveId, fileName)
     if(res){
-        fileDownload(res.data, fileName)
+        fileDownload(res, fileName)
     }
 }
 

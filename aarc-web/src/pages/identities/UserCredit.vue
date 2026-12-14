@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { UserDto } from '@/app/com/apiGenerated';
+import { UserDto } from '@/app/com/apiTypes';
 import { useApiStore } from '@/app/com/apiStore';
 import { onMounted, ref } from 'vue';
 import UserSelect from '../components/UserSelect.vue';

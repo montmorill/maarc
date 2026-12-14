@@ -2,7 +2,7 @@
 import { onMounted, ref, computed } from 'vue';
 
 import { useApiStore } from '@/app/com/apiStore';
-import { SaveDto, UserFavoriteType, GroupWithStatus } from '@/app/com/apiGenerated';
+import { SaveDto, UserFavoriteType, GroupWithStatus } from '@/app/com/apiTypes';
 import { useUserInfoStore } from '@/app/globalStores/userInfo';
 import { useRouter } from 'vue-router';
 import SaveList from './components/SaveList.vue';

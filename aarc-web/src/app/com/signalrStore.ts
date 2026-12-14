@@ -1,6 +1,6 @@
 import { defineStore } from "pinia"
 import { ref, computed } from "vue"
-import { HubConnectionBuilder, HubConnection, HubConnectionState, LogLevel } from "@microsoft/signalr"
+import { HubConnectionBuilder, HubConnection, HubConnectionState, LogLevel } from "./wsHubConnection"
 import { useApiStore } from "./apiStore"
 import { useUniqueComponentsStore } from "aarc-core/app/globalStores/uniqueComponents"
 

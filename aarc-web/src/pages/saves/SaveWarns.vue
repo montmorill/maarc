@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useApiStore } from '@/app/com/apiStore';
-import { SaveWarnDto } from '@/app/com/apiGenerated';
+import { SaveWarnDto } from '@/app/com/apiTypes';
 import { useUserInfoStore } from '@/app/globalStores/userInfo';
 import { useEditorsRoutesJump } from '@/pages/editors/routes/routesJump';
 import { useEnteredCanvasFromStore } from '@/app/globalStores/enteredCanvasFrom';

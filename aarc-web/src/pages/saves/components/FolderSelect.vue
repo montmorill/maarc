@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SaveFolderDto } from '@/app/com/apiGenerated';
+import { SaveFolderDto } from '@/app/com/apiTypes';
 import { useApiStore } from '@/app/com/apiStore';
 import Prompt from 'aarc-core/components/common/Prompt.vue';
 import { ref, computed, onMounted } from 'vue';

@@ -1,4 +1,4 @@
-import { UserFileType } from '@/app/com/apiGenerated';
+import { UserFileType } from '@/app/com/apiTypes';
 import { useApiStore } from '@/app/com/apiStore';
 import { useOverwriteConfirmStore } from '@/app/globalStores/overwriteConfirmStore';
 

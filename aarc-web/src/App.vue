@@ -8,7 +8,7 @@ import TopbarParent from './components/common/topbar/TopbarParent.vue';
 import Footer from './components/common/Footer.vue';
 import { onMounted, useTemplateRef } from 'vue';
 import { useApiStore } from './app/com/apiStore';
-import { UserFileType } from '@/app/com/apiGenerated';
+import { UserFileType } from '@/app/com/apiTypes';
 import { initCoreHostServices } from 'aarc-core/app/hostServices';
 import { initWebCollabTransport } from './app/com/collabSignalrStore';
 import { useRouter } from 'vue-router';

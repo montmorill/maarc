@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SaveDiffDto } from '@/app/com/apiGenerated';
+import { SaveDiffDto } from '@/app/com/apiTypes';
 import { useApiStore } from '@/app/com/apiStore';
 import { useUniqueComponentsStore } from 'aarc-core/app/globalStores/uniqueComponents';
 import { computed, onMounted, ref } from 'vue';

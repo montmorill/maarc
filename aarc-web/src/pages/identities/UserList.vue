@@ -7,7 +7,7 @@ import { useUserInfoStore } from '@/app/globalStores/userInfo';
 import { storeToRefs } from 'pinia';
 import { useSavesRoutesJump } from '../saves/routes/routesJump';
 import { useUserListLocalConfigStore } from '@/app/localConfig/userListLocalConfig';
-import { AuthGrantOn, AuthGrantTypeOfSave, AuthGrantTypeOfUserFile, UserDto, UserType } from '@/app/com/apiGenerated';
+import { AuthGrantOn, AuthGrantTypeOfSave, AuthGrantTypeOfUserFile, UserDto, UserType } from '@/app/com/apiTypes';
 import { useUniqueComponentsStore } from 'aarc-core/app/globalStores/uniqueComponents';
 import { WithIntroShow } from '@/utils/type/WithIntroShow';
 import { useIdentitiesRoutesJump } from './routes/routesJump';
@@ -70,7 +70,7 @@ function startEditing(u:UserDto){
     if(userInfo.value.id && userInfo.value.id == editingUser.value.id){
         // 如果是编辑自己
         api.user.myMaskedEmail().then(res=>{
-            myEmailMasked.value = res
+            myEmailMasked.value = res ?? undefined
         })
     }
 }

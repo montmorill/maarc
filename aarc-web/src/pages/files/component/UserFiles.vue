@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
-import { UserFileDto, UserFavoriteType, AuthGrantOn, AuthGrantTypeOfUserFile } from '@/app/com/apiGenerated';
+import { UserFileDto, UserFavoriteType, AuthGrantOn, AuthGrantTypeOfUserFile } from '@/app/com/apiTypes';
 import { useApiStore } from '@/app/com/apiStore';
 import { useUniqueComponentsStore } from 'aarc-core/app/globalStores/uniqueComponents';
 import UserFavoriteStar from '@/pages/components/UserFavoriteStar.vue';
@@ -24,7 +24,7 @@ const emit = defineEmits<{
 
 const api = useApiStore()
 const { showPop } = useUniqueComponentsStore()
-const urlBase = import.meta.env.VITE_ApiUrlBase
+const urlBase = import.meta.env.VITE_ApiUrlBase ?? ''
 
 const editSidebar = ref<InstanceType<typeof SideBar>>()
 const editingFile = ref<UserFileDto>()
@@ -87,7 +87,7 @@ function deleteFile() {
                     <span class="svg-icon">SVG</span>
                 </div>
                 <img v-else
-                  :src="urlBase + file.urlThumb" 
+                  :src="urlBase + (file.urlThumb || '')" 
                   :alt="file.displayName" 
                   class="preview-image" 
                   loading="lazy"

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref, onMounted, useTemplateRef, watch } from 'vue';
-import { UserFileDto, UserFileType } from '@/app/com/apiGenerated';
+import { UserFileDto, UserFileType } from '@/app/com/apiTypes';
 import { useApiStore } from '@/app/com/apiStore';
 import Loading from '@/components/common/Loading.vue';
 import UserFileUpload from '@/components/common/userFile/UserFileUpload.vue';

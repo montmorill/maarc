@@ -31,7 +31,7 @@ import { compressObjectToGzip } from '@/utils/dataUtils/compressObjectToGzip';
 import { useLoadedSave } from '@/models/stores/utils/loadedSave';
 import { setCurrentSaveIdRaw } from 'aarc-core/models/save/currentSaveId';
 import { decodeSaveId } from '@/utils/dataUtils/saveIdCodec';
-import { HttpUserInfo, SaveDto, SavePreflightStatus } from '@/app/com/apiGenerated';
+import { HttpUserInfo, SaveDto, SavePreflightStatus } from '@/app/com/apiTypes';
 import { useSavingDisabledWarningStore } from './components/savingDisabledWarningStore';
 import SavingDisabledWarning from './components/SavingDisabledWarning.vue';
 import { useSavesRoutesJump } from '../saves/routes/routesJump';

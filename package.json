@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "pnpm --filter aarc-web build"
+    "build": "pnpm --filter aarc-web build",
+    "dev:server": "bun --cwd aarc-server run dev",
+    "start:server": "bun --cwd aarc-server run start"
   }
 }

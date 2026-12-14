@@ -3,7 +3,7 @@ import { useApiStore } from '@/app/com/apiStore';
 import { computed, nextTick, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue';
 import type { CSSProperties } from 'vue';
 import { useSavesRoutesJump } from '../saves/routes/routesJump';
-import { SaveDto, UserFavoriteType } from '@/app/com/apiGenerated';
+import { SaveDto, UserFavoriteType } from '@/app/com/apiTypes';
 import SaveAvatar from './SaveAvatar.vue';
 import Loading from '@/components/common/Loading.vue';
 import { useSaveListLocalConfigStore } from '@/app/localConfig/saveListLocalConfig';

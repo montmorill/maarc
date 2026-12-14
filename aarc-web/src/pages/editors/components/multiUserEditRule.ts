@@ -1,4 +1,4 @@
-import type { SaveDto } from '@/app/com/apiGenerated'
+import type { SaveDto } from '@/app/com/apiTypes'
 
 /** 多人存档管理规定：进入开放他人编辑的存档时展示。
  * updated 变化后，即使曾勾选"不再显示本条"，也会再次弹出 */

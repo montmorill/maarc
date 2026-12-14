@@ -2,38 +2,33 @@
 
 ## 项目结构
 
-- `AARC.WebApi/`：ASP.NET Core 后端（解决方案入口 `AARC.slnx`）
-- `AARC.Collab/`：多人协作核心类库（房间管理器、DTO、`CollabException`，零外部依赖）；SignalR Hub 与快照 Controller 胶水层留在 `AARC.WebApi/Services/Collab/`
-- `AARC.Collab.Test/`：协作核心并发语义测试（xUnit）
-- `AARC.Diff/`、`AARC.Diff.Test/`：C# diff 类库及其测试
+- `aarc-server/`：Bun + Elysia 后端（Drizzle ORM + SQLite），前端通过 Eden Treaty 直接从其导出的 `App` 类型获得类型安全 API；内含 Diff 生成器（`src/diff/`）、多人协作房间管理器（`src/collab/`）、WebSocket RPC Hub（`src/ws/`，替代原 SignalR `/chat`、`/collab`）
 - `aarc-core/`：前端编辑器核心包（见下文"前端 workspace"）
 - `aarc-web/`：前端站点包（见下文"前端 workspace"），内含 `docs/decoupling/decoupling.md`（core/web 拆分方案与进度）
+- `aarc-tauri/`：编辑器最小 Tauri 宿主
 - `Dockerfile`：完整构建（前端 + 后端）
 
-## 启动 WebApi 服务
+## 启动后端服务
 
-如果需要用 CLI 启动 WebApi 服务，应该先查看 `AARC.WebApi/Properties/launchSettings.json`，使用其中的 **"http"** profile 的端口启动服务。
-
-当前 "http" profile 配置：
-- URL: `http://localhost:5250`
-- 环境变量: `ASPNETCORE_ENVIRONMENT=Development`
+后端位于 `aarc-server/`，采用 Bun + Elysia + Drizzle（SQLite），默认监听 `http://localhost:5250`（可用环境变量 `PORT`、`HOST` 覆盖）。配置文件为 `aarc-server/appsettings.json`，本地覆盖写入 `aarc-server/appsettingsLocal.json`（与内层同名配置深度合并）；数据目录相对当前工作目录（`Data/SqliteFiles`、`Data/Backups` 等）。
 
 启动命令示例：
 ```bash
-cd AARC.WebApi
-ASPNETCORE_ENVIRONMENT=Development dotnet run --urls "http://localhost:5250"
+cd aarc-server
+bun run src/index.ts          # 或 bun run dev（watch 模式）
 ```
+也可在根目录运行 `pnpm dev:server` / `pnpm start:server`。
 
-## 改动 cs 代码后
+OpenAPI/Swagger 文档由 `@elysiajs/swagger` 提供：Swagger UI 位于 `/swagger`，规范 JSON 位于 `/swagger/v1/swagger.json`。
 
-对 cs 文件或 csproj 文件进行任何改动后，运行 `dotnet build` 确保没有构建问题
+## 改动后端代码后
 
-输出到临时目录验证，该目录已 ignore，验证完成后无需清理：
+对 `aarc-server` 下的 ts 文件进行任何改动后，运行类型检查确保没有类型问题：
 ```bash
-dotnet build AARC.WebApi/AARC.WebApi.csproj -o temp-build
+pnpm --filter aarc-server type-check
 ```
 
-如果发生了 api 变动：需要运行`gen-ts-client.ps1`或`gen-ts-client.sh`，以重新生成ts客户端代码
+API 类型通过 Eden Treaty 由 `aarc-server` 导出的 `App` 类型自动推导，无需生成代码；但若修改了 DTO/枚举字段，需要同步维护 `aarc-web/src/app/com/apiTypes.ts`（`apiShapesAssert.ts` 有编译期断言）。
 
 ## 改动前端代码后
 
@@ -46,7 +41,7 @@ pnpm --filter aarc-core type-check   # 改动 aarc-core 后
 
 ## 前端 workspace
 
-前端位于 pnpm-workspace 中（根 `pnpm-workspace.yaml`），包含三个包：
+前端位于 pnpm-workspace 中（根 `pnpm-workspace.yaml`），包含三个前端包（后端 `aarc-server` 同样在 workspace 中以便 web 引用其类型）：
 - `aarc-core`：编辑器核心（Cvs/Menu 及其依赖闭包、单元测试），以源码经 `exports` 通配导出，内部 import 一律用 `aarc-core/` 自引用，不依赖 web 侧任何东西
 - `aarc-web`：站点（pages、router、API 层等），依赖 `aarc-core`（`workspace:*`）
 - `aarc-tauri`：编辑器的最小 Tauri 宿主（浏览器 dev 与 `pnpm --filter aarc-tauri tauri:dev` 均可运行编辑器并本地保存；尚未做 fs 化），依赖 `aarc-core`（`workspace:*`），功能清单与实现步骤见其 README

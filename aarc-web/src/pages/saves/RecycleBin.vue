@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, useTemplateRef } from 'vue';
 import { useApiStore } from '@/app/com/apiStore';
-import { SaveDto } from '@/app/com/apiGenerated';
+import { SaveDto } from '@/app/com/apiTypes';
 import { useUniqueComponentsStore } from 'aarc-core/app/globalStores/uniqueComponents';
 import defaultMini from '@/assets/defaultMini.svg';
 import SideBar from 'aarc-core/components/common/SideBar.vue';

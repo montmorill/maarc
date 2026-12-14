@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuthGrant, AuthGrantOn, AuthGrantTo, AuthGrantTypeOfSave, AuthGrantTypeOfUserFile, UserDtoSimple } from '@/app/com/apiGenerated';
+import { AuthGrant, AuthGrantOn, AuthGrantTo, AuthGrantTypeOfSave, AuthGrantTypeOfUserFile, UserDtoSimple } from '@/app/com/apiTypes';
 import { useApiStore } from '@/app/com/apiStore';
 import { useNameMapStore } from '@/app/globalStores/nameMap';
 import { useUniqueComponentsStore } from 'aarc-core/app/globalStores/uniqueComponents';

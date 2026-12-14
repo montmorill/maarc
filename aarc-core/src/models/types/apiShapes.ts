@@ -1,6 +1,6 @@
 /**
  * core 自有的宿主 API 形状声明。
- * 仅保留 core 实际需要读写的字段，是 web 侧 apiGenerated.ts（NSwag 生成）
+ * 仅保留 core 实际需要读写的字段，是 web 侧 app/com/apiTypes.ts（Eden 前端类型）
  * 同名类型的字段子集（投影）；兼容性由 TS 结构化类型在注入/接线点静态验证：
  * - interface：生成类型字段更多，可赋给此处的窄形状；若 core 用到的字段
  *   在后端 DTO 中被删改，App.vue 等注入点会编译报错

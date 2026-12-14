@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { UserFileType } from '@/app/com/apiGenerated';
+import { UserFileType } from '@/app/com/apiTypes';
 import ImageUpload from './ImageUpload.vue';
 import GenericFileUpload from './GenericFileUpload.vue';
 

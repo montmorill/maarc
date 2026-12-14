@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { UserDto, UserHistoryDto, UserHistoryType, UserType } from '@/app/com/apiGenerated';
+import { UserDto, UserHistoryDto, UserHistoryType, UserType } from '@/app/com/apiTypes';
 import { useApiStore } from '@/app/com/apiStore';
 import { useNameMapStore } from '@/app/globalStores/nameMap';
 import { computed, onMounted, ref, watch } from 'vue';

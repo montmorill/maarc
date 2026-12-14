@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, computed, useTemplateRef, nextTick, watch } from 'vue';
 import { useApiStore } from '@/app/com/apiStore';
-import { SaveFolderDto, SaveFolderPathItem, SaveDto } from '@/app/com/apiGenerated';
+import { SaveFolderDto, SaveFolderPathItem, SaveDto } from '@/app/com/apiTypes';
 import { useUniqueComponentsStore } from 'aarc-core/app/globalStores/uniqueComponents';
 import { useUserInfoStore } from '@/app/globalStores/userInfo';
 import { useRouter, useRoute } from 'vue-router';

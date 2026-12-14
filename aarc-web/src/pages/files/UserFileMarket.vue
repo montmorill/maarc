@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref, onMounted } from 'vue';
-import { UserFileDto } from '@/app/com/apiGenerated';
+import { UserFileDto } from '@/app/com/apiTypes';
 import { useApiStore } from '@/app/com/apiStore';
 import UserFiles from './component/UserFiles.vue';
 

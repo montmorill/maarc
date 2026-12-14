@@ -1,86 +1,49 @@
-# 阶段一：后端构建
-FROM mcr.azure.cn/dotnet/sdk:10.0 AS backend-build
-WORKDIR /src
-
-# 复制解决方案和项目文件
-COPY AARC.slnx .
-COPY AARC.Diff/AARC.Diff.csproj AARC.Diff/
-COPY AARC.Collab/AARC.Collab.csproj AARC.Collab/
-COPY AARC.WebApi/AARC.WebApi.csproj AARC.WebApi/
-
-# 还原依赖
-RUN dotnet restore AARC.WebApi/AARC.WebApi.csproj
-
-# 复制源码并构建
-COPY AARC.Diff/ AARC.Diff/
-COPY AARC.Collab/ AARC.Collab/
-COPY AARC.WebApi/ AARC.WebApi/
-RUN dotnet build AARC.WebApi/AARC.WebApi.csproj -c Release -o /app/build
-RUN dotnet publish AARC.WebApi/AARC.WebApi.csproj -c Release -o /app/publish
-
-# 阶段二：生成 API TypeScript 客户端
-FROM mcr.azure.cn/dotnet/sdk:10.0 AS api-gen
-WORKDIR /src
-
-# 安装 curl（用于测试服务就绪和发送请求）
-RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
-
-# 复制已发布的后端文件
-COPY --from=backend-build /app/publish ./publish
-COPY --from=backend-build /src/AARC.WebApi/appsettings.json ./publish/
-
-# 创建数据库目录（避免 sqlite 启动失败）
-RUN mkdir -p ./publish/Data/SqliteFiles
-
-# 复制并执行生成脚本（使用 --dll 模式，直接运行已发布的 DLL）
-COPY gen-ts-client.sh .
-RUN sed -i 's/\r$//' gen-ts-client.sh
-RUN chmod +x gen-ts-client.sh
-RUN ./gen-ts-client.sh --dll --here
-
-# 阶段三：前端构建
+# 阶段一：构建前端（类型检查需要引用 aarc-server 的 Eden 类型）
 FROM mcr.azure.cn/azurelinux/base/nodejs:24 AS frontend-build
 WORKDIR /web
 
-# 复制 workspace 配置与前端依赖文件
+# 复制 workspace 配置与各包依赖文件
 COPY pnpm-workspace.yaml .npmrc package.json pnpm-lock.yaml* ./
 COPY aarc-web/package.json aarc-web/
 COPY aarc-core/package.json aarc-core/
 COPY aarc-tauri/package.json aarc-tauri/
+COPY aarc-server/package.json aarc-server/
 
 # 安装 pnpm 并安装依赖
 RUN npm install -g pnpm --registry=https://registry.npmmirror.com
 RUN pnpm install --frozen-lockfile
 
-# 复制前端源码
+# 复制前端与服务端源码（服务端仅提供 Eden App 类型给 type-check 使用）
 COPY aarc-web/ aarc-web/
 COPY aarc-core/ aarc-core/
-
-# 复制生成的 API 客户端文件到前端源码目录
-COPY --from=api-gen /src/publish/apiGenerated.ts ./aarc-web/src/app/com/apiGenerated.ts
+COPY aarc-server/ aarc-server/
 
 ENV CI=true
 RUN pnpm --filter aarc-web build-here
 
-# 阶段四：运行
-FROM mcr.azure.cn/dotnet/aspnet:10.0 AS runtime
+# 阶段二：安装后端依赖
+FROM oven/bun:1 AS server-build
 WORKDIR /app
 
-# 复制后端发布文件
-COPY --from=backend-build /app/publish .
+COPY aarc-server/package.json ./
+RUN bun install --production --registry=https://registry.npmmirror.com
+COPY aarc-server/ ./
 
-# 复制前端构建产物到 wwwroot（ASP.NET Core 默认静态文件目录）
+# 阶段三：运行
+FROM oven/bun:1 AS runtime
+WORKDIR /app
+
+# 复制后端源码与依赖（aarc-server 相对内容根读取 Data/、appsettings.json）
+COPY --from=server-build /app ./
+
+# 复制前端构建产物到 wwwroot（Elysia 静态文件根目录）
 COPY --from=frontend-build /web/aarc-web/dist ./wwwroot
 
-# 显式设置 HTTP 监听端口（HTTPS 需在运行时配置证书后启用）
-ENV ASPNETCORE_HTTP_PORTS=8080
-
-# 暴露端口
+ENV PORT=8080
+ENV HOST=0.0.0.0
 EXPOSE 8080
-EXPOSE 8081
 
-# 启动应用
-ENTRYPOINT ["dotnet", "AARC.WebApi.dll"]
+ENTRYPOINT ["bun", "run", "src/index.ts"]
 
 # 客户端下载量统计（Data/ClientApp/clientDownloadStats.json）保存在容器层内，
 # 容器重建/重新创建后会重置为 0。

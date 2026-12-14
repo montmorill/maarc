@@ -6,7 +6,7 @@ import { isSvg } from '@/utils/fileUtils/ext';
 import { debounce } from 'aarc-core/utils/lang/debounce';
 import { useApiStore } from '@/app/com/apiStore';
 import { useUniqueComponentsStore } from 'aarc-core/app/globalStores/uniqueComponents';
-import { UserFileType } from '@/app/com/apiGenerated';
+import { UserFileType } from '@/app/com/apiTypes';
 import SideBar from 'aarc-core/components/common/SideBar.vue';
 import Notice from 'aarc-core/components/common/Notice.vue';
 

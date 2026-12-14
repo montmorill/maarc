@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, CSSProperties, nextTick, ref } from 'vue';
-import { SaveDto, UserFavoriteType } from '@/app/com/apiGenerated';
+import { SaveDto, UserFavoriteType } from '@/app/com/apiTypes';
 import defaultMini from '@/assets/defaultMini.svg'
 import iconLock from '@/assets/ui/lock.svg';
 import iconPen from '@/assets/ui/pen.svg';

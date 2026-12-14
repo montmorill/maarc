@@ -1,7 +1,7 @@
 # 前端目录
 
 - 如果使用vscode且需要编辑代码，建议安装插件`Vue-Official`
-- 代码中缺少一个自动生成的`apiGenerated.ts`文件，需要某些操作来添加，具体步骤见下文
+- 前端 API 客户端使用 Eden Treaty，类型直接从 `aarc-server` 的 Elysia App 推导，不再需要生成 `apiGenerated.ts`
 
 ## 准备
 
@@ -12,29 +12,18 @@
    ```
 3. 在本目录打开命令行，运行`pnpm install`，pnpm会自动使用国内镜像源
 
-### 不自己启动后端（无需安装dotnet）
+### 连接本地后端
 
-3. 访问 http://aarc.jowei19.com/apiGenerated.ts 下载最新的`apiGenerated.ts`
-4. 搜索`apiStore.ts`的位置，并将上一步下载的文件放到其同一目录下
-
-### 自己启动后端
-
-3. 启动**后端调试**，并在浏览器地址栏进入`<调试域名>/dev/GenApiTsClient`
-4. 接着`apiGenerated.ts`文件就会自动出现在它应该在的位置
-5. 在`env`目录中新建`.env.development.local`，填写如下内容：
+1. 先启动 `aarc-server`（在 `aarc-server` 目录运行 `bun run src/index.ts`，默认端口 5250）
+2. 在 `env` 目录中新建`.env.development.local`，填写如下内容：
 
     ```env
     VITE_DevProxyTarget = "http://localhost:5250"
     ```
-    这样可以改为访问自己的后端服务
-
-> 在类 unix 系统上，上述 3、4 步骤可以通过运行项目根目录的 `gen-ts-client.sh` 自动化完成
 
 ### 注意
 
-如果拉取了代码更新，且运行时发现问题，大概率是因为：
-- npm依赖项有更新：需要重新`pnpm install`
-- api有更新：需要按上述“准备”步骤重新获取`apiGenerated.ts`文件
+如果拉取了代码更新，且运行时发现问题，大概率是 npm 依赖项有更新：需要重新`pnpm install`
 
 ## 编译
 

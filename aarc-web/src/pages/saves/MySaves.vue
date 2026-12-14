@@ -11,7 +11,7 @@ import { guideInfo } from 'aarc-core/app/guideInfo';
 import folderIcon from '@/assets/ui/folder.svg';
 import SaveList from './components/SaveList.vue';
 import { WithIntroShow } from '@/utils/type/WithIntroShow';
-import { SaveDto } from '@/app/com/apiGenerated';
+import { SaveDto } from '@/app/com/apiTypes';
 
 const saveList = ref<WithIntroShow<SaveDto>[]>()
 const api = useApiStore();

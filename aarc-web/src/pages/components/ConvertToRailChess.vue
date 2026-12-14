@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { SaveDto } from '@/app/com/apiGenerated';
+import { SaveDto } from '@/app/com/apiTypes';
 import { useApiStore } from '@/app/com/apiStore';
 import { useUniqueComponentsStore } from 'aarc-core/app/globalStores/uniqueComponents';
 import SideBar from 'aarc-core/components/common/SideBar.vue';
