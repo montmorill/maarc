@@ -43,7 +43,7 @@ debug universal 包含全部 4 个 ABI 且 Rust 为 dev profile（未优化 + �
 ### 2.4 项目侧条件（仓库已具备，无需操作）
 
 - `src-tauri/src/lib.rs` 有 `#[cfg_attr(mobile, tauri::mobile_entry_point)]`；`Cargo.toml` crate-type 含 `cdylib`/`staticlib`（tauri 模板默认就满足）。
-- 安卓图标已生成：`src-tauri/icons/android/mipmap-*`（见 README「图标生成」；克隆仓库后需先跑一次 `pnpm --filter @maarc/tauri gen:icons`）。
+- 安卓图标已生成：`src-tauri/icons/android/mipmap-*`（见 README「图标生成」；克隆仓库后需先跑一次 `bun run --filter @maarc/tauri gen:icons`）。
 - `tauri.conf.json` 的 `bundle.android.debugApplicationIdSuffix` 会反映到生成工程的 debug `applicationIdSuffix`。
 
 ## 三、操作步骤（实测流程）
@@ -59,20 +59,20 @@ Android Studio SDK Manager 勾选 "Android SDK Command-line Tools (latest)"，�
 ### 3.2 `tauri android init`
 
 ```sh
-pnpm --filter @maarc/tauri android:init    # 即 tauri android init
+bun run --filter @maarc/tauri android:init    # 即 tauri android init
 ```
 
 生成 `src-tauri/gen/android/`（Gradle 工程），并自动安装 Rust Android targets。
 
 ### 3.3 同步安卓图标（本项目必需）
 
-**`tauri android init` 不会使用 `src-tauri/icons/android/` 里的定制图标**——它在 `gen/android/app/src/main/res/mipmap-*/` 里生成的是 tauri 默认 logo（蓝绿/橙色圆环），AndroidManifest 直接引用 `@mipmap/ic_launcher`，不打出来看不会发现。`pnpm gen:icons` 已内置同步步骤（把 `icons/android/mipmap-*` 拷入 `gen/android/app/src/main/res/`，并清除默认模板残留的矢量背景/前景），**init 之后重跑一次即可**：
+**`tauri android init` 不会使用 `src-tauri/icons/android/` 里的定制图标**——它在 `gen/android/app/src/main/res/mipmap-*/` 里生成的是 tauri 默认 logo（蓝绿/橙色圆环），AndroidManifest 直接引用 `@mipmap/ic_launcher`，不打出来看不会发现。`bun run gen:icons` 已内置同步步骤（把 `icons/android/mipmap-*` 拷入 `gen/android/app/src/main/res/`，并清除默认模板残留的矢量背景/前景），**init 之后重跑一次即可**：
 
 ```sh
-pnpm --filter @maarc/tauri gen:icons
+bun run --filter @maarc/tauri gen:icons
 ```
 
-同步后 `res/` 下应包含 `mipmap-anydpi-v26/ic_launcher.xml`（adaptive icon 定义）与各密度的 `ic_launcher_background.png`。拷进 `res/` 的 `mipmap-*` 与 `src-tauri/icons/` 一样是**生成产物，已加入 `.gitignore` 不入库**——克隆或 init 后跑一次 `pnpm gen:icons` 即重建，图标源在 `web/public/maarc-logo-*.svg`。不要用 `tauri icon` 重新生成（它会把 adaptive icon 前景塞成满幅、背景改回纯色，见 README「图标生成」）。
+同步后 `res/` 下应包含 `mipmap-anydpi-v26/ic_launcher.xml`（adaptive icon 定义）与各密度的 `ic_launcher_background.png`。拷进 `res/` 的 `mipmap-*` 与 `src-tauri/icons/` 一样是**生成产物，已加入 `.gitignore` 不入库**——克隆或 init 后跑一次 `bun run gen:icons` 即重建，图标源在 `web/public/maarc-logo-*.svg`。不要用 `tauri icon` 重新生成（它会把 adaptive icon 前景塞成满幅、背景改回纯色，见 README「图标生成」）。
 
 ### 3.4 补 platform-36
 
@@ -102,8 +102,8 @@ systemProp.https.proxyPort=7890
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 export NDK_HOME="$ANDROID_HOME/ndk/<ndk版本目录>"
 export JAVA_HOME=<JDK17 的 Home 路径>
-pnpm --filter @maarc/tauri android:build           # debug 包（等价 tauri android build --apk --debug）
-pnpm --filter @maarc/tauri android:build:release   # release 包（按 ABI 分包；需先配签名，见六）
+bun run --filter @maarc/tauri android:build           # debug 包（等价 tauri android build --apk --debug）
+bun run --filter @maarc/tauri android:build:release   # release 包（按 ABI 分包；需先配签名，见六）
 ```
 
 ### 3.7 安装运行
@@ -134,13 +134,13 @@ pnpm --filter @maarc/tauri android:build:release   # release 包（按 ABI 分�
   export JAVA_TOOL_OPTIONS="-Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=7890 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=7890"
   ```
 - **gradle**：不认 `http_proxy`，必须用 `gradle.properties` 的 `systemProp.*`（见 3.5，wrapper 下载也走它）。
-- **rustup / cargo / pnpm**：认 `http_proxy`/`https_proxy` 环境变量。
+- **rustup / cargo / bun**：认 `http_proxy`/`https_proxy` 环境变量。
 
 sdkmanager 输出里的 `Failed to upload metrics: Failed to connect to https://play.google.com/log...` 只是统计上报失败，**无害**，不影响下载结果。
 
 ## 六、其他注意事项与待办
 
-- **gen/android 的 git 跟踪**：`gen/android/` 工程本体**应当提交**（tauri 约定——它自带的 `.gitignore` 只排除构建产物、`local.properties`、keystore 配置等，说明其余部分就是要进仓库的，后续签名/清单定制都在里面维护）；仓库已收窄为仅忽略可再生的 `gen/schemas/`，外加 `app/src/main/res/mipmap-*/`（图标生成产物，由 `pnpm gen:icons` 重建，见 3.3）。3.5 的开发机配置（`org.gradle.java.home`、代理）不要留在工程的 `gradle.properties` 里提交，应放 `~/.gradle/gradle.properties`。
+- **gen/android 的 git 跟踪**：`gen/android/` 工程本体**应当提交**（tauri 约定——它自带的 `.gitignore` 只排除构建产物、`local.properties`、keystore 配置等，说明其余部分就是要进仓库的，后续签名/清单定制都在里面维护）；仓库已收窄为仅忽略可再生的 `gen/schemas/`，外加 `app/src/main/res/mipmap-*/`（图标生成产物，由 `bun run gen:icons` 重建，见 3.3）。3.5 的开发机配置（`org.gradle.java.home`、代理）不要留在工程的 `gradle.properties` 里提交，应放 `~/.gradle/gradle.properties`。
 - **API 地址**：`.env.development` 的 `VITE_ApiUrlBase=http://localhost:5250` 在安卓上指向设备自身；模拟器需改为 `http://10.0.2.2:5250`，真机需局域网 IP（离线用编辑器可不管）。
 - **dev 模式**：`tauri android dev` 时设备要访问开发机的 vite dev server，`vite.config.ts` 已按 `TAURI_DEV_HOST` 调整——CLI 注入该变量（开发机局域网 IP）时，vite 自动改为监听该地址并放行对应 Host/CORS origin，真机与开发机需在同一局域网（无线 adb 场景天然满足）；未注入时仍绑 `127.0.0.1`，桌面/浏览器 dev 行为不变。macOS 防火墙若拦截 node 入站连接需放行 5174 端口。
 - **release 签名（已配好）**：方案为"本地持有 keystore + `keystore.properties`"，两者均被 `gen/android/.gitignore` 排除（含追加的 `*.keystore`/`*.jks` 规则），不入库：
@@ -165,4 +165,4 @@ sdkmanager 输出里的 `Failed to upload metrics: Failed to connect to https://
 - **`app/src/main/res/values/themes.xml` 与 `values-night/themes.xml`（白底窗口背景）**：`android:windowBackground` 设为白色。WebView 被 inset padding 让出的条带露出的是窗口背景，须与白底页面一致；night 同样白底（应用不做深色模式）。
 - **配套约束（不在 gen/ 内）**：`tauri/index.html` 的 viewport meta **不得**加 `viewport-fit=cover`（当前即不带）——Android 侧靠原生 padding 内缩，CSS env() 必须为 0；iOS 下 WKWebView 默认视口即落在安全区内，同样无需 cover。
 
-**恢复方式**：以上定制随 `gen/android/` 一起入库（见六），万一误执行 init，可用 `git diff` 逐文件恢复，并记得重跑 `pnpm gen:icons`（3.3）。非必要（如升级 tauri-cli 必须重建模板）不要重新 init。
+**恢复方式**：以上定制随 `gen/android/` 一起入库（见六），万一误执行 init，可用 `git diff` 逐文件恢复，并记得重跑 `bun run gen:icons`（3.3）。非必要（如升级 tauri-cli 必须重建模板）不要重新 init。

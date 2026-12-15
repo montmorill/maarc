@@ -76,7 +76,7 @@ export default defineConfig(({ mode }) => {
               // node_modules 组优先级须高于 core：core 捕获模块时会递归带入其依赖，
               // 优先占位可防止 @maarc/core 的依赖（pako/pinia 等）被拖进 core chunk
               { name: 'libs', test: /node_modules/, priority: 30 },
-              { name: 'core', test: /packages[\\/]core[\\/]src[\\/]/, priority: 10 },
+              { name: 'core', test: /(?:^|[\\/])core[\\/]src[\\/]/, priority: 10 },
             ]
           }
         }

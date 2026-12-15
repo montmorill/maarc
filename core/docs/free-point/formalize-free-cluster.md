@@ -345,8 +345,8 @@ if (asIs) {
 
 ### 9.4 回归测试
 
-- `pnpm test -- --run` 全量通过。
-- `pnpm type-check` 通过。
+- `bun run test -- --run` 全量通过。
+- `bun run type-check` 通过。
 
 ## 10. 实现顺序建议
 

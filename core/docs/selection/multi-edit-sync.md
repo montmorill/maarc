@@ -108,7 +108,7 @@ export type MultiEditSyncFontScope = 'all' | 'never' | 'sameLine' | 'sameKind'
 | `src/models/save/saveDiff.ts` | 导出 `deepEqual` |
 | `src/tests/unit/store/selectionPropSync.test.ts` | 单测（见 §6） |
 
-验证：`pnpm --filter @maarc/core type-check`、`pnpm --filter @maarc/core test:run`。
+验证：`bun run --filter @maarc/core type-check`、`bun run --filter @maarc/core test:run`。
 
 ## 6. 测试要点（vitest，@maarc/core）
 

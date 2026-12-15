@@ -366,4 +366,4 @@ function getTurnRadiusOf(line:Line|number, turnRel:WayRel, justify:'outer'|'midd
    - `lineCvsWorker.ts` 的 `linkPts` 增加自由点分支。
 5. **其他渲染**：`terrainSmoothCvsWorker.ts` 适配。
 6. **UI/交互**：属性面板开关、点标记、右键/吸附行为。
-7. **回归测试**：运行全部 `pnpm test:run` 与 `pnpm type-check`。
+7. **回归测试**：运行全部 `bun run test:run` 与 `bun run type-check`。

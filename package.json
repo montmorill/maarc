@@ -3,8 +3,20 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "pnpm --filter @maarc/web build",
-    "dev:server": "bun --cwd server run dev",
-    "start:server": "bun --cwd server run start"
-  }
+    "build": "bun run --filter @maarc/web build",
+    "dev:server": "bun run --filter @maarc/server dev",
+    "start:server": "bun run --filter @maarc/server start"
+  },
+  "packageManager": "bun@1.4.4",
+  "workspaces": [
+    "server",
+    "core",
+    "web",
+    "tauri"
+  ],
+  "trustedDependencies": [
+    "@parcel/watcher",
+    "esbuild",
+    "sharp"
+  ]
 }

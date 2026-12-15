@@ -136,7 +136,7 @@ export interface CollabLogEntry {
 | 4 | 会话层 4 处挂钩（join/leave/op/cleanup） | `core/src/models/collab/collabSessionStore.ts` |
 | 5 | 会话层单测：进/出房产生日志与 showPop（mock `uniqueComponents` 或断言 popCallback）、远程 op 产生概括日志、leave 清空日志 | `core/src/tests/unit/collab/collabSession.test.ts`（追加用例） |
 | 6 | 面板加成员列表 + 日志列表 | `web/src/pages/editors/components/CollabPanel.vue` |
-| 7 | 验证：`pnpm --filter @maarc/core type-check` + core 单测、`pnpm --filter @maarc/web type-check` | — |
+| 7 | 验证：`bun run --filter @maarc/core type-check` + core 单测、`bun run --filter @maarc/web type-check` | — |
 
 注意（根 AGENTS.md 前端测试约定）：日志 store 单测若触发会话层路径，沿用现有 `collabSession.test.ts`
 的基建（mock 传输、`createTestPinia`、`flush()` 等收尾），新增 mock 失败必须有限次。

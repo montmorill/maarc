@@ -1,7 +1,7 @@
 // 图标生成工作流：以 @maarc/web/public 下拆分的背景/前景层 SVG 为源，
 // 生成全部平台图标：macOS（squircle icns + 各档 png）、Windows（ico + Store 磁贴）、
 // Android（adaptive icon 双层 + legacy）、iOS（AppIcon 全套，不透明满幅）。
-// 用法：pnpm --filter @maarc/tauri gen:icons
+// 用法：bun run --filter @maarc/tauri gen:icons
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'

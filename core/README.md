@@ -10,9 +10,9 @@ MAARC 编辑器核心包：`Cvs.vue` / `Menu.vue` 及其依赖闭包（models、
 在根目录或本目录执行均可：
 
 ```sh
-pnpm install                    # 根目录 workspace 安装
-pnpm --filter @maarc/core type-check   # vue-tsc 按本包 tsconfig 独立检查
-pnpm --filter @maarc/core test:run     # vitest 单元测试
+bun install                    # 根目录 workspace 安装
+bun run --filter @maarc/core type-check   # vue-tsc 按本包 tsconfig 独立检查
+bun run --filter @maarc/core test:run     # vitest 单元测试
 ```
 
 ## 需要宿主提供的功能

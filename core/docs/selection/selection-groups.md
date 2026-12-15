@@ -97,7 +97,7 @@ export interface SelectionGroup {
 | `src/components/Cvs.vue` | 多选状态条第二分支新增"存为选区组"/"解散选区组"按钮 |
 | `src/tests/unit/save/saveNormalize.test.ts` | 补充 `ensureValidSelectionGroups` 用例 |
 
-验证方式：改动后运行 `pnpm --filter @maarc/core type-check` 与 `pnpm --filter @maarc/web test:run`。
+验证方式：改动后运行 `bun run --filter @maarc/core type-check` 与 `bun run --filter @maarc/web test:run`。
 
 ## 6. 已决策事项与遗留问题
 

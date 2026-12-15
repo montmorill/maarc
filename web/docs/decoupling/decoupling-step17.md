@@ -1,6 +1,6 @@
 # 第 17 步细化：CoreHostServices 收口与编辑器会话入口
 
-本文是 `decoupling.md` 第 17 步（阶段 5：接口化与 tauri）的实施细化，基于 2026-09 对当前代码的逐点调查。约束与总方案一致：**每个子步完成后都应能构建、通过 `pnpm type-check` 和 `pnpm test:run`，不改变运行时行为**。
+本文是 `decoupling.md` 第 17 步（阶段 5：接口化与 tauri）的实施细化，基于 2026-09 对当前代码的逐点调查。约束与总方案一致：**每个子步完成后都应能构建、通过 `bun run type-check` 和 `bun run test:run`，不改变运行时行为**。
 
 第 17 步原文提出三件事，本文对应三个工作包：
 
@@ -157,7 +157,7 @@ export function disposeEditor(): void
 
 ## 3. 实施步骤
 
-每步独立提交，完成后跑：`pnpm --filter @maarc/core type-check && pnpm --filter @maarc/web type-check && pnpm --filter @maarc/core test:run && pnpm --filter @maarc/web build-here`。
+每步独立提交，完成后跑：`bun run --filter @maarc/core type-check && bun run --filter @maarc/web type-check && bun run --filter @maarc/core test:run && bun run --filter @maarc/web build-here`。
 
 1. ✅ 已完成（2026-09）**A：投影断言**。新增 `web/src/app/com/apiShapesAssert.ts`，`apiStore.ts` 引入。纯类型，零行为变化。（实现采用导出类型别名而非 const 赋值，原因与负向验证结论见 §2.1。）
 2. ✅ 已完成（2026-09）**B1：聚合入口**。core 新增 `app/hostServices.ts`（聚合调用既有 `init*`）；`core/README.md` "回调注入接口"一节顶部补一行指向聚合入口。（实现与 §2.2 设计一致，`siteLinks`/`routeGuardRegistrar` 为可选注入。）

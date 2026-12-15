@@ -64,6 +64,6 @@ NameEdit.vue / TextTagEdit.vue（转换按钮）
 
 ### 验收（当时）
 
-- `pnpm --filter @maarc/core type-check`、`pnpm --filter @maarc/core test:run`、`pnpm --filter @maarc/web type-check` 通过。
+- `bun run --filter @maarc/core type-check`、`bun run --filter @maarc/core test:run`、`bun run --filter @maarc/web type-check` 通过。
 - web 构建产物中 pinyin 相关词典位于异步 chunk，主包体积无显著增长。
 - 两端抽样对比：常用站名（含多音字、中英文混合、粤语变体）输出与改造前 HTTP 方式一致。

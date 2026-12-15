@@ -136,7 +136,7 @@
 
 # 验收要点
 
-1. `pnpm --filter @maarc/web type-check` 与 `pnpm --filter @maarc/core type-check` 均通过（新增 Carousel 组件在 @maarc/core，改动后两边都要查）。
+1. `bun run --filter @maarc/web type-check` 与 `bun run --filter @maarc/core type-check` 均通过（新增 Carousel 组件在 @maarc/core，改动后两边都要查）。
 2. 官方站环境（`VITE_IsFork = "false"`）访问 `/` 显示新首页；fork 环境（`"true"`）访问 `/` 仍显示旧首页且行为完全不变。
 3. 走马灯：首屏自动 1→4（间隔 2s）并停在 4；中途任何拖拽/点击立即打断；移动端可触摸滑动。
 4. 转正提示：游客/正式用户两种状态文案与旧版条件一致；两者折叠状态刷新后保持。

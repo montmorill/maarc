@@ -13,7 +13,7 @@
 - **存档 id**：`setCurrentSaveIdRaw('local')` 固定值（`@maarc/core/models/save/currentSaveId.ts`）。core 导出图片时用 `getCurrentSaveIdNum()` 取数值 id，经宿主注入的 `saveInfo` provider 查存档名命名导出文件；非数值 id 则退化为原样字符串。
 - **存档元数据**：core 的 `Save` 模型内**没有**存档名字段（web 侧名字存在服务端）。tauri 需要自己维护"id ↔ 名字/时间"的元数据。`saveStaCount`/`saveLineCount`（`@maarc/core/models/save.ts`）可从存档内容算站点/线路数用于列表展示。
 - **fs 能力**：已有 `@tauri-apps/plugin-fs` + `@tauri-apps/plugin-dialog` 依赖，`src/fileSaver.ts` 用 `save` 对话框 + `writeFile` 实现导出落盘。但 `src-tauri/capabilities/default.json` 目前只放行 `fs:allow-write-file`/`fs:allow-write-text-file`（且 scope 来自对话框运行时授权），**没有**读目录/读文件/建目录/删文件能力，也没有 `$APPLOCALDATA` 的静态 scope。
-- **浏览器 dev 兼容**：README 要求浏览器 dev 模式（`pnpm dev`）与 tauri dev 都能跑编辑器，`isTauri()`（`@tauri-apps/api/core`）已是现有环境判断手段。
+- **浏览器 dev 兼容**：README 要求浏览器 dev 模式（`bun run dev`）与 tauri dev 都能跑编辑器，`isTauri()`（`@tauri-apps/api/core`）已是现有环境判断手段。
 
 ## 二、目标
 
@@ -135,13 +135,13 @@ export interface SaveStorage {
 ## 四、实施步骤
 
 1. `src/saves/saveStorage.ts`：接口 + 双实现 + 旧键迁移。
-2. `src-tauri/capabilities/default.json` 加 fs 权限与 `$APPLOCALDATA/saves/**` scope；`pnpm tauri:dev` 验证 `saves/` 目录可建、可读写删。
+2. `src-tauri/capabilities/default.json` 加 fs 权限与 `$APPLOCALDATA/saves/**` scope；`bun run tauri:dev` 验证 `saves/` 目录可建、可读写删。
 3. `src/components/SaveManagerModal.vue`：列表 + 新建/重命名/删除 + 点击加载。
 4. `Editor.vue` 改造：当前存档 id 状态化、`saveData`/`leave`/切换流程接线、`saveInfo` provider 注入。
 5. 回归验证：
-   - `pnpm --filter @maarc/tauri type-check` 通过；
+   - `bun run --filter @maarc/tauri type-check` 通过；
    - 浏览器 dev：新建/编辑/保存/刷新恢复/重命名/删除/切换存档全链路；
-   - `pnpm --filter @maarc/tauri tauri:dev`：同上，并确认文件落在 `$APPLOCALDATA/saves/`（macOS: `~/Library/Application Support/com.aarc.app/saves/`），旧 localStorage 存档被自动迁移；
+   - `bun run --filter @maarc/tauri tauri:dev`：同上，并确认文件落在 `$APPLOCALDATA/saves/`（macOS: `~/Library/Application Support/com.aarc.app/saves/`），旧 localStorage 存档被自动迁移；
    - 导出图片文件名使用存档名。
 6. 收尾：更新本包 README（第 6 步状态、存档位置说明）与根 `AGENTS.md` 中 @maarc/tauri 的描述。
 

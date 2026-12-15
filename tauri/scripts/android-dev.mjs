@@ -126,7 +126,7 @@ if (explicitHostIdx !== -1) {
 
 const finalArgs = host && explicitHostIdx === -1 ? [...args, '--host', host] : args
 console.log(`[android-dev] tauri android dev ${finalArgs.join(' ')}`)
-const r = spawnSync('pnpm', ['exec', 'tauri', 'android', 'dev', ...finalArgs], {
+const r = spawnSync('bun', ['x', 'tauri', 'android', 'dev', ...finalArgs], {
   stdio: 'inherit',
   shell: process.platform === 'win32',
   env: { ...process.env, ADB_MDNS_AUTO_CONNECT: '0' },

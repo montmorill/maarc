@@ -197,7 +197,7 @@ function getStaNameSnapPoss(ptId: number): Coord[] {
 
 ### 6.4 回归
 
-- `pnpm test:run` 全量通过；`pnpm type-check` 通过。
+- `bun run test:run` 全量通过；`bun run type-check` 通过。
 
 ---
 
@@ -206,11 +206,11 @@ function getStaNameSnapPoss(ptId: number): Coord[] {
 1. 新增 `src/utils/snapUtils/snapNameFree.ts` 与单测。
 2. 修改 `snapCore.ts`：`snapNameToCandidates` / `getNameSnapStatus` 增加 `freeDirs` 参数，补单测。
 3. 修改 `snapStore.ts`：`getStaNameSnapPoss` 增加 free 分支与回退；`snapName` / `snapNameStatus` 传入 `freeDirs`。
-4. 跑通全部测试与 `pnpm type-check`。
+4. 跑通全部测试与 `bun run type-check`。
 
 ## 8. 实现状态
 
 - [x] 新增 `src/utils/snapUtils/snapNameFree.ts`
 - [x] 修改 `snapCore.ts` 支持 free 站名 vague 吸附
 - [x] 修改 `snapStore.ts` 接入 free 分支
-- [x] 补充单测并通过全量回归（605 项测试与 `pnpm type-check` 通过）
+- [x] 补充单测并通过全量回归（605 项测试与 `bun run type-check` 通过）

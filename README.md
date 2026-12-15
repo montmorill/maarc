@@ -42,7 +42,7 @@ http://aarc.jowei19.com
 ## 开发和部署
 ### 前提条件
 1. （必需）[Bun](https://bun.sh/) 尽可能新版，用于运行后端 `@maarc/server`
-2. （必需）[node客户端](https://nodejs.org/en) 尽可能新版，并确认命令行中有npm命令可用（以及 `pnpm`）
+2. （必需）[Bun](https://bun.sh/) 尽可能新版，并确认命令行中有 bun 命令可用
 3. [git客户端](https://git-scm.com/downloads) 用来下载代码和提交更新
 4. [visual studio code](https://code.visualstudio.com/download) 用来编辑代码
 5. 一台服务器，以及关于“如何开网站”的基本常识（docker+nginx） 

@@ -6,11 +6,8 @@
 ## 准备
 
 1. 确保本地安装了`node.js`尽可能新的稳定版本
-2. 安装 pnpm（如果尚未安装）：
-   ```bash
-   npm install -g pnpm --registry=https://registry.npmmirror.com
-   ```
-3. 在本目录打开命令行，运行`pnpm install`，pnpm会自动使用国内镜像源
+2. 安装 Bun（如果尚未安装，见 https://bun.sh/docs/installation）
+3. 在本目录打开命令行，运行 `bun install`，会自动使用国内镜像源
 
 ### 连接本地后端
 
@@ -23,7 +20,7 @@
 
 ### 注意
 
-如果拉取了代码更新，且运行时发现问题，大概率是 npm 依赖项有更新：需要重新`pnpm install`
+如果拉取了代码更新，且运行时发现问题，大概率是 npm 依赖项有更新：需要重新`bun install`
 
 ## 编译
 

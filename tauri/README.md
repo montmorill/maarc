@@ -5,31 +5,31 @@ MAARC 编辑器的**最小 Tauri 宿主**（实现中：第 1~5 步已完成，�
 ## 运行
 
 ```sh
-pnpm --filter @maarc/tauri dev          # 纯浏览器 dev（http://127.0.0.1:5174）
-pnpm --filter @maarc/tauri tauri:dev    # tauri dev（自动拉起上面的 vite，再编译启动原生窗口）
-pnpm --filter @maarc/tauri type-check
-pnpm --filter @maarc/tauri build
+bun run --filter @maarc/tauri dev          # 纯浏览器 dev（http://127.0.0.1:5174）
+bun run --filter @maarc/tauri tauri:dev    # tauri dev（自动拉起上面的 vite，再编译启动原生窗口）
+bun run --filter @maarc/tauri type-check
+bun run --filter @maarc/tauri build
 ```
 
 安卓（详见 `docs/android-init.md`）：
 
 ```sh
-pnpm --filter @maarc/tauri android:init            # 首次：生成 gen/android 工程（之后需重跑 gen:icons 同步图标；gen/ 有手工定制，非必要勿重跑 init，见 docs/android-init.md 七）
-pnpm --filter @maarc/tauri android:dev             # 连接设备/模拟器的 dev 模式
-pnpm --filter @maarc/tauri android:build           # debug APK（universal，全 ABI）
-pnpm --filter @maarc/tauri android:build:release   # release APK（按 ABI 分包；需先配签名）
+bun run --filter @maarc/tauri android:init            # 首次：生成 gen/android 工程（之后需重跑 gen:icons 同步图标；gen/ 有手工定制，非必要勿重跑 init，见 docs/android-init.md 七）
+bun run --filter @maarc/tauri android:dev             # 连接设备/模拟器的 dev 模式
+bun run --filter @maarc/tauri android:build           # debug APK（universal，全 ABI）
+bun run --filter @maarc/tauri android:build:release   # release APK（按 ABI 分包；需先配签名）
 ```
 
 注意：tauri webview 下页面源是 `tauri://localhost`，API/数据源等出站请求依赖 `.env.development` 注入的 `VITE_ApiUrlBase`（默认 `http://localhost:5250`，对应 WebApi 的 "http" profile）与 `src-tauri/tauri.conf.json` 中的 CSP `connect-src *` 放行。
 
 ## 构建信息生成
 
-`dev`/`build` 前会自动运行 `scripts/gen-git-info.mjs`（也可手动 `pnpm gen:git-info`），把分支/提交/构建时间写入 `public/gitInfo.json`（生成产物，已 gitignore），供 core 的"杂项"配置区底部展示；无 git 环境时写入 unknown 兜底。
+`dev`/`build` 前会自动运行 `scripts/gen-git-info.mjs`（也可手动 `bun run gen:git-info`），把分支/提交/构建时间写入 `public/gitInfo.json`（生成产物，已 gitignore），供 core 的"杂项"配置区底部展示；无 git 环境时写入 unknown 兜底。
 
 ## 图标生成
 
 ```sh
-pnpm --filter @maarc/tauri gen:icons
+bun run --filter @maarc/tauri gen:icons
 ```
 
 整个 `src-tauri/icons/` 目录都是生成产物，已加入 `.gitignore`；克隆仓库或改动 logo 后需先跑一次本命令再 `tauri:dev`/`tauri:build`。
@@ -90,7 +90,7 @@ pnpm --filter @maarc/tauri gen:icons
 
 ## 推荐实现步骤
 
-每步完成后应能 `pnpm --filter @maarc/tauri type-check` 通过，并在浏览器 dev 模式下目检。
+每步完成后应能 `bun run --filter @maarc/tauri type-check` 通过，并在浏览器 dev 模式下目检。
 
 1. **纯浏览器 dev 先行**（先不接 tauri）：补 `vite.config.ts`、`index.html`、`src/main.ts`——创建 App、注册 pinia + persist、`configureCore`、引入全局样式。本包 `package.json` 随之补依赖（vue、pinia、pinia-plugin-persistedstate、vite、vue-tsc 等，版本与 @maarc/core/@maarc/web 对齐）与 `dev`/`build`/`type-check` 脚本。
 2. **最小 App.vue**：自实现极简 Pop/Wait 组件，`initCoreHostServices` 注册 pop/wait（其余 provider 暂不注入）。
