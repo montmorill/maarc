@@ -1,113 +1,52 @@
-<img src="https://aarc.jowei19.com/aarc-logo.svg" width="150px" style="display:block;margin:auto"/>
-
-<div style="text-align:center;margin-top:15px">
-<div style="font-size:22px">先进型抽象线路图画布</div>
-Advanced Abstract Route Canvas
+<div align="center">
+  <img src="./web/public/maarc-logo.svg" width="132" alt="MAARC Logo" />
+  <h1>MAARC</h1>
+  <p><strong>montmorill 的 AARC</strong><br />先进型抽象线路图画布 · Advanced Abstract Route Canvas</p>
+  <p>
+    <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" />
+    <img alt="Bun" src="https://img.shields.io/badge/Bun-%E2%89%A51.4-black?logo=bun&logoColor=white" />
+    <img alt="Vue" src="https://img.shields.io/badge/Vue-3-42b883?logo=vuedotjs&logoColor=white" />
+    <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white" />
+  </p>
 </div>
 
-## ⚠重大架构调整⚠
+MAARC 是一个面向**线路图绘制**的跨平台 Web / 桌面编辑器，支持 45° 整数倍线路图、车站、水体、出站换乘等内容，并提供账号、存档、分享与多人协作功能。项目以 **Bun workspaces** 组织，核心 `@maarc/core` 可复用于 Web、Tauri 等宿主。
 
-本项目于`2026/9/3`发生了重大架构调整，原`maarc`目录被**拆分**为`@maarc/core`和`@maarc/web`。Fork 项目如果需要同步更新，详情请查看 https://aarc.jowei19.com/#/decoupling-upstream-alert
+## 关于 MAARC 与 AARC
 
-maarc 核心部分已分离，可自由移植到各种外围实现，例如 electron 或 tauri，或接入自己设计的保存/权限控制/分享/评论功能。
+> [!NOTE]
+> MAARC 是 AARC 的个人衍生分支，名称含义为 *montmorill 的 AARC*。
 
-外围实现适配指南：`packages\core\README.md`
+- 上游 AARC（Aurouscia / Au / au114514）：[Gitee](https://gitee.com/au114514/aarc) · [GitHub 镜像](https://github.com/Aurouscia/aarc) · [原站点](https://aarc.jowei19.com)
+- 本仓库：[montmorill/maarc](https://github.com/montmorill/maarc)
+- 独立维护，不代表 AARC 官方，也不存在与原作者之间的隶属或背书关系。
+- 相对上游的主要修改：更名与 `@maarc/*` 包体系、目录重组、后端重写为 Bun + Elysia + Drizzle + SQLite、前端切换 Eden Treaty、依赖与构建迁移到 Bun workspaces、补充 Tauri 宿主。
 
-## 使用地址
-http://aarc.jowei19.com
+## 项目结构
 
-## 项目地址
-[Gitee（本体）](https://gitee.com/au114514/aarc)  
-[Github（自动同步镜像）](https://github.com/Aurouscia/aarc)  
-- 参与贡献：请查看本文件下面的[贡献代码](#贡献代码)部分
-- 寻求帮助：请查看本文件下面的[帮助](#帮助)部分
-- 给予鼓励：请在github上给我点个⭐️star，非常感谢！
+| 包 | 说明 |
+| --- | --- |
+| `server/` · `@maarc/server` | Bun + Elysia 后端：HTTP API、JWT 鉴权、WebSocket、Swagger、静态资源托管 |
+| `core/` · `@maarc/core` | 编辑器核心：`Cvs.vue` / `Menu.vue` 及 models、渲染、交互、组件与测试 |
+| `web/` · `@maarc/web` | Web 宿主：页面、路由、账号、存档、评论等站点业务 |
+| `tauri/` · `@maarc/tauri` | Tauri 桌面 / Android 宿主（最小实现，开发中） |
 
-## 主要功能
-- 绘制线条角度为45度整数倍的线路图，以及车站、水体、出站换乘、线路列表等内容
-- 客户端跨平台：支持在所有类型设备（PC/平板/手机）上进行编辑，可双指或滚轮缩放视角
-- 服务端跨平台：支持在 linux 或 windows 服务器部署
+## 快速开始
 
-## Roadmap
-见 http://aarc.jowei19.com 的首页
+```sh
+bun install
+bun run build
+bun run start:server
+```
 
-## 架构
-- 前端：vue3 + vite + ts，API 客户端使用 Eden Treaty
-- 后端：Bun + Elysia
-- 双向即时通讯：WebSocket（`/chat`、`/collab`，自定义 JSON-RPC 协议）
-- ORM：Drizzle + SQLite
-- 类型安全 api：Elysia + Eden Treaty（从服务端导出 `App` 类型自动推导）
-- API 文档：`@elysiajs/swagger`（Swagger UI：`/swagger`，OpenAPI JSON：`/swagger/v1/swagger.json`）
+构建产物输出到 `server/wwwroot/`，默认监听 `http://localhost:5250`。首次运行前请修改 `server/appsettings.json`（或新建 `server/appsettingsLocal.json`）中的 `MasterKey` 与 `Jwt.SecretKey`，随后访问 `/#/sudo` 初始化管理员。
 
-## 开发和部署
-### 前提条件
-1. （必需）[Bun](https://bun.sh/) 尽可能新版，用于运行后端 `@maarc/server`
-2. （必需）[Bun](https://bun.sh/) 尽可能新版，并确认命令行中有 bun 命令可用
-3. [git客户端](https://git-scm.com/downloads) 用来下载代码和提交更新
-4. [visual studio code](https://code.visualstudio.com/download) 用来编辑代码
-5. 一台服务器，以及关于“如何开网站”的基本常识（docker+nginx） 
-
-### 开发步骤
-过程中遇到任何问题，请看本文[帮助](#帮助)部分
-
-1. 下载代码文件  
-    - 如果使用git，在命令行中输入`git clone 【本仓库链接】`
-2. 进入前端目录(`/@maarc/web`)，按照该目录下的`README.md`文件进行操作，编译前端代码
-    - 编译完成后，会自动输出到后端的`wwwroot`目录下
-3. 启动后端服务（在 `@maarc/server` 目录运行 `bun run src/index.ts`，默认端口 5250；数据库表会在首次启动时自动创建于 `server/Data/SqliteFiles/aarc.db`）
-4. 修改配置（`@maarc/server/appsettings.json`）
-    - 如果需要保存配置到git，直接修改（注意其中“必须修改”的部分）
-    - 如果不想保存配置到git，可新建 `@maarc/server/appsettingsLocal.json`（git忽略，与 `appsettings.json` 深度合并）
-5. 开发
-
-### 部署步骤（linux 服务器）
-1. 服务器上安装 [Docker](https://docs.docker.com/engine/install/) 
-2. 克隆代码到服务器
-    ```bash
-    git clone 【本仓库链接】
-    cd maarc
-    ```
-3. 构建镜像
-    ```bash
-    docker build -t maarc .
-    ```
-4. 启动容器（示例：映射到主机的 8080 端口）
-    ```bash
-    docker run -d \
-        --name maarc \
-        -p 8080:8080 \
-        -v $(pwd)/data:/app/Data \
-        --restart unless-stopped \
-        maarc
-    ```
-   - `-v $(pwd)/data:/app/Data`：将数据库等数据持久化到主机目录（自行选择合适的位置）
-   - 首次启动时数据库表会自动创建，无需手动执行迁移
-5. 使用 nginx 反向代理到 8080 端口，配置 SSL 证书
-
-### 初始化账号
-1. 记住在`appsettings.json`（或其变体）中填写的`MasterKey`
-2. 在地址栏中输入`<域名>/#/sudo`，进入管理页面
-3. 点击“初始化管理员账号”
-4. 输入管理员账号名称和`MasterKey`，即可初始化账号
-5. 复制或记住生成的密码后，才能关闭页面
-
-### 更新数据库架构
-数据库表会在后端启动时自动创建/补齐（使用 Drizzle + SQLite）。如果更新代码后出现表/列缺失，重启服务即可。
-
-## 贡献代码
-- 本项目可以单独启动前端调试，请参考前端目录中的README.md文件
-- 请**与作者充分qq沟通后**再修改代码和提出pr，避免做浪费时间的无用功，作者有义务避免代码库野蛮生长，所以会拒绝计划之外的pr
-- 请查看项目根目录的`commit-msg.mjs`，并按照其中的指示设置git钩子，确保提交信息符合conventional commits规范
-- 与作者交流，请加本文件[帮助](#帮助)部分中可以联系作者的那个qq群
-
-## 帮助
-**部署/开发遇到问题，请加qq群 798877093 联系作者**  
-**使用遇到问题，请加qq群 1083848751 联系作者或其他用户**
+- [开发指南](docs/develop.md)：环境要求、配置、前后端调试、数据目录与常用命令
+- [部署指南](docs/deploy.md)：Linux 部署、进程管理与 Nginx / WebSocket 配置
+- 包级文档：[`core/README.md`](core/README.md) · [`web/README.md`](web/README.md) · [`tauri/README.md`](tauri/README.md) · [解耦设计记录](web/docs/decoupling/decoupling.md)
 
 ## 许可证
-- **Apache-2.0**
-- 可修改源码
-- 无需开源衍生版本
-- 可商用
-- 必须保留版权信息
-- 作者免责
+
+本项目依据 **Apache License 2.0** 开源，完整条款见 [`LICENSE.txt`](LICENSE.txt)。
+
+原始 AARC 版权声明保留于 `LICENSE.txt`：`Copyright 2024-2026 Aurouscia(Au/au114514)`。MAARC 的修改与新增部分同样按 Apache-2.0 发布，并按第 4(b) 条作为对原作品的修改版本提供。
