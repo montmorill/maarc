@@ -136,18 +136,21 @@ onMounted(() => {
 .save-warns-page {
     max-width: 900px;
     margin: 0 auto;
+    padding: 0 var(--md-sys-spacing-2);
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
 
     h1 {
         font-size: 24px;
         margin-bottom: 20px;
-        color: #2c3e50;
+        color: var(--md-sys-color-on-surface);
     }
 
     .mine-only-check {
         display: flex;
         align-items: center;
         font-size: 14px;
-        color: #555;
+        color: var(--md-sys-color-on-surface-variant);
         cursor: pointer;
         user-select: none;
 
@@ -162,12 +165,12 @@ onMounted(() => {
     .empty {
         text-align: center;
         padding: 40px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         font-size: 16px;
     }
 
     .error {
-        color: #e74c3c;
+        color: var(--md-sys-color-error);
     }
 
     .warn-list {
@@ -177,24 +180,28 @@ onMounted(() => {
     }
 
     .warn-item {
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        padding: 16px;
-        background: #fff;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        min-width: 0;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-corner-medium);
+        padding: var(--md-sys-spacing-4);
+        background: var(--md-sys-color-surface);
+        box-shadow: var(--md-sys-elevation-level1);
 
         .warn-header {
             display: flex;
+            flex-wrap: wrap;
+            gap: var(--md-sys-spacing-2);
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #eee;
+            margin-bottom: var(--md-sys-spacing-3);
+            padding-bottom: var(--md-sys-spacing-2);
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
 
             .save-name {
+                min-width: 0;
                 font-size: 18px;
                 font-weight: bold;
-                color: #3498db;
+                color: var(--md-sys-color-primary);
                 cursor: pointer;
 
                 &:hover {
@@ -204,11 +211,11 @@ onMounted(() => {
 
             .save-owner {
                 font-size: 14px;
-                color: #666;
+                color: var(--md-sys-color-on-surface-variant);
                 cursor: pointer;
 
                 &:hover {
-                    color: #3498db;
+                    color: var(--md-sys-color-primary);
                 }
             }
         }
@@ -218,16 +225,17 @@ onMounted(() => {
 
             .warn-content {
                 font-size: 16px;
-                color: #c0392b;
+                color: var(--md-sys-color-error);
                 margin-bottom: 8px;
                 word-break: break-word;
             }
 
             .warn-meta {
                 display: flex;
-                gap: 16px;
+                flex-wrap: wrap;
+                gap: var(--md-sys-spacing-2) var(--md-sys-spacing-4);
                 font-size: 13px;
-                color: #666;
+                color: var(--md-sys-color-on-surface-variant);
             }
         }
 
@@ -236,7 +244,7 @@ onMounted(() => {
             justify-content: space-between;
             align-items: center;
             font-size: 12px;
-            color: #999;
+            color: var(--md-sys-color-on-surface-variant);
 
             .footer-left {
                 display: flex;
@@ -245,7 +253,7 @@ onMounted(() => {
                 flex-wrap: wrap;
 
                 .time-diff {
-                    color: #e67e22;
+                    color: var(--md-sys-color-warning);
                     font-weight: bold;
                 }
             }

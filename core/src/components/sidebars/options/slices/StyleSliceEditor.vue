@@ -63,7 +63,8 @@ const selectedStyleId = computed({
     }
     select{
         width: 100%;
-        padding: 4px;
+        max-width: 100%;
+        min-width: 0;
     }
 }
 </style>

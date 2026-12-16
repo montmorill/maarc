@@ -170,15 +170,15 @@ defineExpose({init})
 }
 .pointLinkCreatingStatus, .lineSliceCreatingStatus, .selectionWorkingStatus{
     z-index: 1001;
-    color: white;
-    background-color: olivedrab;
+    color: var(--md-sys-color-surface);
+    background-color: var(--md-sys-color-success);
     animation: greenBackgroundblink 1s infinite;
     $some-green: rgb(0, 80, 0);
     $lighter-green: rgb(0, 150, 0);
     will-change: background-color;
     @keyframes greenBackgroundblink {
         0% { background-color: $some-green; box-shadow: 0px 0px 10px 3px $some-green; }
-        50% { background-color: $lighter-green; box-shadow: 0px 0px 10px 3px green;}
+        50% { background-color: $lighter-green; box-shadow: 0px 0px 10px 3px $lighter-green;}
         100% { background-color: $some-green; box-shadow: 0px 0px 10px 3px $some-green; }
     }
     b{
@@ -186,10 +186,10 @@ defineExpose({init})
         margin: 0px 2px 0px 2px;
     }
     button.lite{
-        color:white;
+        color:var(--md-sys-color-surface);
         font-size: 14px;
         margin-top: 5px;
-        border-bottom: 1px solid white;
+        border-bottom: 1px solid var(--md-sys-color-surface);
         line-height: 16px;
         padding-bottom: 0px;
         margin-bottom: 2px;
@@ -202,17 +202,17 @@ defineExpose({init})
 .selectionWorkingStatus{
     .smallNote{
         margin-left: 2px;
-        color: white;
+        color: var(--md-sys-color-surface);
     }
     button.selAddMode, button.selSubMode{
-        background-color: white;
+        background-color: var(--md-sys-color-surface);
         color:rgb(0, 150, 0);
         padding: 2px;
         margin-bottom: 4px;
         font-weight: bold;
     }
     button.selSubMode{
-        color: palevioletred;
+        color: var(--md-sys-color-secondary);
     }
     button+button{
         margin-left: 1em;

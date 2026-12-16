@@ -79,7 +79,7 @@ function confirm(){
     }
     .smallNote{
         font-size: 12px;
-        color: gray;
+        color: var(--md-sys-color-on-surface-variant);
     }
 }
 </style>

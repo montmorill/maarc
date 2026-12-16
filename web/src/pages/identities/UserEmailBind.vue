@@ -141,42 +141,42 @@ onUnmounted(() => {
 
 <style scoped lang="scss">
 .container {
+    width: 100%;
     max-width: 400px;
     margin: 0 auto;
-    padding: 0px;
+    padding: 0 var(--md-sys-spacing-2);
+    box-sizing: border-box;
 }
 h1 {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: var(--md-sys-spacing-5);
 }
 .form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    margin: 20px 0px;
+    gap: var(--md-sys-spacing-4);
+    margin: var(--md-sys-spacing-5) 0;
 }
 .row {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: var(--md-sys-spacing-2);
 }
 input {
-    flex: 1;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-}
-input:disabled {
-    background-color: #e0e0e0;
-    cursor: not-allowed;
+    flex: 1 1 160px;
+    width: auto;
+    min-width: 0;
+    margin: 0;
 }
 .code-btn,
 .bind-btn {
     cursor: pointer;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 .code-btn:disabled {
     cursor: not-allowed;
-    opacity: 0.7;
 }
 </style>

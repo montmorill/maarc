@@ -597,17 +597,18 @@ defineExpose({ open })
     justify-content: center;
 }
 .card {
-    background-color: white;
-    border-radius: 10px;
-    padding: 20px;
-    width: 420px;
-    max-width: 90vw;
+    background-color: var(--md-sys-color-surface);
+    border-radius: var(--md-sys-shape-corner-medium);
+    padding: var(--md-sys-spacing-4);
+    width: min(420px, 100%);
+    max-width: 100%;
     box-sizing: border-box;
-    height: 80vh;
+    height: min(80vh, 720px);
+    max-height: calc(100vh - 24px);
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    gap: var(--md-sys-spacing-3);
+    box-shadow: var(--md-sys-elevation-level3);
 }
 .title {
     font-size: 18px;
@@ -631,7 +632,7 @@ defineExpose({ open })
             border-radius: 3px;
             transition: 200ms;
             &:not(:disabled):hover {
-                background-color: #eee;
+                background-color: var(--md-sys-color-surface-container-high);
             }
             img {
                 width: 16px;
@@ -655,30 +656,29 @@ defineExpose({ open })
 .searchBar {
     input {
         width: 100%;
+        max-width: 100%;
+        min-width: 0;
         box-sizing: border-box;
-        padding: 6px 10px;
-        border: none;
-        background-color: #f6f6f6;
-        border-radius: 6px;
-        margin: 0px
+        margin: 0;
     }
 }
 // 负边距让滚动区域撑满卡片宽度（抵消卡片 20px 内边距），内容左侧留卡片内边距的一半（10px）；
 // scrollbar-gutter: stable 让滚动条槽位常驻，滚动条出现/消失不会改变列表项宽度
 .list {
     overflow-y: auto;
+    overflow-x: hidden;
     scrollbar-gutter: stable;
     display: flex;
     flex-direction: column;
     gap: 6px;
     flex: 1;
     min-height: 0;
-    margin: 0 -20px;
-    padding-left: 10px;
+    margin: 0 calc(-1 * var(--md-sys-spacing-4));
+    padding-left: var(--md-sys-spacing-2);
     // overlay 滚动条平台（macOS 默认、安卓/iOS）scrollbar-gutter 无效，
     // 右侧不会预留槽位，需补对称的右 padding，否则列表偏右贴边（检测见 main.ts）
     html.overlay-scrollbar & {
-        padding-right: 10px;
+        padding-right: var(--md-sys-spacing-2);
     }
 }
 .groupHeader {
@@ -688,15 +688,14 @@ defineExpose({ open })
     padding: 4px 6px;
     cursor: pointer;
     user-select: none;
-    color: #555;
+    color: var(--md-sys-color-on-surface-variant);
     font-size: 14px;
     font-weight: bold;
     input {
         flex: 1;
+        width: auto;
         min-width: 0;
-        padding: 2px 6px;
-        border: 1px solid #aaa;
-        border-radius: 4px;
+        margin: 0;
     }
     .foldArrow {
         width: 16px;
@@ -712,6 +711,7 @@ defineExpose({ open })
         }
     }
     .groupName {
+        min-width: 0;
         font-size: 16px;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -719,7 +719,7 @@ defineExpose({ open })
         user-select: none;
     }
     .groupCount {
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
         font-weight: normal;
         font-size: 12px;
         user-select: none;
@@ -736,7 +736,7 @@ defineExpose({ open })
             border-radius: 3px;
             transition: 200ms;
             &:not(:disabled):hover {
-                background-color: #eee;
+                background-color: var(--md-sys-color-surface-container-high);
             }
             img {
                 width: 16px;
@@ -757,19 +757,20 @@ defineExpose({ open })
     justify-content: space-between;
     gap: 8px;
     padding: 8px 10px;
-    border: 2px solid #ddd;
+    border: 2px solid var(--md-sys-color-surface-container-highest);
     border-radius: 8px;
     cursor: pointer;
     transition: border-color 0.2s;
     &:hover {
-        border-color: cornflowerblue;
+        border-color: var(--md-sys-color-primary);
     }
     &.current {
-        border-color: cornflowerblue;
-        background-color: #f0f6ff;
+        border-color: var(--md-sys-color-primary);
+        background-color: var(--md-sys-color-info-container);
     }
 }
 .info {
+    flex: 1;
     min-width: 0;
     .name {
         font-weight: bold;
@@ -780,11 +781,11 @@ defineExpose({ open })
     .currentTag {
         margin-left: 6px;
         font-size: 12px;
-        color: cornflowerblue;
+        color: var(--md-sys-color-primary);
     }
     .time {
         font-size: 12px;
-        color: #888;
+        color: var(--md-sys-color-on-surface-variant);
     }
 }
 .ops {
@@ -799,7 +800,7 @@ defineExpose({ open })
         border-radius: 3px;
         transition: 200ms;
         &:not(:disabled):hover {
-            background-color: #eee;
+            background-color: var(--md-sys-color-surface-container-high);
         }
         img {
             width: 16px;
@@ -818,24 +819,25 @@ defineExpose({ open })
 }
 .renaming {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: var(--md-sys-spacing-2);
     width: 100%;
+    min-width: 0;
     input {
         flex: 1;
+        width: auto;
         min-width: 0;
-        padding: 4px 6px;
-        border: 1px solid #aaa;
-        border-radius: 4px;
+        margin: 0;
     }
 }
 .groupMask {
     z-index: 100001;
 }
 .groupCard {
-    width: 320px;
+    width: min(320px, 100%);
     height: auto;
-    max-height: 80vh;
+    max-height: min(80vh, calc(100vh - 24px));
     .title {
         font-size: 16px;
     }
@@ -850,7 +852,7 @@ defineExpose({ open })
 }
 .menuItem {
     padding: 8px 10px;
-    border: 2px solid #ddd;
+    border: 2px solid var(--md-sys-color-surface-container-highest);
     border-radius: 8px;
     cursor: pointer;
     overflow: hidden;
@@ -858,27 +860,27 @@ defineExpose({ open })
     white-space: nowrap;
     transition: border-color 0.2s;
     &:hover {
-        border-color: cornflowerblue;
+        border-color: var(--md-sys-color-primary);
     }
     &.on {
-        border-color: cornflowerblue;
-        background-color: #f0f6ff;
+        border-color: var(--md-sys-color-primary);
+        background-color: var(--md-sys-color-info-container);
     }
 }
 .menuNew {
     display: flex;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: var(--md-sys-spacing-2);
     input {
         flex: 1;
+        width: auto;
         min-width: 0;
-        padding: 4px 6px;
-        border: 1px solid #aaa;
-        border-radius: 4px;
+        margin: 0;
     }
 }
 .empty {
     text-align: center;
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
     padding: 30px 0;
 }
 .confirmMask {
@@ -888,9 +890,9 @@ defineExpose({ open })
     z-index: 100003;
 }
 .updateCard {
-    width: 300px;
+    width: min(300px, 100%);
     height: auto;
-    max-height: 80vh;
+    max-height: min(80vh, calc(100vh - 24px));
     .title {
         font-size: 16px;
     }
@@ -900,21 +902,22 @@ defineExpose({ open })
     }
 }
 .confirmCard {
-    width: 300px;
+    width: min(300px, 100%);
     height: auto;
-    max-height: 80vh;
+    max-height: min(80vh, calc(100vh - 24px));
     .title {
         font-size: 16px;
     }
     .confirmDesc {
         text-align: center;
-        color: #888;
+        color: var(--md-sys-color-on-surface-variant);
         font-size: 14px;
     }
 }
 .footer {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
+    gap: var(--md-sys-spacing-2);
 }
 </style>

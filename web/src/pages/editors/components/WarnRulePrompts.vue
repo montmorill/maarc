@@ -170,10 +170,12 @@ function handleWarnPrimaryAction() {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    min-width: 200px;
+    gap: var(--md-sys-spacing-2);
+    width: 100%;
+    min-width: 0;
     max-width: 300px;
-    margin-bottom: 8px;
+    margin: 0 auto var(--md-sys-spacing-2);
+    overflow-wrap: anywhere;
 
     img {
         width: 40px;
@@ -182,7 +184,7 @@ function handleWarnPrimaryAction() {
 
     .warn-content {
         font-size: 16px;
-        color: #c0392b;
+        color: var(--md-sys-color-error);
         text-align: center;
         word-break: break-word;
     }
@@ -191,7 +193,7 @@ function handleWarnPrimaryAction() {
         display: flex;
         gap: 8px;
         font-size: 12px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
     }
 }
 
@@ -200,27 +202,29 @@ function handleWarnPrimaryAction() {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    min-width: 200px;
+    gap: var(--md-sys-spacing-2);
+    width: 100%;
+    min-width: 0;
     max-width: 300px;
-    margin-bottom: 8px;
+    margin: 0 auto var(--md-sys-spacing-2);
+    overflow-wrap: anywhere;
 
     .rule-label {
         font-size: 14px;
-        color: #3498db;
+        color: var(--md-sys-color-primary);
         font-weight: bold;
     }
 
     .rule-content {
         font-size: 16px;
-        color: #2c3e50;
+        color: var(--md-sys-color-on-surface);
         text-align: center;
         word-break: break-word;
     }
 
     .rule-meta {
         font-size: 12px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
     }
 
     .do-not-show-again {
@@ -228,7 +232,7 @@ function handleWarnPrimaryAction() {
         align-items: center;
         gap: 4px;
         font-size: 12px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         cursor: pointer;
 
         input {

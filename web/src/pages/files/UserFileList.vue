@@ -145,28 +145,32 @@ onMounted(async() => {
 <style scoped lang="scss">
 .search-bar{
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
-    margin: 10px 0px;
-    gap: 8px;
+    margin: var(--md-sys-spacing-3) 0;
+    gap: var(--md-sys-spacing-2);
     select {
-        max-width: 100px;
+        max-width: min(140px, 100%);
+        min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+        margin: 0;
     }
     input{
-        width: 120px;
-    }
-    select, input {
-        margin-left: 0px;
-        margin-right: 0px;
+        flex: 1 1 140px;
+        width: auto;
+        max-width: 240px;
+        min-width: 0;
+        margin: 0;
     }
 }
 .load-more{
     text-align: center;
-    margin: 20px 0px;
+    margin: var(--md-sys-spacing-5) 0;
+    overflow-wrap: anywhere;
     .no-more{
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
         font-size: 14px;
     }
 }
@@ -187,7 +191,7 @@ onMounted(async() => {
     .empty-state {
         text-align: center;
         padding: 60px 0px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         p{
             margin-bottom: 10px;
         }

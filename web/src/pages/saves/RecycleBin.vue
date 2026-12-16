@@ -115,40 +115,43 @@ onMounted(() => {
 <style scoped lang="scss">
 .empty-tip {
     text-align: center;
-    color: #666;
+    color: var(--md-sys-color-on-surface-variant);
     margin: 40px 0;
 }
 
 .save-cards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 10px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--md-sys-spacing-4);
+    padding: var(--md-sys-spacing-2) 0;
 }
 
 .save-card {
-    width: 160px;
+    width: auto;
+    min-width: 0;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 12px;
-    border-radius: 8px;
-    border: 2px solid #eee;
-    background-color: white;
+    padding: var(--md-sys-spacing-3);
+    border-radius: var(--md-sys-shape-corner-small);
+    border: 2px solid var(--md-sys-color-outline-variant);
+    background-color: var(--md-sys-color-surface);
     cursor: pointer;
     transition: all 0.2s;
 
     &:hover {
-        border-color: cornflowerblue;
+        border-color: var(--md-sys-color-primary);
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
 
     .save-mini {
         width: 120px;
         height: 120px;
+        max-width: 100%;
         object-fit: contain;
-        margin-bottom: 8px;
-        border-radius: 6px;
+        margin-bottom: var(--md-sys-spacing-2);
+        border-radius: var(--md-sys-shape-corner-small);
     }
 
     .save-name {
@@ -164,14 +167,14 @@ onMounted(() => {
 
     .save-stats {
         font-size: 13px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         margin-top: 4px;
     }
 
     .save-last-active,
     .save-elapsed {
         font-size: 12px;
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
         margin-top: 2px;
     }
 }
@@ -180,25 +183,29 @@ onMounted(() => {
     display: flex;
     flex-direction: column;
     align-items: center;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
 
     .sidebar-mini {
         width: 160px;
         height: 160px;
+        max-width: 100%;
         object-fit: contain;
-        border-radius: 8px;
-        margin-bottom: 12px;
+        border-radius: var(--md-sys-shape-corner-small);
+        margin-bottom: var(--md-sys-spacing-3);
     }
 
     .sidebar-info {
         text-align: center;
         font-size: 14px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         margin-bottom: 16px;
         line-height: 1.6;
     }
 
     button {
-        width: 160px;
+        width: min(160px, 100%);
         margin-bottom: 10px;
     }
 }

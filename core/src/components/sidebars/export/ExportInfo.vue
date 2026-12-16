@@ -219,8 +219,9 @@ async function copyText(txt: string) {
 button {
     display: block;
     margin: 10px auto;
+    max-width: 100%;
 }
 .disabled, .disabled *{
-    color: #aaa
+    color: var(--md-sys-color-outline)
 }
 </style>

@@ -24,11 +24,11 @@ const props = defineProps<{data?:TextTagIconData}>();
         object-fit: contain;
     }
     .previewNote{
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         font-size: 13px;
     }
     .previewErr{
-        color: red;
+        color: var(--md-sys-color-error);
         font-size: 13px;
     }
 }

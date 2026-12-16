@@ -10,7 +10,9 @@ import { useStashStore } from '@maarc/core/models/stores/utils/stashStore';
 import Prompt from '../common/Prompt.vue';
 import { searchMarkForEmptyName, useNameSearchStore } from '@maarc/core/models/stores/nameSearchStore';
 import { useUniqueComponentsStore } from '@maarc/core/app/globalStores/uniqueComponents';
-import { useEditorLocalConfigStore, selectionSizeLimits } from '@maarc/core/app/localConfig/editorLocalConfig';
+import { useEditorLocalConfigStore } from '@maarc/core/app/localConfig/editorLocalConfig';
+import { toolBoxSelectionConfigSchema } from '@maarc/core/models/schemas';
+import SchemaConfigNode from './configs/shared/SchemaConfigNode.vue';
 import { useMainCvsDispatcher } from '@maarc/core/models/cvs/dispatchers/mainCvsDispatcher';
 import StringReplace from './StringReplace.vue';
 import ConfigSection from './configs/shared/ConfigSection.vue';
@@ -29,7 +31,8 @@ const { creatingLinkType } = storeToRefs(pointLinkStore)
 const stashStore = useStashStore()
 const nameSearchStore = useNameSearchStore()
 const { showPop } = useUniqueComponentsStore()
-const { duplicateNameDistThrs, selectionSize, blankClickBehavior, selectionLockedBehavior } = storeToRefs(useEditorLocalConfigStore())
+const editorLocalConfigStore = useEditorLocalConfigStore()
+const { duplicateNameDistThrs } = storeToRefs(editorLocalConfigStore)
 const { visitorMode } = storeToRefs(useMainCvsDispatcher())
 const mustBackup = defineModel<boolean>()
 
@@ -81,7 +84,7 @@ defineExpose({
     <ToolItem>
         <button @click="end();envStore.createTextTag();fd()"><img :src="textTagIcon"/><span>创建文本标签</span></button>
         <template #explain>
-            <div class="smallNote">用于添加标题/作者等，<b style="color:red">勿</b>用于标注站名</div>
+            <div class="smallNote">用于添加标题/作者等，<b style="color:var(--md-sys-color-error)">勿</b>用于标注站名</div>
             <div class="smallNote">需要线路名标签，请点击线路/地形创建</div>
         </template>
     </ToolItem>
@@ -132,7 +135,7 @@ defineExpose({
         </template>
     </ToolItem>
     <ToolItem v-if="!visitorMode">
-        <div style="display: flex;align-items: center;color:#999">
+        <div style="display: flex;align-items: center;color:var(--md-sys-color-on-surface-variant)">
             <input v-model="mustBackup" type="checkbox"/>强制生成备份
         </div>
         <template #explain>
@@ -146,33 +149,8 @@ defineExpose({
     </ToolItem>
     <ConfigSection title="批量选择功能设置">
         <table style="width: 100%;"><tbody>
-            <tr>
-                <td>选区大小</td>
-                <td>
-                    <input v-model.number="selectionSize" type="range"
-                        :min="selectionSizeLimits.min" :max="selectionSizeLimits.max" :step="0.1"/>
-                    <div>{{ selectionSize }}</div>
-                </td>
-            </tr>
-            <tr>
-                <td>点击空白</td>
-                <td>
-                    <select v-model="blankClickBehavior">
-                        <option value="exitAlways">总是退出</option>
-                        <option value="exitWhenGrouped">选区组时退出</option>
-                        <option value="none">不退出</option>
-                    </select>
-                </td>
-            </tr>
-            <tr>
-                <td>线路锁定<br/>状态处理</td>
-                <td>
-                    <select v-model="selectionLockedBehavior">
-                        <option value="exclude">不添加到选区</option>
-                        <option value="include">可添加到选区</option>
-                    </select>
-                </td>
-            </tr>
+            <SchemaConfigNode :schema="toolBoxSelectionConfigSchema" :root="editorLocalConfigStore"
+                :path="[]" root-mode />
             <tr>
                 <td>多选属性<br/>同步</td>
                 <td>
@@ -195,13 +173,11 @@ defineExpose({
 </template>
 
 <style scoped lang="scss">
-select{
-    font-size: 16px;
-}
 button{
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    max-width: 100%;
     img{
         width: 24px;
         height: 24px;

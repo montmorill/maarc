@@ -56,17 +56,18 @@ onMounted(async () => {
 <style scoped lang="scss">
 .ssoCallback{
     text-align: center;
-    padding: 20px;
+    padding: var(--md-sys-spacing-5);
+    overflow-wrap: anywhere;
 }
 .success{
-    color: olivedrab;
+    color: var(--md-sys-color-success);
 }
 .failed{
-    color: red;
+    color: var(--md-sys-color-error);
 }
 .errmsg{
     margin: 10px 0;
     font-size: 14px;
-    color: #666;
+    color: var(--md-sys-color-on-surface-variant);
 }
 </style>

@@ -274,10 +274,10 @@ onMounted(()=>{
     &>div{
         border-radius: 10px;
         margin: 16px 0px 16px 0px;
-        box-shadow: 0px 0px 5px 0px #ccc;
-        background-color: #eee;
-        overflow: hidden;
-        border: 2px solid #eee;
+        box-shadow: var(--md-sys-elevation-level1);
+        background-color: var(--md-sys-color-surface-container-high);
+        overflow: visible;
+        border: 2px solid var(--md-sys-color-surface-container-high);
         &:first-child{
             margin-top: 0px;
         }
@@ -305,7 +305,7 @@ onMounted(()=>{
             }
         }
         &.showDetail {
-            border-color: #666;
+            border-color: var(--md-sys-color-on-surface-variant);
             .preview{
                 img {
                     transform: rotate(180deg);
@@ -313,7 +313,7 @@ onMounted(()=>{
             }
         }
         .detail{
-            background-color: white;
+            background-color: var(--md-sys-color-surface);
             padding: 8px;
             h3{
                 font-size: 16px;
@@ -321,12 +321,14 @@ onMounted(()=>{
             }
             .name{
                 display: flex;
+                flex-wrap: wrap;
                 justify-content: center;
                 align-items: center;
+                gap: var(--md-sys-spacing-2);
                 input{
                     width: 120px;
-                    border-radius: 0px;
-                    border-width: 0px 0px 1px 0px;
+                    max-width: 100%;
+                    min-width: 0;
                 }
             }
             .dimensions{
@@ -334,10 +336,12 @@ onMounted(()=>{
                 &>div{
                     margin: 5px;
                     display: flex;
+                    flex-wrap: wrap;
                     align-items: center;
-                    gap: 14px;
+                    gap: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+                    min-width: 0;
                     b{
-                        color: #666;
+                        color: var(--md-sys-color-on-surface-variant);
                         font-size: 13px;
                     }
                 }
@@ -345,12 +349,12 @@ onMounted(()=>{
             .gridConfig{
                 margin-top: 8px;
                 border-radius: 5px;
-                box-shadow: 0px 0px 5px 0px #ccc;
+                box-shadow: 0px 0px 5px 0px var(--md-sys-color-outline-variant);
                 padding: 8px;
                 .gridTitle{
                     font-weight: bold;
                     font-size: 14px;
-                    color: #666;
+                    color: var(--md-sys-color-on-surface-variant);
                     margin-bottom: 8px;
                     text-align: center;
                 }
@@ -358,10 +362,12 @@ onMounted(()=>{
                     &>div{
                         margin: 5px 0;
                         display: flex;
+                        flex-wrap: wrap;
                         align-items: center;
-                        gap: 14px;
+                        gap: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+                        min-width: 0;
                         b{
-                            color: #666;
+                            color: var(--md-sys-color-on-surface-variant);
                             font-size: 13px;
                             width: 40px;
                         }
@@ -371,14 +377,16 @@ onMounted(()=>{
                     margin-top: 10px;
                     .gridLineType{
                         display: flex;
+                        flex-wrap: wrap;
                         justify-content: space-around;
+                        gap: var(--md-sys-spacing-2);
                         margin: 5px 0;
                         label{
                             display: flex;
                             align-items: center;
                             gap: 4px;
                             font-size: 13px;
-                            color: #666;
+                            color: var(--md-sys-color-on-surface-variant);
                             cursor: pointer;
                             input[type=checkbox]{
                                 margin: 0;
@@ -409,8 +417,9 @@ onMounted(()=>{
             .patternOps{
                 margin-top: 10px;
                 display: flex;
+                flex-wrap: wrap;
                 justify-content: center;
-                gap: 6px;
+                gap: var(--md-sys-spacing-2);
             }
         }
     }

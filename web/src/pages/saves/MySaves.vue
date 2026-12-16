@@ -111,7 +111,7 @@ onMounted(async () => {
         </button>
     </div>
 
-    <div v-if="guideInfo.findHelp" style="color: #666; font-size: 14px; text-align: center; margin-top: 10px;">
+    <div v-if="guideInfo.findHelp" style="color: var(--md-sys-color-on-surface-variant); font-size: 14px; text-align: center; margin-top: 10px;">
         遇到问题：{{ guideInfo.findHelp }}
     </div>
 </template>
@@ -120,12 +120,13 @@ onMounted(async () => {
 .ownerNameInH1 {
     letter-spacing: normal;
     margin-right: 0.1em;
+    overflow-wrap: anywhere;
 }
 
 .folder-nav-icon {
     width: 28px;
     height: 28px;
-    color: #f0c040;
+    color: var(--md-sys-color-warning);
     cursor: pointer;
     margin-right: 8px;
     vertical-align: middle;

@@ -71,7 +71,7 @@ async function copyQQGroup() {
 .hero-subtitle {
     font-size: 1.1rem;
     font-weight: 500;
-    color: #2563eb;
+    color: var(--md-sys-color-primary);
     margin: 0 0 16px;
 }
 
@@ -86,7 +86,7 @@ async function copyQQGroup() {
         overflow: hidden;
         border-radius: 10% / 7.15%;
         box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
-        background: #f3f4f6;
+        background: var(--md-sys-color-surface-container-low);
         transition: transform 0.2s ease, box-shadow 0.2s ease;
 
         &:hover {

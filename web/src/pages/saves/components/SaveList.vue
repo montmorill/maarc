@@ -273,7 +273,7 @@ defineExpose({ startCreating })
 </script>
 
 <template>
-    <div style="overflow-x: auto;">
+    <div class="wideTableContainer">
         <table v-if="saves" class="fullWidth index saveList">
             <tbody>
                 <tr>
@@ -314,7 +314,7 @@ defineExpose({ startCreating })
                         </div>
                     </td>
                 </tr>
-                <tr v-if="saves.length == 0" style="color: #666; font-size: 16px;">
+                <tr v-if="saves.length == 0" style="color: var(--md-sys-color-on-surface-variant); font-size: 16px;">
                     <td colspan="4">暂无存档</td>
                 </tr>
             </tbody>
@@ -493,14 +493,24 @@ defineExpose({ startCreating })
     width: 160px;
 }
 
+.saveList td {
+    overflow-wrap: anywhere;
+}
+
 .saveInfoSb {
-    input, textarea {
-        width: 180px;
+    :deep(input), :deep(textarea) {
+        width: 100%;
+        max-width: 180px;
+        min-width: 0;
     }
 
-    table {
+    :deep(table) {
         width: 100%;
         margin-bottom: 10px;
+    }
+
+    :deep(td) {
+        overflow-wrap: anywhere;
     }
 
     .downloadJsonBtn {
@@ -510,13 +520,13 @@ defineExpose({ startCreating })
 
     .rcConvertBtn {
         background: linear-gradient(to right, #33BDB6, #8F98F2);
-        color: white;
+        color: var(--md-sys-color-surface);
     }
 
     .replaceJsonInfo {
         text-align: center;
         font-size: 14px;
-        color: #333
+        color: var(--md-sys-color-on-surface)
     }
 
     .dangerZoneBtn {
@@ -526,13 +536,13 @@ defineExpose({ startCreating })
 
     .dangerOpName {
         text-align: center;
-        color: red;
+        color: var(--md-sys-color-error);
     }
 
     .deleteHint {
         text-align: center;
         font-size: 12px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         margin-bottom: 8px;
     }
 }
@@ -548,20 +558,23 @@ defineExpose({ startCreating })
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 4px 6px;
-        border-radius: 4px;
-        background-color: #f5f5f5;
+        gap: var(--md-sys-spacing-2);
+        padding: var(--md-sys-spacing-1) var(--md-sys-spacing-2);
+        border-radius: var(--md-sys-shape-corner-extra-small);
+        background-color: var(--md-sys-color-surface-container-low);
         margin-bottom: 4px;
 
         .folder-name {
+            flex: 1 1 auto;
+            min-width: 0;
             font-size: 14px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            max-width: 120px;
         }
 
         button {
+            flex-shrink: 0;
             font-size: 12px;
             padding: 2px 6px;
         }
@@ -569,15 +582,16 @@ defineExpose({ startCreating })
 }
 
 .folder-belong-empty {
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
     font-size: 14px;
     margin-bottom: 8px;
 }
 
 .howToMoveSave {
-    max-width: 400px;
+    max-width: min(400px, 100%);
     line-height: 1.6;
-    color: #333;
+    color: var(--md-sys-color-on-surface);
+    overflow-wrap: anywhere;
     ul{
         margin-left: 1em;
     }
@@ -589,28 +603,30 @@ defineExpose({ startCreating })
     left: 50%;
     transform: translateX(-50%);
     z-index: 100;
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
     font-size: 16px;
-    padding: 8px 24px;
-    background-color: cornflowerblue;
-    color: white;
+    padding: var(--md-sys-spacing-2) var(--md-sys-spacing-6);
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
     border: none;
-    border-radius: 20px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    border-radius: var(--md-sys-shape-corner-full);
+    box-shadow: var(--md-sys-elevation-level2);
     cursor: pointer;
     animation: saveOrderPulse 0.5s ease-in-out infinite alternate;
 
     &:hover {
-        background-color: #4a7fd4;
+        background-color: var(--md-sys-color-primary);
         animation-play-state: paused;
     }
 }
 
 @keyframes saveOrderPulse {
     from {
-        background-color: cornflowerblue;
+        box-shadow: var(--md-sys-elevation-level1);
     }
     to {
-        background-color: #2a5db0;
+        box-shadow: var(--md-sys-elevation-level4);
     }
 }
 </style>

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
 import ConfigSection from '../../configs/shared/ConfigSection.vue';
+import SchemaConfigNode from '../../configs/shared/SchemaConfigNode.vue';
+import { exportAccentuationSchema } from '@maarc/core/models/schemas';
 import { useRenderOptionsStore } from '@maarc/core/models/stores/renderOptionsStore';
 import { computed, onMounted, ref, watch } from 'vue';
 import { Line, LineType } from '@maarc/core/models/save';
@@ -137,24 +139,7 @@ onMounted(()=>{
                 </div>
             </td>
         </tr>
-        <tr>
-            <td style="width: 120px;">预览</td>
-            <td>
-                <input v-model="accentuationConfig.enabledPreview" type="checkbox"/>
-            </td>
-        </tr>
-        <tr>
-            <td>扩展同色目标</td>
-            <td>
-                <input v-model="accentuationConfig.spread" type="checkbox"/>
-            </td>
-        </tr>
-        <tr>
-            <td>包括地形</td>
-            <td>
-                <input v-model="accentuationConfig.terrain" type="checkbox"/>
-            </td>
-        </tr>
+        <SchemaConfigNode :schema="exportAccentuationSchema" :root="accentuationConfig" :path="[]" root-mode />
     </tbody></table>
 </ConfigSection>
 </template>
@@ -169,12 +154,12 @@ onMounted(()=>{
         display: flex;
         align-items: center;
         gap: 5px;
-        background-color: white;
-        color: #666;
+        background-color: var(--md-sys-color-surface);
+        color: var(--md-sys-color-on-surface-variant);
         padding: 3px 5px;
         border-radius: 5px;
         &>button{
-            color: #666;
+            color: var(--md-sys-color-on-surface-variant);
         }
     }
 }

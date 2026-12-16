@@ -38,14 +38,20 @@ const msg = computed(() => {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: var(--md-sys-spacing-4);
+    box-sizing: border-box;
+    text-align: center;
     .box{
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 16px;
+        gap: var(--md-sys-spacing-4);
+        max-width: 100%;
+        min-width: 0;
         .msg{
             font-size: 20px;
-            color: #666;
+            color: var(--md-sys-color-on-surface-variant);
+            overflow-wrap: anywhere;
         }
     }
 }

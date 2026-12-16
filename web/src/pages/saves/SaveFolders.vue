@@ -180,7 +180,7 @@ watch(() => route.params.folderId, () => {
         <div v-else-if="saves" class="empty-saves-tip">当前目录暂无存档</div>
     </div>
 
-    <SideBar ref="folderSb">
+    <SideBar ref="folderSb" class="folderFormSb">
         <h1>{{ isCreatingFolder ? '新建目录' : '编辑目录' }}</h1>
         <table class="fullWidth">
             <tbody>
@@ -225,23 +225,23 @@ watch(() => route.params.folderId, () => {
     }
 
     .breadcrumb-sep {
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
         margin: 0;
     }
 
     .breadcrumb-item {
         cursor: pointer;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         padding: 0px;
         border-radius: 4px;
 
         &:hover {
-            background-color: #eee;
+            background-color: var(--md-sys-color-surface-container-high);
             text-decoration: underline;
         }
 
         &.active {
-            color: #333;
+            color: var(--md-sys-color-on-surface);
             font-weight: bold;
             cursor: default;
 
@@ -255,40 +255,47 @@ watch(() => route.params.folderId, () => {
 
 .folder-ops {
     margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--md-sys-spacing-2);
     button, select{
         font-size: 16px;
+        margin: 0;
     }
 }
 
 .folder-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    padding: 10px 0 20px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid #ddd;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: var(--md-sys-spacing-3);
+    padding: var(--md-sys-spacing-2) 0 var(--md-sys-spacing-5);
+    margin-bottom: var(--md-sys-spacing-3);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
 
     .folder-card {
-        width: 120px;
+        width: auto;
+        min-width: 0;
+        box-sizing: border-box;
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 12px 8px;
-        border-radius: 8px;
-        border: 2px solid #eee;
+        padding: var(--md-sys-spacing-3) var(--md-sys-spacing-2);
+        border-radius: var(--md-sys-shape-corner-small);
+        border: 2px solid var(--md-sys-color-outline-variant);
         cursor: pointer;
         transition: all 0.2s;
-        background-color: white;
+        background-color: var(--md-sys-color-surface);
 
         &:hover {
-            border-color: cornflowerblue;
+            border-color: var(--md-sys-color-primary);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         .folder-icon {
             width: 48px;
             height: 48px;
-            color: #f0c040;
+            color: var(--md-sys-color-warning);
             margin-bottom: 6px;
         }
 
@@ -302,7 +309,7 @@ watch(() => route.params.folderId, () => {
 
         .folder-intro {
             font-size: 12px;
-            color: #999;
+            color: var(--md-sys-color-on-surface-variant);
             text-align: center;
             margin-top: 2px;
             white-space: nowrap;
@@ -314,16 +321,33 @@ watch(() => route.params.folderId, () => {
 }
 
 .danger-text {
-    color: red !important;
+    color: var(--md-sys-color-error) !important;
 
     &:hover {
-        color: darkred !important;
+        opacity: 0.8;
+    }
+}
+
+.folderFormSb {
+    :deep(table) {
+        width: 100%;
+    }
+    :deep(td:first-child) {
+        white-space: nowrap;
+    }
+    :deep(input), :deep(textarea) {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+    :deep(td) {
+        overflow-wrap: anywhere;
     }
 }
 
 .empty-saves-tip {
     text-align: center;
-    color: #666;
+    color: var(--md-sys-color-on-surface-variant);
     margin: 20px 0;
 }
 </style>

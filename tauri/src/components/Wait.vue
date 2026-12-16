@@ -66,8 +66,8 @@ defineExpose({
     gap: 60px;
 }
 .spinner {
-    border: 10px solid white;
-    border-top: 10px solid cornflowerblue;
+    border: 10px solid var(--md-sys-color-surface);
+    border-top: 10px solid var(--md-sys-color-primary);
     box-sizing: border-box;
     width: 70px;
     height: 70px;
@@ -79,8 +79,7 @@ defineExpose({
     }
 }
 .cancelWaiting{
-    width: 100px;
+    min-width: 100px;
     box-sizing: border-box;
-    border: 2px solid white;
 }
 </style>

@@ -161,28 +161,29 @@ defineExpose({ open, close });
 .genericFileUpload {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--md-sys-spacing-3);
+    min-width: 0;
 }
 
 .dropZone {
-    border: 2px dashed #aaa;
+    border: 2px dashed var(--md-sys-color-outline);
     border-radius: 8px;
     padding: 30px 10px;
     text-align: center;
     cursor: pointer;
     transition: border-color 0.2s, background-color 0.2s;
-    color: #666;
+    color: var(--md-sys-color-on-surface-variant);
     input[type='file'] {
         display: none;
     }
     &.dragging {
-        border-color: cornflowerblue;
-        background-color: #f0f6ff;
-        color: cornflowerblue;
+        border-color: var(--md-sys-color-primary);
+        background-color: var(--md-sys-color-info-container);
+        color: var(--md-sys-color-primary);
     }
     &:hover {
-        border-color: cornflowerblue;
-        color: cornflowerblue;
+        border-color: var(--md-sys-color-primary);
+        color: var(--md-sys-color-primary);
     }
 }
 
@@ -193,18 +194,22 @@ defineExpose({ open, close });
 
 .fileInfo {
     font-size: 13px;
-    color: #333;
+    color: var(--md-sys-color-on-surface);
+    min-width: 0;
     .infoRow {
         display: flex;
-        gap: 6px;
+        flex-wrap: wrap;
+        gap: var(--md-sys-spacing-1);
         margin-bottom: 4px;
     }
     .label {
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         white-space: nowrap;
     }
     .fileName {
+        min-width: 0;
         word-break: break-all;
+        overflow-wrap: anywhere;
     }
 }
 
@@ -212,12 +217,15 @@ defineExpose({ open, close });
     display: flex;
     flex-direction: column;
     gap: 4px;
+    min-width: 0;
     label {
         font-size: 13px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
     }
     input {
         width: 100%;
+        max-width: 100%;
+        min-width: 0;
         margin: 0;
         box-sizing: border-box;
     }

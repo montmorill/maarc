@@ -53,8 +53,8 @@ onUnmounted(()=>{
     }
     .loading{
         position: relative;
-        background-color: #ccc;
-        border:2px solid #ccc;
+        background-color: var(--md-sys-color-outline-variant);
+        border:2px solid var(--md-sys-color-outline-variant);
         height:1em;
         overflow: hidden;
         margin-top: 15px;
@@ -64,7 +64,7 @@ onUnmounted(()=>{
         top: 0px;
         bottom: 0px;
         width: 100px;
-        background-color: white;
-        box-shadow: 0px 0px 40px 40px white;
+        background-color: var(--md-sys-color-surface);
+        box-shadow: 0px 0px 40px 40px var(--md-sys-color-surface);
     }
 </style>

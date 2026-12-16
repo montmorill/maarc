@@ -23,46 +23,10 @@ onMounted(()=>{
 </script>
 
 <template>
-    <div class="noticeOuter">
-        <div class="notice" :class="props.type" :style="{maxWidth:maxWidth}">
-            <div class="noticeTitle">{{ title }}</div>
+    <div class="md-notice-outer">
+        <div class="md-notice" :class="`md-notice--${props.type}`" :style="{maxWidth:maxWidth}">
+            <div class="md-notice__title">{{ title }}</div>
             <slot></slot>
         </div>
     </div>
 </template>
-
-<style scoped>
-.noticeTitle{
-    font-size: 20px;
-    padding-bottom: 3px;
-    margin-bottom: 3px;
-}
-.notice.danger{
-    background-color: red;
-    color:white
-}
-.notice.warn{
-    background-color: orange;
-    color:white
-}
-.notice.info{
-    background-color: #666;
-    color:white
-}
-.notice.success{
-    background-color: green;
-    color:white
-}
-.notice{
-    border-radius: 5px;
-    padding: 10px;
-    font-size: 14px;
-    margin: 5px;
-    white-space: wrap;
-    text-align: left;
-}
-.noticeOuter{
-    display: flex;
-    justify-content: center;
-}
-</style>

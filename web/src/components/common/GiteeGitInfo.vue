@@ -49,10 +49,11 @@ onMounted(()=>{
 
 <style>
     .osc_pro_color {color: #4183c4 !important;}
-    .osc_panel_color {background-color: #ffffff !important;}
-    .osc_background_color {background-color: #ffffff !important;}
-    .osc_border_color {border-color: #e3e9ed !important;}
-    .osc_desc_color {color: #666666 !important;}
+    .osc_panel_color {background-color: var(--md-sys-color-surface) !important;}
+    .osc_background_color {background-color: var(--md-sys-color-surface) !important;}
+    .osc_border_color {border-color: var(--md-sys-color-outline-variant) !important;}
+    #osc-gitee-widget-tag { max-width: 100%; overflow-x: auto; }
+    .osc_desc_color {color: var(--md-sys-color-on-surface-variant) !important;}
     .osc_link_color * {color: #9b9b9b !important;}
 </style>
 
@@ -66,8 +67,8 @@ onMounted(()=>{
     margin: 15px 0px 10px;
     &>div{
         font-size: 14px;
-        color: #666;
-        background-color: #eee;
+        color: var(--md-sys-color-on-surface-variant);
+        background-color: var(--md-sys-color-surface-container-high);
         padding: 5px 10px;
         border-radius: 6px;
     }

@@ -201,6 +201,20 @@ onMounted(()=>{
 </template>
 
 <style scoped lang="scss">
+.conditions{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--md-sys-spacing-2);
+    margin: var(--md-sys-spacing-3) 0;
+    input{
+        max-width: 100%;
+        margin: 0;
+    }
+    select{
+        max-width: 100%;
+    }
+}
 .time{
     font-size: 14px;
 }

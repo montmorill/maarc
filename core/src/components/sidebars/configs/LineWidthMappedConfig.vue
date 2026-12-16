@@ -117,7 +117,7 @@ onMounted(()=>{
         width: 75px;
         margin: 0px;
         &::placeholder {
-            color: #aaa;
+            color: var(--md-sys-color-outline);
         }
     }
 }

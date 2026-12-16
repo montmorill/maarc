@@ -122,9 +122,10 @@ async function copyQQGroup(){
 
 .avatar-row {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 4px;
-    margin-top: 12px;
+    gap: var(--md-sys-spacing-1);
+    margin-top: var(--md-sys-spacing-3);
 }
 
 .avatar {

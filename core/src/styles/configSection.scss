@@ -1,47 +1,52 @@
-.configSection{
-    h2{
+.configSection {
+    h2 {
         display: flex;
         align-items: center;
-        color: #999;
-        font-size: 20px;
         gap: 6px;
-        margin: 5px;
-        border-top: 1px solid #ccc;
-        padding-top: 5px;
+        margin: 8px 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--md-sys-color-outline-variant);
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: var(--md-sys-typescale-title-medium-size);
+        line-height: var(--md-sys-typescale-title-medium-line-height);
+        font-weight: 500;
         cursor: pointer;
         user-select: none;
-        .special{
-            color: rgb(111, 180, 111);
+        transition: color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+        .special {
+            color: var(--md-sys-color-tertiary);
         }
-        .shownStatusIcon{
+        .shownStatusIcon {
             width: 20px;
             height: 20px;
-            img{
+            img {
                 transform: rotate(-90deg);
+                transition: transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
             }
         }
-        &.sectorShown{
-            color: black;
-            .special{
-                color: green;
+        &.sectorShown {
+            color: var(--md-sys-color-on-surface);
+            .special {
+                color: var(--md-sys-color-primary);
             }
-            img{
+            img {
                 transform: rotate(0deg);
                 filter: brightness(0);
             }
         }
     }
-    .explain{
-        font-size: 14px;
-        color: #666;
-        p{
+    .explain {
+        font-size: var(--md-sys-typescale-body-small-size);
+        line-height: var(--md-sys-typescale-body-small-line-height);
+        color: var(--md-sys-color-on-surface-variant);
+        p {
             margin-bottom: 0.5em;
         }
     }
-    td{
+    td {
         min-width: 40px;
     }
-    input[type=number]{
+    input[type=number] {
         width: 100px;
     }
 }

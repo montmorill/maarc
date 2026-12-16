@@ -122,6 +122,8 @@ function create() {
 <style scoped lang="scss">
 input{
     width: 120px;
+    max-width: 100%;
+    min-width: 0;
     margin: 5px 0px;
 }
 .btns{

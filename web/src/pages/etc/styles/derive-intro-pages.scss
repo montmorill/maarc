@@ -2,7 +2,7 @@
     max-width: 960px;
     margin: 0 auto;
     padding: 32px 20px 48px;
-    color: #1f2937;
+    color: var(--md-sys-color-on-surface);
     line-height: 1.6;
 
     .hero {
@@ -20,12 +20,12 @@
             font-size: 2rem;
             font-weight: 700;
             margin: 0 0 12px;
-            color: #111827;
+            color: var(--md-sys-color-on-surface);
             margin-top: 10px;
             margin-bottom: 10px;
             padding-bottom: 0px;
             padding-top: 0px;
-            border-bottom: 1px solid #ccc;
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
             letter-spacing: normal;
         }
 
@@ -33,7 +33,7 @@
             font-size: 1.05rem;
             max-width: 720px;
             margin: 0 auto 24px;
-            color: #4b5563;
+            color: var(--md-sys-color-on-surface-variant);
         }
 
         .hero-actions {
@@ -49,26 +49,28 @@
         align-items: center;
         justify-content: center;
         padding: 10px 22px;
-        border-radius: 999px;
-        border: 1px solid #d1d5db;
-        color: #374151;
+        border-radius: var(--md-sys-shape-corner-full);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        color: var(--md-sys-color-on-surface);
         text-decoration: none;
         font-weight: 500;
+        max-width: 100%;
+        box-sizing: border-box;
         transition: all 0.2s ease;
 
         &:hover {
-            border-color: #9ca3af;
-            color: #111827;
+            border-color: var(--md-sys-color-on-surface-variant);
+            color: var(--md-sys-color-on-surface);
         }
 
         &.primary {
-            border-color: cornflowerblue;
-            background: cornflowerblue;
-            color: #fff;
+            border-color: var(--md-sys-color-primary);
+            background: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
 
             &:hover {
-                background: #1d4ed8;
-                border-color: #1d4ed8;
+                background: var(--md-sys-color-primary);
+                border-color: var(--md-sys-color-primary);
             }
         }
     }
@@ -80,7 +82,7 @@
             font-size: 1.4rem;
             font-weight: 600;
             margin: 0 0 20px;
-            color: #111827;
+            color: var(--md-sys-color-on-surface);
         }
     }
 
@@ -93,8 +95,9 @@
     .card {
         display: flex;
         flex-direction: column;
-        border: 1px solid #e5e7eb;
-        border-radius: 16px;
+        min-width: 0;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-corner-large);
         overflow: hidden;
         text-decoration: none;
         color: inherit;
@@ -103,14 +106,14 @@
         &:hover {
             transform: translateY(-4px);
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-            border-color: #d1d5db;
+            border-color: var(--md-sys-color-outline-variant);
         }
 
         .card-image-wrap {
             width: 100%;
             aspect-ratio: 16 / 10;
             overflow: hidden;
-            background: #f3f4f6;
+            background: var(--md-sys-color-surface-container-low);
 
             .card-image {
                 width: 100%;
@@ -125,20 +128,22 @@
         }
 
         .card-body {
-            padding: 16px;
+            padding: var(--md-sys-spacing-4);
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
 
         .card-title {
             font-size: 1.05rem;
             font-weight: 600;
             margin: 0 0 6px;
-            color: #111827;
+            color: var(--md-sys-color-on-surface);
         }
 
         .card-sub {
             font-size: 0.9rem;
             margin: 0;
-            color: #6b7280;
+            color: var(--md-sys-color-on-surface-variant);
         }
     }
 
@@ -148,10 +153,12 @@
         gap: 20px;
 
         .feature {
-            padding: 20px;
-            border: 1px solid #e5e7eb;
-            border-radius: 16px;
+            padding: var(--md-sys-spacing-5);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-sys-shape-corner-large);
             text-align: center;
+            min-width: 0;
+            overflow-wrap: anywhere;
 
             .feature-icon {
                 display: inline-block;
@@ -163,13 +170,13 @@
                 font-size: 1.05rem;
                 font-weight: 600;
                 margin: 0 0 8px;
-                color: #111827;
+                color: var(--md-sys-color-on-surface);
             }
 
             .feature-text {
                 font-size: 0.92rem;
                 margin: 0;
-                color: #4b5563;
+                color: var(--md-sys-color-on-surface-variant);
             }
         }
     }
@@ -191,7 +198,7 @@
                 object-fit: contain;
                 border-radius: 12px;
                 flex-shrink: 0;
-                background: #f3f4f6;
+                background: var(--md-sys-color-surface-container-low);
             }
 
             .fork-info {
@@ -202,13 +209,14 @@
 
     .footer {
         text-align: center;
-        padding-top: 24px;
-        border-top: 1px solid #e5e7eb;
+        padding-top: var(--md-sys-spacing-6);
+        border-top: 1px solid var(--md-sys-color-outline-variant);
         font-size: 0.95rem;
-        color: #4b5563;
+        color: var(--md-sys-color-on-surface-variant);
+        overflow-wrap: anywhere;
 
         a {
-            color: cornflowerblue;
+            color: var(--md-sys-color-primary);
             text-decoration: none;
 
             &:hover {
@@ -220,7 +228,7 @@
 
 @media (max-width: 768px) {
     .derive-page {
-        padding: 24px 16px 40px;
+        padding: var(--md-sys-spacing-6) var(--md-sys-spacing-4) var(--md-sys-spacing-8);
 
         .hero {
             .hero-title {

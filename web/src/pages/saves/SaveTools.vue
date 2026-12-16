@@ -74,40 +74,43 @@ const list: ToolItem[] = [
 
 <style scoped lang="scss">
 .app-tools {
-    padding: 20px;
+    padding: var(--md-sys-spacing-5);
     max-width: 1200px;
     margin: 0 auto;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
 }
 .problem-notice {
-    margin-bottom: 20px;
-    padding: 12px 16px;
-    background-color: #fffbe6;
-    border: 1px solid #ffe58f;
-    border-radius: 8px;
-    color: #ad6800;
+    margin-bottom: var(--md-sys-spacing-5);
+    padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+    background-color: var(--md-sys-color-warning-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-small);
+    color: var(--md-sys-color-on-warning-container);
     font-size: 14px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--md-sys-elevation-level1);
 }
 .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: var(--md-sys-spacing-5);
     margin-bottom: 200px;
 }
 .tool-card {
     display: flex;
     flex-direction: column;
-    padding: 20px;
-    background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    min-width: 0;
+    padding: var(--md-sys-spacing-5);
+    background-color: var(--md-sys-color-surface);
+    border-radius: var(--md-sys-shape-corner-medium);
+    box-shadow: var(--md-sys-elevation-level2);
     text-decoration: none;
     color: inherit;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .tool-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    box-shadow: var(--md-sys-elevation-level3);
 }
 .tool-header {
     display: flex;
@@ -118,30 +121,32 @@ const list: ToolItem[] = [
 .tool-name {
     font-size: 18px;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--md-sys-color-on-surface);
+    min-width: 0;
 }
 .tool-new-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 2px 8px;
-    background: linear-gradient(135deg, #ff4d4f, #ff7875);
-    color: #ffffff;
+    background-color: var(--md-sys-color-error);
+    color: var(--md-sys-color-on-error);
     font-size: 11px;
     font-weight: 700;
-    border-radius: 10px;
-    box-shadow: 0 2px 6px rgba(255, 77, 79, 0.3);
+    border-radius: var(--md-sys-shape-corner-full);
+    box-shadow: var(--md-sys-elevation-level1);
     flex-shrink: 0;
 }
 .tool-author {
     font-size: 13px;
-    color: #666666;
+    color: var(--md-sys-color-on-surface-variant);
     margin-bottom: 12px;
 }
 .tool-desc {
     font-size: 14px;
-    color: #444444;
+    color: var(--md-sys-color-on-surface-variant);
     line-height: 1.5;
     flex-grow: 1;
+    overflow-wrap: anywhere;
 }
 </style>

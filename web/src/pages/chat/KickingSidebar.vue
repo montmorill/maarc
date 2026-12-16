@@ -218,34 +218,28 @@ defineExpose({ extend })
 
 <style lang="scss" scoped>
 .kickingSidebarContent {
-    padding: 20px 10px;
+    padding: var(--md-sys-spacing-4) var(--md-sys-spacing-3);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--md-sys-spacing-4);
+    min-width: 0;
+    overflow-wrap: anywhere;
     .ownerSection, .guestSection {
-        border: 1px solid #ddd;
+        border: 1px solid var(--md-sys-color-surface-container-highest);
         border-radius: 8px;
         padding: 10px;
-        background-color: #fffbe6;
+        background-color: var(--md-sys-color-warning-container);
         display: flex;
         flex-direction: column;
         gap: 8px;
     }
     .danger {
-        background-color: #dc3545;
-        color: white;
-        border: none;
-        border-radius: 6px;
-        padding: 6px 12px;
-        cursor: pointer;
-        &:hover {
-            background-color: #c82333;
-        }
+        align-self: stretch;
     }
     .occupancyText {
         margin: 0;
         font-size: 13px;
-        color: #856404;
+        color: var(--md-sys-color-warning);
     }
     .referenceDisplay {
         display: flex;
@@ -256,12 +250,12 @@ defineExpose({ extend })
         .referenceLabel {
             margin: 0;
             font-size: 13px;
-            color: #333;
+            color: var(--md-sys-color-on-surface);
         }
         .referenceTime {
             font-size: 19px;
             font-weight: bold;
-            color: #333;
+            color: var(--md-sys-color-on-surface);
             span {
                 margin-right: 4px;
             }
@@ -269,11 +263,11 @@ defineExpose({ extend })
     }
     .referenceSecondary {
         font-size: 12px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
     }
     .takeoverWaiting {
         font-size: 14px;
-        color: #856404;
+        color: var(--md-sys-color-warning);
         text-align: center;
         padding: 6px 0;
     }

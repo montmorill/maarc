@@ -252,8 +252,8 @@ onUnmounted(()=>{
 <style scoped lang="scss">
 .favoriteTip{
     text-align: center;
-    color: #666;
-    padding: 20px 0px;
+    color: var(--md-sys-color-on-surface-variant);
+    padding: var(--md-sys-spacing-5) 0;
     a{
         color: inherit;
         text-decoration: underline;
@@ -261,10 +261,10 @@ onUnmounted(()=>{
 }
 .autoRefreshRow{
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
-    align-items: center;
-    gap: 6px;
+    gap: var(--md-sys-spacing-2);
     min-height: 24px;
     .configToggle{
         font-size: 12px;
@@ -273,20 +273,20 @@ onUnmounted(()=>{
         width: 10px;
         height: 10px;
         border-radius: 50%;
-        background-color: #999;
+        background-color: var(--md-sys-color-on-surface-variant);
         transition: background-color 0.3s ease;
         &.active{
-            background-color: #4caf50;
+            background-color: var(--md-sys-color-success);
         }
     }
     select{
-        font-size: 14px;
-        padding: 2px 4px;
-        margin: 0px;
+        margin: 0;
     }
 }
 .scrollShadowWrap{
     position: relative;
+    min-width: 0;
+    max-width: 100%;
     &::before, &::after{
         content: '';
         position: absolute;
@@ -318,10 +318,12 @@ onUnmounted(()=>{
     flex-direction: row;
     flex-wrap: nowrap;
     max-width: 100%;
+    box-sizing: border-box;
     overflow-x: auto;
     justify-content: flex-start;
-    padding: 15px;
+    padding: var(--md-sys-spacing-4);
     &>div{
+        min-width: 0;
         flex-shrink: 0;
         flex-grow: 0;
         display: flex;
@@ -337,7 +339,7 @@ onUnmounted(()=>{
         }
         .cvsOwner, .cvsData{
             font-size: 0.8em;
-            color: #666;
+            color: var(--md-sys-color-on-surface-variant);
         }
         .cvsOwner{
             min-width: 80px;

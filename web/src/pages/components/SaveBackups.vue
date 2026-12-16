@@ -46,6 +46,7 @@ onMounted(async()=>{
 </script>
 
 <template>
+<div class="wideTableContainer">
 <table class="fullWidth">
     <tr v-for="b in backups">
         <td>
@@ -58,17 +59,20 @@ onMounted(async()=>{
         </td>
     </tr>
 </table>
+</div>
 </template>
 
 <style lang="scss" scoped>
 .file-time{
     font-size: 14px;
+    overflow-wrap: anywhere;
 }
 .file-size{
     font-size: 14px;
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
 }
 .ops{
+    white-space: nowrap;
     button:last-child{
         margin-left: 10px;
     }

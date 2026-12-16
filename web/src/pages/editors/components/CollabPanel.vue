@@ -216,12 +216,12 @@ defineExpose({ notifyCollabClosed, notifyRoomClosed })
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    border-radius: 6px;
-    background-color: white;
+    border-radius: var(--md-sys-shape-corner-small);
+    background-color: var(--md-sys-color-surface);
     transition: background-color 0.2s;
-    box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.3);
+    box-shadow: var(--md-sys-elevation-level2);
     &:hover {
-        background-color: #e0e0e0;
+        background-color: var(--md-sys-color-surface-container-high);
     }
     img {
         width: 22px;
@@ -229,19 +229,21 @@ defineExpose({ notifyCollabClosed, notifyRoomClosed })
     }
 }
 .collabPanel {
-    padding: 20px 10px;
+    padding: var(--md-sys-spacing-4) var(--md-sys-spacing-3);
     height: 100%;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--md-sys-spacing-4);
+    min-width: 0;
+    overflow-wrap: anywhere;
     .header {
         font-size: 18px;
         font-weight: bold;
     }
     .sectionTitle {
         font-size: 13px;
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
         margin-bottom: 6px;
     }
     .row {
@@ -255,20 +257,20 @@ defineExpose({ notifyCollabClosed, notifyRoomClosed })
         .toggleBtn {
             border: none;
             border-radius: 6px;
-            background-color: #aaa;
-            color: white;
+            background-color: var(--md-sys-color-outline);
+            color: var(--md-sys-color-surface);
             cursor: pointer;
             padding-left: 16px;
             padding-right: 16px;
             &.on {
-                background-color: #4a90e2;
+                background-color: var(--md-sys-color-primary);
             }
         }
         .stateText {
             font-size: 15px;
-            color: #999;
+            color: var(--md-sys-color-on-surface-variant);
             &.on {
-                color: #4a90e2;
+                color: var(--md-sys-color-primary);
             }
         }
     }
@@ -279,21 +281,25 @@ defineExpose({ notifyCollabClosed, notifyRoomClosed })
         .ackItem {
             display: flex;
             align-items: flex-start;
-            gap: 6px;
+            gap: var(--md-sys-spacing-2);
             font-size: 13px;
             line-height: 1.5;
-            color: #666;
+            color: var(--md-sys-color-on-surface-variant);
             cursor: pointer;
             input {
                 flex-shrink: 0;
                 margin-top: 3px;
                 cursor: pointer;
             }
+            span {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
         }
     }
     .sessionStatus {
         font-size: 14px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         text-align: center;
     }
     .members {
@@ -304,6 +310,7 @@ defineExpose({ notifyCollabClosed, notifyRoomClosed })
             font-size: 14px;
             line-height: 1.9;
             .memberName {
+                min-width: 0;
                 overflow: hidden;
                 text-overflow: ellipsis;
                 white-space: nowrap;
@@ -311,14 +318,16 @@ defineExpose({ notifyCollabClosed, notifyRoomClosed })
             .badge {
                 flex-shrink: 0;
                 font-size: 12px;
-                border-radius: 4px;
+                border-radius: var(--md-sys-shape-corner-extra-small);
                 padding: 0 5px;
-                color: white;
+                color: var(--md-sys-color-on-primary);
                 &.owner {
-                    background-color: #e8a33d;
+                    background-color: var(--md-sys-color-warning);
+                    color: var(--md-sys-color-on-warning);
                 }
                 &.me {
-                    background-color: #4a90e2;
+                    background-color: var(--md-sys-color-primary);
+                    color: var(--md-sys-color-on-primary);
                 }
             }
         }
@@ -332,10 +341,10 @@ defineExpose({ notifyCollabClosed, notifyRoomClosed })
             flex: 1;
             min-height: 120px;
             overflow-y: auto;
-            border: 1px solid #ddd;
+            border: 1px solid var(--md-sys-color-surface-container-highest);
             border-radius: 8px;
             padding: 8px;
-            background-color: #f9f9f9;
+            background-color: var(--md-sys-color-surface-container-low);
             display: flex;
             flex-direction: column;
             gap: 4px;
@@ -343,8 +352,9 @@ defineExpose({ notifyCollabClosed, notifyRoomClosed })
                 font-size: 13px;
                 line-height: 1.5;
                 word-break: break-word;
+                overflow-wrap: anywhere;
                 .time {
-                    color: #999;
+                    color: var(--md-sys-color-on-surface-variant);
                     margin-right: 6px;
                 }
                 .userName {
@@ -355,7 +365,7 @@ defineExpose({ notifyCollabClosed, notifyRoomClosed })
                 &.join,
                 &.leave {
                     text-align: center;
-                    color: #856404;
+                    color: var(--md-sys-color-warning);
                     font-style: italic;
                     .userName {
                         font-weight: normal;
@@ -364,7 +374,7 @@ defineExpose({ notifyCollabClosed, notifyRoomClosed })
             }
             .emptyTip {
                 align-self: center;
-                color: #999;
+                color: var(--md-sys-color-on-surface-variant);
                 margin-top: auto;
                 margin-bottom: auto;
             }
@@ -372,7 +382,7 @@ defineExpose({ notifyCollabClosed, notifyRoomClosed })
     }
     .tips {
         font-size: 13px;
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
         line-height: 1.6;
     }
 }

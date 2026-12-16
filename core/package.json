@@ -32,6 +32,7 @@
     "pinia-plugin-persistedstate": "^4.7.1",
     "pinyin-pro": "^3.29.5",
     "rfdc": "^1.4.1",
+    "schemastery": "^3.18.0",
     "svgo": "^4.1.0",
     "to-jyutping": "^3.1.1",
     "upng-js": "^2.1.0",

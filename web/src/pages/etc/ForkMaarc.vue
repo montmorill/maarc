@@ -95,13 +95,13 @@ onMounted(()=>window.setTimeout(()=>{show.value = true}, 10))
 @use './styles/derive-intro-pages.scss';
 
 a {
-    color: cornflowerblue;
+    color: var(--md-sys-color-primary);
     text-decoration: underline;
 }
 
 .fork-placeholder {
-    border: 2px dashed #9ca3af;
-    color: #6b7280;
+    border: 2px dashed var(--md-sys-color-on-surface-variant);
+    color: var(--md-sys-color-on-surface-variant);
     cursor: default;
 
     &:hover {
@@ -117,8 +117,8 @@ a {
         align-items: center;
         justify-content: center;
         font-size: 32px;
-        color: #9ca3af;
-        border: 2px dashed #d1d5db;
+        color: var(--md-sys-color-on-surface-variant);
+        border: 2px dashed var(--md-sys-color-outline-variant);
         border-radius: 12px;
     }
 }

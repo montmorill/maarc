@@ -136,8 +136,10 @@ loadComments(true)
 .commentList {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    width: 260px;
+    gap: var(--md-sys-spacing-3);
+    width: 100%;
+    max-width: 360px;
+    min-width: 0;
 }
 .list {
     display: flex;
@@ -147,29 +149,36 @@ loadComments(true)
     overflow-y: auto;
 }
 .item {
-    padding: 8px 12px;
-    border-radius: 6px;
-    background-color: #f5f5f5;
+    min-width: 0;
+    padding: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+    border-radius: var(--md-sys-shape-corner-small);
+    background-color: var(--md-sys-color-surface-container-low);
 }
 .item.rule {
-    background-color: #e8f4fd;
-    border-left: 3px solid #1890ff;
+    background-color: var(--md-sys-color-info-container);
+    border-left: 3px solid var(--md-sys-color-primary);
 }
 .item.warn {
-    background-color: #fff2f0;
-    border-left: 3px solid #ff4d4f;
+    background-color: var(--md-sys-color-error-container);
+    border-left: 3px solid var(--md-sys-color-error);
 }
 .meta {
     display: flex;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: var(--md-sys-spacing-2);
     align-items: center;
-    font-size: 12px;
-    color: #666;
+    font-size: var(--md-sys-typescale-body-small-size);
+    color: var(--md-sys-color-on-surface-variant);
     margin-bottom: 4px;
+}
+.content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
 .author {
     font-weight: bold;
-    color: #333;
+    color: var(--md-sys-color-on-surface);
 }
 .tag {
     font-size: 11px;
@@ -177,12 +186,12 @@ loadComments(true)
     border-radius: 4px;
 }
 .ruleTag {
-    background-color: #1890ff;
-    color: white;
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
 }
 .warnTag {
-    background-color: #ff4d4f;
-    color: white;
+    background-color: var(--md-sys-color-error);
+    color: var(--md-sys-color-on-error);
 }
 .item.deprecated {
     filter: saturate(0.5);
@@ -190,20 +199,20 @@ loadComments(true)
 .deprecateBtn {
     margin-left: auto;
     cursor: pointer;
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
     font-size: 14px;
     line-height: 1;
     padding: 2px 4px;
     border-radius: 4px;
 }
 .deprecateBtn:hover {
-    color: #ff4d4f;
-    background-color: #f5f5f5;
+    color: var(--md-sys-color-error);
+    background-color: var(--md-sys-color-surface-container-low);
 }
 .empty,
 .loading {
     text-align: center;
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
     padding: 20px;
 }
 .loadMore {
@@ -212,29 +221,26 @@ loadComments(true)
 .controls {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding-top: 10px;
-    border-top: 1px solid #ddd;
-    align-items: center;
+    gap: var(--md-sys-spacing-2);
+    padding-top: var(--md-sys-spacing-3);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    align-items: stretch;
+    min-width: 0;
 }
 .controls select {
-    width: 120px;
-    padding: 4px 8px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
+    width: auto;
+    max-width: 100%;
+    align-self: flex-start;
 }
 .controls textarea {
-    resize: vertical;
-    padding: 8px 12px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-    font-size: 14px;
     width: 100%;
-    max-width: 300px;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 .controls button {
-    padding-left: 20px;
-    padding-right: 20px;
+    align-self: center;
+    min-width: 96px;
 }
 h2 {
     text-align: center;
@@ -250,8 +256,9 @@ h2 {
 .helpText {
     font-size: 14px;
     line-height: 1.6;
-    color: #333;
-    max-width: 280px;
+    color: var(--md-sys-color-on-surface);
+    max-width: min(280px, 100%);
     text-indent: 2em;
+    overflow-wrap: anywhere;
 }
 </style>

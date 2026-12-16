@@ -103,7 +103,7 @@ onMounted(async() => {
         </div>
         <a href="https://gitee.com/au114514/aarc/commits/master" target="_blank">查看所有更新</a>
     </h2>
-    <div style="color: palevioletred; margin-bottom: 8px;">遇到意外情况，请加qq交流群并<b>私聊</b>群主提供存档号，不要在群里@</div>
+    <div style="color: var(--md-sys-color-secondary); margin-bottom: 8px;">遇到意外情况，请加qq交流群并<b>私聊</b>群主提供存档号，不要在群里@</div>
     <div v-if="!data" class="loading">
       加载中...
     </div>
@@ -126,7 +126,7 @@ onMounted(async() => {
 
 <style scoped lang="scss">
 .recent-updates {
-    background-color: #eee;
+    background-color: var(--md-sys-color-surface-container-high);
     padding: 10px 10px;
     font-family: sans-serif;
     border-radius: 10px;
@@ -134,7 +134,7 @@ onMounted(async() => {
 
 .spark-mark{
     display: inline-block;
-    background-color: white;
+    background-color: var(--md-sys-color-surface);
     width: 26px;
     height: 26px;
     border-radius: 6px;
@@ -145,13 +145,15 @@ onMounted(async() => {
 .updates-title {
     font-size: 19px;
     font-weight: 600;
-    color: #333;
+    color: var(--md-sys-color-on-surface);
     margin-bottom: 14px;
     display: flex;
+    flex-wrap: wrap;
+    gap: var(--md-sys-spacing-2);
     justify-content: space-between;
     align-items: center;
     a{
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
         font-size: 13px;
         font-weight: normal;
     }
@@ -160,7 +162,7 @@ onMounted(async() => {
 .loading,
 .no-updates {
     text-align: center;
-    color: #666;
+    color: var(--md-sys-color-on-surface-variant);
     padding: 40px 0;
     font-size: 16px;
 }
@@ -173,11 +175,11 @@ onMounted(async() => {
 
 .update-item {
     padding: 8px 0;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--md-sys-color-surface-container-low);
     display: flex;
     gap: 8px;
     align-items: center;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
     &:first-child{
         padding-top: 0px;
     }
@@ -188,26 +190,30 @@ onMounted(async() => {
 }
 
 .update-date {
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
     font-size: 12px;
     font-weight: 400;
 }
 
 .update-author {
     font-weight: 500;
-    color: #333;
+    color: var(--md-sys-color-on-surface);
     font-size: 15px;
     width: 100px;
+    max-width: 100%;
     text-align: center;
     flex-shrink: 0;
 }
 
 .update-content {
-    color: #666;
+    flex: 1 1 160px;
+    min-width: 0;
+    color: var(--md-sys-color-on-surface-variant);
     font-size: 14px;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
     &:deep(a){
-        color: cornflowerblue;
+        color: var(--md-sys-color-primary);
     }
 }
 
@@ -216,20 +222,23 @@ onMounted(async() => {
     bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
-    background-color: #ff6b6b;
-    color: white;
-    padding: 10px 24px;
-    border-radius: 24px;
-    font-size: 14px;
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    padding: var(--md-sys-spacing-3) var(--md-sys-spacing-6);
+    border-radius: var(--md-sys-shape-corner-full);
+    font-size: var(--md-sys-typescale-label-large-size);
     font-weight: 500;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+    box-shadow: var(--md-sys-elevation-level2);
     z-index: 1000;
     transition: all 0.3s ease;
+    text-align: center;
     
     &:hover {
-        background-color: #ff5252;
-        box-shadow: 0 6px 16px rgba(255, 107, 107, 0.5);
+        background-color: var(--md-sys-color-primary);
+        box-shadow: var(--md-sys-elevation-level3);
         transform: translateX(-50%) translateY(-2px);
     }
     

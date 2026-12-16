@@ -239,12 +239,14 @@ $serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
 
 .home-official{
     padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    overflow-wrap: anywhere;
 }
 .marginedSection{
-    margin: 30px auto;
+    margin: var(--md-sys-spacing-8) auto;
+    min-width: 0;
     .userTypeNote{
         text-align: center;
-        color: palevioletred;
+        color: var(--md-sys-color-secondary);
     }
 }
 
@@ -267,14 +269,14 @@ $serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
             font-weight: bold;
             letter-spacing: 4px;
             padding-left: 4px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, var(--md-sys-color-primary), #764ba2);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
         }
         .heroSmall{
             font-size: 16px;
-            color: #5a5f6e;
+            color: var(--md-sys-color-on-surface-variant);
         }
     }
     @media screen and (max-width: 768px) {
@@ -291,60 +293,69 @@ $serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
 }
 
 .upgradeGuide, .coopRules{
-    border-radius: 12px;
-    padding: 12px 16px;
-    color: #333;
+    border-radius: var(--md-sys-shape-corner-medium);
+    padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+    color: var(--md-sys-color-on-surface);
     font-size: 14px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--md-sys-elevation-level1);
+    box-sizing: border-box;
+    max-width: 100%;
 }
 .upgradeGuide{
-    background: linear-gradient(135deg, #e8f9ee 0%, #d2efe0 100%);
-    border: 1px solid rgba(69, 183, 122, 0.35);
+    background-color: var(--md-sys-color-success-container);
+    color: var(--md-sys-color-on-success-container);
+    border: 1px solid var(--md-sys-color-success);
 }
 .coopRules{
-    background: linear-gradient(135deg, #f2f5fa 0%, #e3eaf4 100%);
-    border: 1px solid rgba(120, 140, 180, 0.25);
+    background-color: var(--md-sys-color-info-container);
+    color: var(--md-sys-color-on-info-container);
+    border: 1px solid var(--md-sys-color-info);
 }
 .upgradeHead, .coopRulesHead{
     display: flex;
+    flex-wrap: wrap;
+    gap: var(--md-sys-spacing-2);
     justify-content: space-between;
     align-items: center;
     .upgradeTitle, .coopRulesTitle{
         font-family: $serif;
         font-weight: bold;
         font-size: 15px;
-        color: #2c3142;
+        color: var(--md-sys-color-on-surface);
     }
     button.lite{
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
     }
 }
 .upgradeBody, .coopRulesBody{
-    margin-top: 8px;
+    margin-top: var(--md-sys-spacing-2);
     line-height: 1.8;
 }
 .upgradeLink{
     display: inline-block;
-    color: #fff;
-    background: linear-gradient(135deg, #43c47f, #2ba360);
-    border-radius: 999px;
+    color: var(--md-sys-color-on-success);
+    background-color: var(--md-sys-color-success);
+    border-radius: var(--md-sys-shape-corner-full);
     padding: 2px 14px;
     text-decoration: none;
     margin-left: 6px;
     white-space: nowrap;
-    box-shadow: 0 2px 6px rgba(43, 163, 96, 0.35);
+    box-shadow: var(--md-sys-elevation-level1);
 }
 
 .tutorials{
-    width: 88vw;
+    width: 100%;
     max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
     .tutorialGroup{
-        margin-bottom: 24px;
+        margin-bottom: var(--md-sys-spacing-6);
     }
     .tutorialGroupName{
         font-family: $serif;
         font-size: 20px;
-        color: #2c3142;
+        color: var(--md-sys-color-on-surface);
         margin: 0 0 12px 0;
         display: flex;
         align-items: center;
@@ -355,7 +366,7 @@ $serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
             width: 4px;
             height: 18px;
             border-radius: 2px;
-            background: #2c3142;
+            background: var(--md-sys-color-on-surface);
         }
     }
     .tutorialGrid{
@@ -365,7 +376,7 @@ $serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
     }
     @media screen and (max-width: 540px) {
         &{
-            width: 60vw;
+            width: 100%;
             .tutorialGrid{
                 grid-template-columns: 1fr;
             }
@@ -374,16 +385,17 @@ $serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
     .tutorialCard{
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        background: #fff;
-        border: 1px solid #ececec;
-        border-radius: 12px;
-        padding: 12px;
+        gap: var(--md-sys-spacing-2);
+        min-width: 0;
+        background: var(--md-sys-color-surface);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-corner-medium);
+        padding: var(--md-sys-spacing-3);
         text-decoration: none;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
         &:hover{
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(60, 70, 120, 0.15);
+            box-shadow: var(--md-sys-elevation-level2);
         }
         .tutorialImage{
             aspect-ratio: 16 / 9;
@@ -412,11 +424,11 @@ $serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
         .tutorialTitle{
             font-size: 16px;
             font-weight: bold;
-            color: #333;
+            color: var(--md-sys-color-on-surface);
         }
         .tutorialDesc{
             font-size: 14px;
-            color: #999;
+            color: var(--md-sys-color-on-surface-variant);
         }
     }
 }
@@ -426,8 +438,11 @@ $serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
     margin: 60px auto;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--md-sys-spacing-4);
+    box-sizing: border-box;
+    padding: 0 var(--md-sys-spacing-2);
     .moreSection{
+        min-width: 0;
         padding: 4px 2px;
         padding-right: 30px;
         padding-left: 4px;
@@ -440,23 +455,33 @@ $serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
             margin: 0 0 8px 0;
             font-size: 18px;
             font-family: $serif;
-            color: #2c3142;
+            color: var(--md-sys-color-on-surface);
         }
         p{
             margin: 6px 0;
             font-size: 14px;
-            color: #5a5f6e;
+            color: var(--md-sys-color-on-surface-variant);
             line-height: 1.8;
         }
         .moreLinks{
             a{
-                color: #5a67d8;
+                color: var(--md-sys-color-primary);
                 text-decoration: none;
                 margin: 0px 16px;
+                display: inline-block;
                 &:hover{
                     text-decoration: underline;
                 }
             }
+        }
+    }
+    @media screen and (max-width: 540px) {
+        margin: var(--md-sys-spacing-8) auto;
+        .moreSection,
+        .moreSection:nth-child(even){
+            text-align: left;
+            padding-left: 4px;
+            padding-right: 4px;
         }
     }
 }
@@ -467,7 +492,7 @@ $serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
 
 .freeSwPoster{
     display: block;
-    width: 160px;
+    width: min(160px, 100%);
     margin: auto;
 }
 </style>

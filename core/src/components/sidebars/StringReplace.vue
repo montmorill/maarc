@@ -212,15 +212,22 @@ function handleLines(
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
   label {
     font-size: 14px;
-    color: #666;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  input {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
   }
 }
 
 .targets-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 4px;
 }
 
@@ -228,6 +235,7 @@ function handleLines(
   display: flex;
   align-items: center;
   gap: 4px;
+  min-width: 0;
   font-size: 14px;
 }
 

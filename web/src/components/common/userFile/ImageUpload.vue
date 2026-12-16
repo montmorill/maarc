@@ -552,28 +552,29 @@ defineExpose({ open, close });
 .fileUpload {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--md-sys-spacing-3);
+    min-width: 0;
 }
 
 .dropZone {
-    border: 2px dashed #aaa;
+    border: 2px dashed var(--md-sys-color-outline);
     border-radius: 8px;
     padding: 30px 10px;
     text-align: center;
     cursor: pointer;
     transition: border-color 0.2s, background-color 0.2s;
-    color: #666;
+    color: var(--md-sys-color-on-surface-variant);
     input[type='file'] {
         display: none;
     }
     &.dragging {
-        border-color: cornflowerblue;
-        background-color: #f0f6ff;
-        color: cornflowerblue;
+        border-color: var(--md-sys-color-primary);
+        background-color: var(--md-sys-color-info-container);
+        color: var(--md-sys-color-primary);
     }
     &:hover {
-        border-color: cornflowerblue;
-        color: cornflowerblue;
+        border-color: var(--md-sys-color-primary);
+        color: var(--md-sys-color-primary);
     }
 }
 
@@ -584,14 +585,16 @@ defineExpose({ open, close });
 
 .fileInfo {
     font-size: 13px;
-    color: #333;
+    color: var(--md-sys-color-on-surface);
+    min-width: 0;
     .infoRow {
         display: flex;
-        gap: 6px;
+        flex-wrap: wrap;
+        gap: var(--md-sys-spacing-1);
         margin-bottom: 4px;
     }
     .label {
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         white-space: nowrap;
     }
     .fileName {
@@ -603,12 +606,15 @@ defineExpose({ open, close });
     display: flex;
     flex-direction: column;
     gap: 4px;
+    min-width: 0;
     label {
         font-size: 13px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
     }
     input {
         width: 100%;
+        max-width: 100%;
+        min-width: 0;
         margin: 0;
         box-sizing: border-box;
     }
@@ -641,7 +647,7 @@ defineExpose({ open, close });
         label {
             width: 40px;
             font-size: 13px;
-            color: #666;
+            color: var(--md-sys-color-on-surface-variant);
             flex-shrink: 0;
         }
         input[type='number'] {
@@ -663,26 +669,21 @@ defineExpose({ open, close });
     .qualityWarn {
         text-align: center;
         font-size: 14px;
-        color: #c00;
+        color: var(--md-sys-color-error);
     }
     .ratioHint {
         font-size: 12px;
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
     }
     .svgConvertRow {
         label {
             width: 80px;
         }
-        input[type='checkbox'] {
-            width: 20px;
-            height: 20px;
-            margin: 0;
-        }
     }
 }
 
 .error {
-    color: #c00;
+    color: var(--md-sys-color-error);
     font-size: 13px;
 }
 
@@ -691,16 +692,17 @@ defineExpose({ open, close });
     flex-direction: column;
     gap: 12px;
     .previewBlock {
-        border: 1px solid #e0e0e0;
-        border-radius: 6px;
-        padding: 8px;
-        background-color: #fafafa;
+        min-width: 0;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-corner-small);
+        padding: var(--md-sys-spacing-2);
+        background-color: var(--md-sys-color-surface-container-low);
         .previewTitle {
             font-size: 13px;
-            color: #666;
+            color: var(--md-sys-color-on-surface-variant);
             margin-bottom: 6px;
             .processing {
-                color: cornflowerblue;
+                color: var(--md-sys-color-primary);
                 margin-left: 6px;
             }
         }
@@ -717,7 +719,7 @@ defineExpose({ open, close });
             max-width: 64px;
             max-height: 64px;
             object-fit: contain;
-            background-color: #eee;
+            background-color: var(--md-sys-color-surface-container-high);
         }
         img.processed-preview {
             cursor: pointer;
@@ -725,13 +727,13 @@ defineExpose({ open, close });
         .processedSize {
             text-align: center;
             font-size: 12px;
-            color: #666;
+            color: var(--md-sys-color-on-surface-variant);
             margin-top: 6px;
         }
         .svgKeepHint {
             text-align: center;
             font-size: 13px;
-            color: #666;
+            color: var(--md-sys-color-on-surface-variant);
             padding: 20px 0;
         }
     }

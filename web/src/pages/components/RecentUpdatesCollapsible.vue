@@ -67,7 +67,7 @@ onBeforeUnmount(() => {
     right: 0;
     bottom: 0;
     height: 80px;
-    background: linear-gradient(to bottom, transparent, white);
+    background: linear-gradient(to bottom, transparent, var(--md-sys-color-surface));
     pointer-events: none;
 }
 .expandBtn{

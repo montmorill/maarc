@@ -144,22 +144,24 @@ onUnmounted(() => {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: var(--md-sys-spacing-2);
+    max-width: 100%;
+    min-width: 0;
 }
 
 .status-text {
-    font-size: 12px;
+    font-size: var(--md-sys-typescale-body-small-size);
     text-align: center;
     transition: color 0.3s ease;
-    color: #666;
+    color: var(--md-sys-color-on-surface-variant);
 }
 
 .status-error {
-    color: #dc3545;
+    color: var(--md-sys-color-error);
 }
 
 .status-success {
-    color: #28a745;
+    color: var(--md-sys-color-success);
 }
 
 .loading {
@@ -168,6 +170,8 @@ onUnmounted(() => {
 }
 
 #cf-turnstile {
+    max-width: 100%;
+    overflow-x: auto;
     transition: opacity 0.3s ease;
 }
 </style>

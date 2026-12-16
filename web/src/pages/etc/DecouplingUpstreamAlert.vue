@@ -92,7 +92,7 @@ import { forkMaarcName } from './routes/routesNames';
         font-size: 1.2rem;
         font-weight: 600;
         margin: 0 0 12px;
-        color: #111827;
+        color: var(--md-sys-color-on-surface);
     }
 
     .purpose-grid {
@@ -102,7 +102,7 @@ import { forkMaarcName } from './routes/routesNames';
 
         .purpose-item {
             padding: 16px 18px;
-            border: 1px solid #e5e7eb;
+            border: 1px solid var(--md-sys-color-surface-container-high);
             border-radius: 12px;
             text-align: center;
 
@@ -116,13 +116,13 @@ import { forkMaarcName } from './routes/routesNames';
                 font-size: 1.05rem;
                 font-weight: 600;
                 margin: 0 0 8px;
-                color: #111827;
+                color: var(--md-sys-color-on-surface);
             }
 
             .purpose-text {
                 font-size: 0.92rem;
                 margin: 0;
-                color: #4b5563;
+                color: var(--md-sys-color-on-surface-variant);
             }
         }
     }
@@ -136,12 +136,13 @@ import { forkMaarcName } from './routes/routesNames';
     .alert-card {
         display: flex;
         align-items: flex-start;
-        gap: 14px;
-        padding: 14px 18px;
-        border: 1px solid #fbbf24;
-        border-left: 4px solid #f59e0b;
-        border-radius: 12px;
-        background: #fffbeb;
+        gap: var(--md-sys-spacing-3);
+        padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+        border: 1px solid var(--md-sys-color-warning);
+        border-left: 4px solid var(--md-sys-color-warning);
+        border-radius: var(--md-sys-shape-corner-medium);
+        background: var(--md-sys-color-warning-container);
+        min-width: 0;
 
         .alert-icon {
             font-size: 1.4rem;
@@ -151,18 +152,21 @@ import { forkMaarcName } from './routes/routesNames';
 
         .alert-text {
             margin: 0;
-            color: #78350f;
+            min-width: 0;
+            color: var(--md-sys-color-on-warning-container);
             font-size: 1rem;
+            overflow-wrap: anywhere;
 
             .commit-hash {
                 padding: 2px 8px;
-                border-radius: 6px;
-                background: #fef3c7;
-                border: 1px solid #fde68a;
+                border-radius: var(--md-sys-shape-corner-small);
+                background: var(--md-sys-color-surface);
+                border: 1px solid var(--md-sys-color-outline-variant);
                 font-family: Consolas, Monaco, monospace;
                 font-size: 0.92em;
-                color: #92400e;
+                color: var(--md-sys-color-on-warning-container);
                 vertical-align: bottom;
+                overflow-wrap: anywhere;
             }
         }
     }
@@ -170,12 +174,13 @@ import { forkMaarcName } from './routes/routesNames';
     .tip-card {
         display: flex;
         align-items: flex-start;
-        gap: 14px;
-        padding: 14px 18px;
-        border: 1px solid #93c5fd;
-        border-left: 4px solid #3b82f6;
-        border-radius: 12px;
-        background: #eff6ff;
+        gap: var(--md-sys-spacing-3);
+        padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+        border: 1px solid var(--md-sys-color-info);
+        border-left: 4px solid var(--md-sys-color-info);
+        border-radius: var(--md-sys-shape-corner-medium);
+        background: var(--md-sys-color-info-container);
+        min-width: 0;
 
         .tip-icon {
             font-size: 1.4rem;
@@ -185,38 +190,43 @@ import { forkMaarcName } from './routes/routesNames';
 
         .tip-text {
             margin: 0;
-            color: #1e3a8a;
+            min-width: 0;
+            color: var(--md-sys-color-on-info-container);
             font-size: 1rem;
+            overflow-wrap: anywhere;
 
             code {
                 padding: 2px 8px;
-                border-radius: 6px;
-                background: #dbeafe;
-                border: 1px solid #bfdbfe;
+                border-radius: var(--md-sys-shape-corner-small);
+                background: var(--md-sys-color-surface);
+                border: 1px solid var(--md-sys-color-outline-variant);
                 font-family: Consolas, Monaco, monospace;
                 font-size: 0.92em;
-                color: #1d4ed8;
+                color: var(--md-sys-color-primary);
                 vertical-align: bottom;
+                overflow-wrap: anywhere;
             }
         }
     }
 
     .docs-card {
-        padding: 14px 18px;
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        background: #f9fafb;
+        padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-corner-medium);
+        background: var(--md-sys-color-surface-container-low);
+        min-width: 0;
+        overflow-wrap: anywhere;
 
         .docs-title {
             font-size: 1.1rem;
             font-weight: 600;
             margin: 0 0 8px;
-            color: #111827;
+            color: var(--md-sys-color-on-surface);
         }
 
         .docs-text {
             margin: 0 0 10px;
-            color: #4b5563;
+            color: var(--md-sys-color-on-surface-variant);
         }
 
         .docs-list {
@@ -228,12 +238,13 @@ import { forkMaarcName } from './routes/routesNames';
 
                 code {
                     padding: 2px 8px;
-                    border-radius: 6px;
-                    background: #eef2f7;
-                    border: 1px solid #e5e7eb;
+                    border-radius: var(--md-sys-shape-corner-small);
+                    background: var(--md-sys-color-surface-container-high);
+                    border: 1px solid var(--md-sys-color-outline-variant);
                     font-family: Consolas, Monaco, monospace;
                     font-size: 0.92em;
-                    color: #1f2937;
+                    color: var(--md-sys-color-on-surface);
+                    overflow-wrap: anywhere;
                 }
             }
         }

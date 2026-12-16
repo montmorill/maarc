@@ -123,7 +123,7 @@ const childrenCount = computed<number>(()=>{
     line-height: 12px;
     font-size: 12px;
     font-weight: bold;
-    color: black;
+    color: var(--md-sys-color-on-surface);
     pointer-events: none;
 }
 .search-icon{
@@ -135,7 +135,7 @@ const childrenCount = computed<number>(()=>{
     height: 14px;
     padding: 5px;
     border-radius: 5px 0px 0px 5px;
-    background-color: white;
+    background-color: var(--md-sys-color-surface);
     box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.2);
     cursor: pointer;
     z-index: 10;
@@ -152,7 +152,7 @@ const childrenCount = computed<number>(()=>{
     width: 24px;
     height: 24px;
     border-radius: 5px;
-    background-color: white;
+    background-color: var(--md-sys-color-surface);
     box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.2);
     cursor: pointer;
     z-index: 10;

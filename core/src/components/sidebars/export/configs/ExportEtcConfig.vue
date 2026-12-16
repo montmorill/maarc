@@ -2,10 +2,13 @@
 import { useRenderOptionsStore } from '@maarc/core/models/stores/renderOptionsStore';
 import { storeToRefs } from 'pinia';
 import ConfigSection from '../../configs/shared/ConfigSection.vue';
+import SchemaConfigNode from '../../configs/shared/SchemaConfigNode.vue';
+import { exportBgRefImageSchema, exportGridSchema } from '@maarc/core/models/schemas';
 import { useExportLocalConfigStore } from '@maarc/core/app/localConfig/exportLocalConfig';
 
 const { bgOpacity } = storeToRefs(useRenderOptionsStore())
-const { bgRefImage, grid } = storeToRefs(useExportLocalConfigStore())
+const exportLocalConfig = useExportLocalConfigStore()
+const { bgRefImage, grid } = storeToRefs(exportLocalConfig)
 </script>
 
 <template>
@@ -21,12 +24,7 @@ const { bgRefImage, grid } = storeToRefs(useExportLocalConfigStore())
     <tr>
         <td colspan="2" class="smallNote">jpg不支持透明背景，请使用其他格式</td>
     </tr>
-    <tr>
-        <td>导出<br/>参考图</td>
-        <td>
-            <input v-model="bgRefImage" type="checkbox"/>
-        </td>
-    </tr>
+    <SchemaConfigNode :schema="exportBgRefImageSchema" :root="exportLocalConfig" :path="[]" root-mode />
     <tr>
         <td colspan="2" class="smallNote">
             请确保勾选“背景参考图”中的“用于导出”<br/>
@@ -36,28 +34,7 @@ const { bgRefImage, grid } = storeToRefs(useExportLocalConfigStore())
             </div>
         </td>
     </tr>
-    <tr>
-        <td>导出<br/>网格线</td>
-        <td>
-            <select v-model="grid.layer">
-                <option value="none">关</option>
-                <option value="under">底层</option>
-                <option value="over">顶层</option>
-            </select>
-        </td>
-    </tr>
-    <tr>
-        <td>网格<br/>等级</td>
-        <td>
-            <select v-model.number="grid.level">
-                <option :value="1">1级</option>
-                <option :value="2">2级</option>
-                <option :value="3">3级</option>
-                <option :value="4">4级</option>
-                <option :value="5">5级</option>
-            </select>
-        </td>
-    </tr>
+    <SchemaConfigNode :schema="exportGridSchema" :root="grid" :path="[]" root-mode />
 </tbody></table>
 </ConfigSection>
 </template>
@@ -67,7 +44,7 @@ const { bgRefImage, grid } = storeToRefs(useExportLocalConfigStore())
 .rangeDisplay{
     margin-top: -10px;
     font-size: 12px;
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
     text-align: center;
 }
 </style>

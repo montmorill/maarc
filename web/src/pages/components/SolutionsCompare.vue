@@ -12,6 +12,7 @@ const rows: { feature: string, official: string, private: string, local: string 
 </script>
 
 <template>
+    <div class="wideTableContainer">
     <table class="solutionsCompare">
         <thead>
             <tr>
@@ -30,25 +31,28 @@ const rows: { feature: string, official: string, private: string, local: string 
             </tr>
         </tbody>
     </table>
+    </div>
 </template>
 
 <style scoped lang="scss">
 .solutionsCompare{
     margin: 10px auto;
+    min-width: 100%;
     th, td{
-        padding: 6px;
+        padding: var(--md-sys-spacing-2);
         text-align: center;
+        overflow-wrap: anywhere;
     }
     th{
-        background-color: #f3f4f6;
-        color: black
+        background-color: var(--md-sys-color-surface-container-low);
+        color: var(--md-sys-color-on-surface)
     }
     .pro{
-        color: green;
+        color: var(--md-sys-color-success);
         font-weight: bold;
     }
     .con{
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
     }
 }
 </style>

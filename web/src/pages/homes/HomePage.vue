@@ -36,9 +36,9 @@ onMounted(()=>{
     <p>{{ welcome || 'MAARC是用于快速绘制抽象线路图的工具' }}</p>
     <p v-if="!isFork">
         <b>
-            <a style="color:green" href="/#/Editor/demo">点击此处立即试用</a>&nbsp;
-            <a style="color:blueviolet" href="http://aarc.jowei19.com/#/Editor/188?viewOnly=1">使用说明</a>&nbsp;
-            <a style="color:#cc88cc" href="/#/FAQ">常见问题</a>
+            <a style="color:var(--md-sys-color-success)" href="/#/Editor/demo">点击此处立即试用</a>&nbsp;
+            <a style="color:var(--md-sys-color-primary)" href="http://aarc.jowei19.com/#/Editor/188?viewOnly=1">使用说明</a>&nbsp;
+            <a style="color:var(--md-sys-color-secondary)" href="/#/FAQ">常见问题</a>
         </b>
     </p>
     <template v-if="isFork">
@@ -60,7 +60,7 @@ onMounted(()=>{
 <template v-if="!isFork">
 <Notice :type="'success'" :title="'🎉 好消息'" v-if="userInfoStore.userInfo.id && userInfoStore.userInfo.isTourist">
     现在无需加 qq 群即可免费转为正式用户，公开展示作品，使用多人协作功能：
-    <RouterLink :to="{name:userUpgradeToMemberName}" style="color: white;text-decoration: underline;">立即转正</RouterLink>
+    <RouterLink :to="{name:userUpgradeToMemberName}" style="color: var(--md-sys-color-primary);text-decoration: underline;">立即转正</RouterLink>
 </Notice>
 <div v-else class="simple-coop-rules">
     <div v-if="simpleCoopRulesDisplay">
@@ -103,10 +103,10 @@ onMounted(()=>{
     <DonorList></DonorList>
 </div>
 <div v-if="!isFork" class="marginedSection">
-    <a href="http://u.fsf.org/16e" style="display: block;margin: auto;width: 200px;" target="_blank">
+    <a href="http://u.fsf.org/16e" style="display: block;margin: auto;width: 100%;max-width: 200px;" target="_blank">
         <img src="https://static.fsf.org/nosvn/images/badges/fsfs_icons_beige-bg.png" alt="Free Software, Free Society" style="width: 100%;">
     </a>
-    <div class="smallNote" style="text-align: center;color:#CFBC5D">
+    <div class="smallNote" style="text-align: center;color:var(--md-sys-color-warning)">
         你对本软件拥有以下四条“软件自由”
         <p>自由之零：出于任何目的，运行程序的自由</p>
         <p>自由之一：研究程序如何工作，并使其适应你的需求的自由</p>
@@ -130,7 +130,7 @@ onMounted(()=>{
     <a href="https://gitee.com/au114514/aarc" target="_blank">Gitee(本体)</a>&nbsp;
     <a href="https://github.com/Aurouscia/aarc" target="_blank">Github(自动同步镜像)</a>
     <div>本项目将用户的劳动成果保护放在第一位，不限制保存次数，请尽可能多保存。若出现误操作/他人破坏/恶性bug导致进度大量丢失，可使用备份回档。</div>
-    <div style="color:cornflowerblue">承诺：不管后期添加多少功能，本项目永不以任何形式收取任何费用，所有功能全部开源免费。</div>
+    <div style="color:var(--md-sys-color-primary)">承诺：不管后期添加多少功能，本项目永不以任何形式收取任何费用，所有功能全部开源免费。</div>
 </div>
 </template>
 
@@ -143,9 +143,10 @@ onMounted(()=>{
    gap: 10px;
 }
 .welcome{
+    overflow-wrap: anywhere;
     h1, p{
         text-align: center;
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
         margin-bottom: 0.5em;
         white-space: pre-wrap;
         font-size: 14px;
@@ -161,44 +162,47 @@ onMounted(()=>{
     }
     a{
         text-decoration: underline;
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
         &:hover{
-            color: #333;
+            color: var(--md-sys-color-on-surface);
         }
     }
     button.lite{
         vertical-align: text-bottom;
         margin-left: 4px;
-        color: #aaa;
+        color: var(--md-sys-color-outline);
     }
 }
 .simple-coop-rules{
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--md-sys-spacing-2);
     div{
-        color: #333;
-        background-color: #eee;
-        border-radius: 10px;
-        padding: 10px;
+        color: var(--md-sys-color-on-surface);
+        background-color: var(--md-sys-color-surface-container-high);
+        border-radius: var(--md-sys-shape-corner-medium);
+        padding: var(--md-sys-spacing-3);
+        overflow-wrap: anywhere;
     }
 }
 .roadmap{
-    margin-top: 30px;
+    margin-top: var(--md-sys-spacing-8);
     h2{
         text-align: center;
-        font-size: 22px;
+        font-size: var(--md-sys-typescale-title-large-size);
         border: solid;
         border-width: 0px 2px 0px 2px;
-        margin: auto;
-        margin-top: 10px;
-        width: 120px;
+        margin: var(--md-sys-spacing-3) auto 0;
+        width: fit-content;
+        max-width: calc(100% - 16px);
+        padding: 2px var(--md-sys-spacing-3);
+        box-sizing: border-box;
     }
     h3{
         font-size: 18px;
     }
     h3, p{
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
         text-align: center;
     }
     &>div{
@@ -209,48 +213,50 @@ onMounted(()=>{
     }
     .done{
         h3, p{
-            color: #ddd;
+            color: var(--md-sys-color-surface-container-highest);
         }
     }
 }
 .openSourceNote{
     font-size: 14px;
-    padding: 30px 0px 30px 0px;
+    padding: var(--md-sys-spacing-8) var(--md-sys-spacing-2);
     text-align: center;
-    color: #aaa;
+    color: var(--md-sys-color-outline);
+    overflow-wrap: anywhere;
     a{
         text-decoration: underline;
-        color: #aaa;
+        color: var(--md-sys-color-outline);
         &:hover{
-            color: #333;
+            color: var(--md-sys-color-on-surface);
         }
     }
 }
 .marginedSection{
-    margin: 16px 0px;
+    margin: var(--md-sys-spacing-4) 0;
+    min-width: 0;
     .userTypeNote{
         text-align: center;
-        color: palevioletred;
+        color: var(--md-sys-color-secondary);
     }
 }
 
 .gotoDownload {
     text-align: center;
     a {
-        color: cornflowerblue;
+        color: var(--md-sys-color-primary);
         text-decoration: underline;
     }
 }
 
 .poker-frame {
-    width: 160px;
+    width: min(160px, 100%);
     margin: 50px auto 10px;
         // 扑克牌长宽比，圆角取短边（宽度）的 10%，竖直半径换算为高度的百分比
         aspect-ratio: 5 / 7;
         overflow: hidden;
         border-radius: 10% / 7.15%;
         box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
-        background: #f3f4f6;
+        background: var(--md-sys-color-surface-container-low);
         transition: transform 0.2s ease, box-shadow 0.2s ease;
 
         &:hover {

@@ -87,7 +87,7 @@ function needBottomBar(): boolean {
   transition: 0.15s;
 
   &.empty:hover {
-    background: #f0f0f0;
+    background: var(--md-sys-color-surface-container-low);
   }
 
   &.start, &.middle, &.end, &.startAndEnd {
@@ -138,7 +138,7 @@ function needBottomBar(): boolean {
   &::after {
     content: '';
     position: absolute;
-    background: #ccc;
+    background: var(--md-sys-color-outline-variant);
     border-radius: 1px;
   }
 
@@ -167,39 +167,39 @@ function needBottomBar(): boolean {
 
   &:hover::before,
   &:hover::after {
-    background: #2196f3;
+    background: var(--md-sys-color-primary);
   }
 }
 
 /* ========== 时间列色系（蓝色系） ========== */
 .cell-slice.time {
   .bar, .dot {
-    background: #2196f3;
+    background: var(--md-sys-color-primary);
   }
 
   &:hover .plus-dot:not(.create-dot)::before,
   &:hover .plus-dot:not(.create-dot)::after {
-    background: #2196f3;
+    background: var(--md-sys-color-primary);
   }
 
   .create-dot:hover::before,
   .create-dot:hover::after {
-    background: #2196f3;
+    background: var(--md-sys-color-primary);
   }
 
   &.pending {
     .plus-dot::before,
     .plus-dot::after {
-      background: #2196f3;
+      background: var(--md-sys-color-primary);
     }
   }
 
   &.editing {
-    background: #bbdefb;
+    background: var(--md-sys-color-primary-container);
   }
 
   &.resizing-fixed {
-    background: #90caf9;
+    background: var(--md-sys-color-primary);
     animation: pulse 1s infinite;
   }
 }
@@ -207,32 +207,32 @@ function needBottomBar(): boolean {
 /* ========== 样式列色系（绿色系） ========== */
 .cell-slice.style {
   .bar, .dot {
-    background: #4caf50;
+    background: var(--md-sys-color-success);
   }
 
   &:hover .plus-dot:not(.create-dot)::before,
   &:hover .plus-dot:not(.create-dot)::after {
-    background: #4caf50;
+    background: var(--md-sys-color-success);
   }
 
   .create-dot:hover::before,
   .create-dot:hover::after {
-    background: #4caf50;
+    background: var(--md-sys-color-success);
   }
 
   &.pending {
     .plus-dot::before,
     .plus-dot::after {
-      background: #4caf50;
+      background: var(--md-sys-color-success);
     }
   }
 
   &.editing {
-    background: #c8e6c9;
+    background: var(--md-sys-color-success-container);
   }
 
   &.resizing-fixed {
-    background: #a5d6a7;
+    background: var(--md-sys-color-success);
     animation: pulse 1s infinite;
   }
 }

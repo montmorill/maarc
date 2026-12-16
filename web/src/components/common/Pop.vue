@@ -74,33 +74,45 @@ defineExpose({ show })
 .box {
     position: fixed;
     top: 100px;
-    right:-200px;
-    height: 60px;
+    right: -200px;
+    min-height: 48px;
+    max-width: calc(100vw - 24px);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: 0.5s;
-    margin: 0px;
-    color:white;
+    padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+    box-sizing: border-box;
+    transition: right var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized);
+    margin: 0;
+    border-radius: var(--md-sys-shape-corner-small);
+    background-color: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    box-shadow: var(--md-sys-elevation-level3);
+    font-family: var(--md-sys-typescale-font-family);
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
     z-index: 1000000;
 }
-.box div{
+.box div {
     max-width: 180px;
-    color:white;
-    word-break: break-all;
+    word-break: break-word;
     white-space: pre-wrap;
+    text-align: center;
 }
-.success{
-    background-color: #339933;
+.success {
+    background-color: var(--md-sys-color-success);
+    color: var(--md-sys-color-on-success);
 }
-.failed{
-    background-color: #cc2222;
+.failed {
+    background-color: var(--md-sys-color-error);
+    color: var(--md-sys-color-on-error);
 }
-.info{
-    background-color: #666666;
+.info {
+    background-color: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
 }
-.warning{
-    background-color: rgb(255, 132, 0);
-    color:black;
+.warning {
+    background-color: var(--md-sys-color-warning-container);
+    color: var(--md-sys-color-on-warning-container);
 }
 </style>

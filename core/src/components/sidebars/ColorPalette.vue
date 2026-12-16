@@ -180,6 +180,7 @@ const emit = defineEmits<{
     display: flex;
     flex-direction: column;
     height: 100%;
+    min-width: 0;
     .topArea{
         flex-grow: 0;
         display: flex;
@@ -198,10 +199,10 @@ const emit = defineEmits<{
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0px 0px 5px 0px black;
+            box-shadow: 0px 0px 5px 0px var(--md-sys-color-on-surface);
             b{
                 font-size: 18px;
-                color: #666;
+                color: var(--md-sys-color-on-surface-variant);
             }
             .switches{
                 display: flex;
@@ -215,6 +216,8 @@ const emit = defineEmits<{
         }
         input{
             margin: 0px;
+            max-width: 100%;
+            min-width: 0;
         }
     }
     .bodyArea {
@@ -226,10 +229,10 @@ const emit = defineEmits<{
             font-weight: 400;
             text-align: center;
             cursor: pointer;
-            color: #666;
+            color: var(--md-sys-color-on-surface-variant);
             user-select: none;
             &:hover{
-                background-color: #eee;
+                background-color: var(--md-sys-color-surface-container-high);
             }
             button{
                 font-size: 14px;
@@ -240,7 +243,7 @@ const emit = defineEmits<{
         }
         h3.showing {
             font-weight: bold;
-            color: #222;
+            color: var(--md-sys-color-on-surface);
         }
         .colorItems{
             padding-bottom: 6px;
@@ -248,13 +251,15 @@ const emit = defineEmits<{
         .colorItem {
             font-size: 16px;
             height: 24px;
+            min-height: 0;
             line-height: 24px;
             padding: 0px 4px;
             margin: 3px;
             min-width: 22px;
+            max-width: 100%;
             transition: 0.3s;
             &:hover{
-                box-shadow: 0px 0px 6px 0px #999;
+                box-shadow: 0px 0px 6px 0px var(--md-sys-color-on-surface-variant);
             }
         }
         .tail{

@@ -85,22 +85,26 @@ const donors = computed<Donor[]>(() => {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    padding: 16px;
-    width: fit-content;
+    gap: var(--md-sys-spacing-3);
+    border-radius: var(--md-sys-shape-corner-medium);
+    box-shadow: var(--md-sys-elevation-level1);
+    padding: var(--md-sys-spacing-4);
+    width: 100%;
+    max-width: 420px;
+    box-sizing: border-box;
     margin: auto;
+    overflow-wrap: anywhere;
     h2{
         font-size: 18px;
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
         margin: 0;
     }
 }
 .listWrap{
     position: relative;
     width: 100%;
-    max-width: 400px;
+    max-width: min(400px, 100%);
+    min-width: 0;
     &.collapsed{
         max-height: 300px;
         overflow: hidden;
@@ -108,7 +112,7 @@ const donors = computed<Donor[]>(() => {
 }
 .updateNote{
     font-size: 12px;
-    color: #aaa;
+    color: var(--md-sys-color-outline);
 }
 .fadeMask{
     position: absolute;
@@ -116,31 +120,39 @@ const donors = computed<Donor[]>(() => {
     right: 0;
     bottom: 0;
     height: 60px;
-    background: linear-gradient(to bottom, transparent, white);
+    background: linear-gradient(to bottom, transparent, var(--md-sys-color-surface));
     pointer-events: none;
 }
 .donor{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--md-sys-spacing-3);
     padding: 6px 12px;
-    border-bottom: 1px solid #eee;
-    color: #333;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface);
     font-size: 14px;
+    .name{
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
     .amount{
-        color: #cf8a2e;
+        color: var(--md-sys-color-warning);
         font-weight: bold;
+        white-space: nowrap;
+        flex-shrink: 0;
     }
 }
 .expandBtn{
     margin: auto;
-    color: cornflowerblue;
+    color: var(--md-sys-color-primary);
 }
 .donorNote{
     font-size: 12px;
-    color: #aaa;
+    color: var(--md-sys-color-outline);
     text-align: center;
     line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 .sponsorBtn{
     display: block;

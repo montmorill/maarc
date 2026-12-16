@@ -47,23 +47,28 @@ onMounted(()=>{
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
+    min-width: 0;
+    padding: var(--md-sys-spacing-2) 0;
 }
 .recommend{
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    margin-top: 8px;
-    font-size: 14px;
-    overflow-x: auto;
+    gap: var(--md-sys-spacing-1) var(--md-sys-spacing-2);
+    max-width: 100%;
+    margin-top: var(--md-sys-spacing-2);
+    font-size: var(--md-sys-typescale-body-medium-size);
     span{
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         white-space: nowrap;
     }
     .recommend-item{
-        color: cornflowerblue;
+        color: var(--md-sys-color-primary);
         cursor: pointer;
-        margin: 0px 3px;
+        margin: 0;
         &:hover{
             text-decoration: underline;
         }
@@ -72,21 +77,22 @@ onMounted(()=>{
 .inputContainer{
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: var(--md-sys-spacing-2);
+    width: 100%;
+    min-width: 0;
     input{
-        width: 200px;
-        border: 2px solid cornflowerblue;
-        padding: 3px;
+        flex: 1 1 180px;
+        width: auto;
+        max-width: 320px;
+        min-width: 0;
+        margin: 0;
     }
     button{
-        padding: 5px 15px;
-    }
-    input, button{
-        margin: 0px;
-        border-radius: 5px;
-        font-size: 18px;
+        margin: 0;
+        flex-shrink: 0;
     }
 }
 </style>

@@ -1,0 +1,8 @@
+export { default as M3Button } from './M3Button.vue'
+export { default as M3IconButton } from './M3IconButton.vue'
+export { default as M3TextField } from './M3TextField.vue'
+export { default as M3Select } from './M3Select.vue'
+export { default as M3Card } from './M3Card.vue'
+export { default as M3Chip } from './M3Chip.vue'
+export { default as M3Switch } from './M3Switch.vue'
+export { default as M3Dialog } from './M3Dialog.vue'

@@ -249,7 +249,7 @@ defineExpose({
 </script>
 
 <template>
-<div class="carousel">
+<div class="md-carousel">
     <div class="body">
         <button
             v-if="arrowsVisible && count > 1"
@@ -291,90 +291,3 @@ defineExpose({
 </div>
 </template>
 
-<style scoped lang="scss">
-.carousel {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-
-    .body {
-        position: relative;
-        display: flex;
-        align-items: stretch;
-    }
-
-    .viewport {
-        flex: 1;
-        min-width: 0;
-        overflow: hidden;
-        touch-action: pan-y;
-        user-select: none;
-        -webkit-user-select: none;
-        cursor: grab;
-
-        &.dragging {
-            cursor: grabbing;
-        }
-    }
-
-    .track {
-        width: 100%;
-        display: flex;
-        will-change: transform;
-    }
-
-    .slide {
-        flex: 0 0 100%;
-        min-width: 0;
-        display: flex;
-        box-sizing: border-box;
-    }
-
-    .arrow {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 2;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        border: none;
-        background: rgba(255, 255, 255, 0.85);
-        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
-        color: #333;
-        font-size: 22px;
-        line-height: 1;
-        cursor: pointer;
-
-        &.prev { left: 8px; }
-        &.next { right: 8px; }
-
-        &:disabled {
-            opacity: 0.35;
-            cursor: default;
-        }
-    }
-
-    .dots {
-        display: flex;
-        justify-content: center;
-        gap: 8px;
-
-        .dot {
-            width: 8px;
-            height: 8px;
-            padding: 0;
-            border-radius: 999px;
-            border: none;
-            background: #ccc;
-            cursor: pointer;
-            transition: width 0.25s ease, background 0.25s ease;
-
-            &.active {
-                width: 22px;
-                background: #aaa //linear-gradient(90deg, #667eea, #9b7bd8);
-            }
-        }
-    }
-}
-</style>

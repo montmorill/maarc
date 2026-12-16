@@ -78,15 +78,20 @@ onMounted(() => {
 }
 .search-control {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    justify-content: flex-end;
+    gap: var(--md-sys-spacing-2);
     input {
-        width: 120px;
+        flex: 1 1 140px;
+        width: auto;
+        max-width: 240px;
+        min-width: 0;
         margin: 0;
     }
 }
 .usage-hint{
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
     text-align: center;
     margin: 20px;
 }

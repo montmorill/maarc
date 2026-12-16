@@ -652,6 +652,8 @@ defineExpose({
 <style scoped lang="scss">
 .slice-editor {
   user-select: none;
+  min-width: 0;
+  overflow-x: auto;
 }
 
 table {
@@ -663,7 +665,7 @@ table {
   }
 
   th {
-    background-color: gray;
+    background-color: var(--md-sys-color-on-surface-variant);
   }
 }
 
@@ -719,19 +721,19 @@ table {
 }
 
 .editing-row {
-  background: #fafafa;
+  background: var(--md-sys-color-surface-container-low);
 }
 
 .sta-name-editing {
   .cell-station {
-    background: #ccc;
+    background: var(--md-sys-color-outline-variant);
   }
 }
 
 /* ========== 通用样式 ========== */
 
 .editor-row {
-  background: #fafafa;
+  background: var(--md-sys-color-surface-container-low);
 }
 
 .editor-cell {
@@ -743,10 +745,10 @@ table {
   padding: 8px;
 
   &.staName {
-    background: #ccc;
+    background: var(--md-sys-color-outline-variant);
 
     .editorTitle {
-      color: #666;
+      color: var(--md-sys-color-on-surface-variant);
       font-size: 12px;
       margin-bottom: 6px;
     }
@@ -773,10 +775,12 @@ table {
 
 .editor-btns {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-sys-spacing-1);
   margin-top: 8px;
 
   button {
-    flex: 1;
+    flex: 1 1 auto;
   }
 }
 
@@ -790,7 +794,7 @@ table {
 .hint {
   margin-top: 12px;
   font-size: 12px;
-  color: #666;
+  color: var(--md-sys-color-on-surface-variant);
   text-align: center;
 }
 

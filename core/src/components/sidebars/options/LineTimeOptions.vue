@@ -99,3 +99,28 @@ watch(()=>props.line, ()=>{
 <style lang="scss" scoped>
 
 </style>
+
+<style scoped lang="scss">
+:deep(.md-drawer) {
+    table {
+        width: 100%;
+    }
+    td, th {
+        overflow-wrap: anywhere;
+    }
+    table input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=number]) {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+    table input[type=number] {
+        width: 100px;
+        max-width: 100%;
+        min-width: 0;
+    }
+    table select {
+        max-width: 100%;
+        min-width: 0;
+    }
+}
+</style>

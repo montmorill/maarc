@@ -109,7 +109,7 @@ onMounted(async()=>{
 .diff-usage{
     margin: 10px 0px;
     padding: 10px;
-    background-color: #f7f7f7;
+    background-color: var(--md-sys-color-surface-container-low);
 }
 .diff-time{
     font-size: 14px;
@@ -117,7 +117,7 @@ onMounted(async()=>{
 .toggle-td{
     &:hover{
         cursor: pointer;
-        background-color: #ddd;
+        background-color: var(--md-sys-color-surface-container-highest);
         button{
             text-decoration: underline;
         }

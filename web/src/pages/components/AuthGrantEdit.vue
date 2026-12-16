@@ -161,6 +161,7 @@ onMounted(async() => {
 </script>
 
 <template>
+<div class="wideTableContainer">
 <table class="fullWidth"><tbody>
     <tr v-for="ag,idx in listDisplay">
         <td style="width: 70px;" :style="{color: ag.flagColor}">
@@ -243,6 +244,7 @@ onMounted(async() => {
         </td>
     </tr>
 </tbody></table>
+</div>
 <Prompt v-if="showAllowAllMemberWarning" :close-btn="'我知道了'" :close-btn-delay="3" @close="add">
     <p>允许正式会员编辑：</p>
     <p>如果存档受到破坏，请查看访客编辑记录，并立即加群向管理员汇报，待破坏存档者被封禁（转为游客）后，再使用”备份取用“功能恢复存档到未破坏状态。</p>
@@ -255,10 +257,16 @@ onMounted(async() => {
 <style scoped lang="scss">
 select{
     margin: 0px;
+    max-width: 100%;
+    min-width: 0;
+}
+td{
+    overflow-wrap: anywhere;
 }
 .ag-ops{
     text-align: right;
     width: 65px;
+    white-space: nowrap;
     button{
         margin: 0px 4px;
     }
@@ -269,15 +277,15 @@ select{
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: #666;
+    color: var(--md-sys-color-on-surface-variant);
     margin: auto;
 }
 .about{
     padding: 3px;
-    background-color: white;
+    background-color: var(--md-sys-color-surface);
     text-align: left;
     b{
-        color:red;
+        color:var(--md-sys-color-error);
     }
 }
 p{

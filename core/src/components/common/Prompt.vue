@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
+import M3Button from '../ui/M3Button.vue';
 
 const props = withDefaults(defineProps<{
     bgClickClose?: boolean,
@@ -52,52 +53,23 @@ onMounted(()=>{
 
 <template>
     <Teleport to="body">
-        <div class="prompt fixFill">
-            <div class="background fixFill" @click="()=>{bgClickClose && emit('close')}"></div>
-            <div class="panel">
+        <div class="md-dialog-layer">
+            <div class="md-scrim" @click="()=>{bgClickClose && emit('close')}"></div>
+            <div class="md-dialog">
                 <slot></slot>
-                <button v-if="closeBtn" class="closeBtn" @click="handleCloseBtnClick"
-                    :class="closeBtnActive?'':'minor'">
-                    {{ closeBtnText }}
-                    <template v-if="closeBtnCountDown >= 0">
-                        ({{ closeBtnCountDown }})
-                    </template>
-                </button>
+                <div v-if="closeBtn" class="md-dialog__actions">
+                    <M3Button
+                        :variant="closeBtnActive ? 'filled' : 'tonal'"
+                        :disabled="!closeBtnActive"
+                        @click="handleCloseBtnClick"
+                    >
+                        {{ closeBtnText }}
+                        <template v-if="closeBtnCountDown >= 0">
+                            ({{ closeBtnCountDown }})
+                        </template>
+                    </M3Button>
+                </div>
             </div>
         </div>
     </Teleport>
 </template>
-
-<style scoped>
-.prompt{
-    z-index: 20000;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-.fixFill{
-    position: fixed;
-    inset: 0px;
-}
-.background{
-    background-color: black;
-    opacity: 0.2;
-}
-.panel{
-    border-radius: 10px;
-    box-shadow: 0 0 10px 0 black;
-    background-color: white;
-    padding: 10px 20px;
-    margin: 20px;
-    z-index: 20001;
-    position: relative;
-    max-height: 90vh;
-    overflow-y: auto;
-}
-.closeBtn{
-    display: block;
-    margin: 10px auto 0px;
-    transition: 0s;
-}
-</style>

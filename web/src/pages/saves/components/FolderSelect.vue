@@ -93,24 +93,30 @@ const emit = defineEmits<{
 }
 
 .folder-select {
-    width: 240px;
+    width: min(240px, 100%);
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 10px;
+    gap: var(--md-sys-spacing-2);
 
     input {
-        align-self: center;
+        align-self: stretch;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
     }
 
     .folder-select-res {
-        height: 300px;
+        height: min(300px, 50vh);
+        max-width: 100%;
         overflow-y: auto;
+        overflow-x: hidden;
 
         &>div {
-            padding: 5px;
-            margin-bottom: 5px;
-            border-radius: 5px;
+            padding: var(--md-sys-spacing-2);
+            margin-bottom: var(--md-sys-spacing-1);
+            border-radius: var(--md-sys-shape-corner-small);
             cursor: pointer;
             white-space: nowrap;
             overflow: hidden;
@@ -118,12 +124,12 @@ const emit = defineEmits<{
 
             &:hover,
             &.selected {
-                background-color: #ddd;
+                background-color: var(--md-sys-color-surface-container-highest);
             }
         }
 
         .no-result {
-            color: #999;
+            color: var(--md-sys-color-on-surface-variant);
             text-align: center;
             cursor: default;
 

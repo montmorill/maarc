@@ -400,7 +400,7 @@ onUnmounted(async () => {
     }
     .kickCountdown {
         font-size: 14px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         margin: 0;
     }
 }
@@ -421,11 +421,11 @@ onUnmounted(async () => {
     justify-content: center;
     cursor: pointer;
     border-radius: 6px;
-    background-color: white;
+    background-color: var(--md-sys-color-surface);
     transition: background-color 0.2s;
     box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.3);
     &:hover {
-        background-color: #e0e0e0;
+        background-color: var(--md-sys-color-surface-container-high);
     }
     img {
         width: 22px;
@@ -439,8 +439,8 @@ onUnmounted(async () => {
         height: 14px;
         padding: 0 3px;
         border-radius: 7px;
-        background-color: red;
-        color: white;
+        background-color: var(--md-sys-color-error);
+        color: var(--md-sys-color-surface);
         font-size: 10px;
         line-height: 14px;
         text-align: center;
@@ -449,44 +449,48 @@ onUnmounted(async () => {
     }
 }
 .chatRoom {
-    padding: 20px 10px;
+    padding: var(--md-sys-spacing-4) var(--md-sys-spacing-3);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--md-sys-spacing-3);
     height: calc(100% - 40px);
+    min-width: 0;
     .header {
         font-size: 18px;
         font-weight: bold;
         display: flex;
+        flex-wrap: wrap;
+        gap: var(--md-sys-spacing-2);
         justify-content: space-between;
         align-items: center;
+        overflow-wrap: anywhere;
     }
     .status {
         font-size: 14px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         display: flex;
         gap: 12px;
         justify-content: center;
         .connected {
-            color: green;
+            color: var(--md-sys-color-success);
         }
         .disconnected {
-            color: red;
+            color: var(--md-sys-color-error);
         }
         .joined {
-            color: #4a90e2;
+            color: var(--md-sys-color-primary);
         }
         .connecting {
-            color: #4a90e2;
+            color: var(--md-sys-color-primary);
         }
     }
     .connectingTip {
         text-align: center;
-        color: #4a90e2;
+        color: var(--md-sys-color-primary);
         font-size: 14px;
     }
     .error {
-        color: red;
+        color: var(--md-sys-color-error);
         font-size: 14px;
         text-align: center;
     }
@@ -494,40 +498,49 @@ onUnmounted(async () => {
         text-align: center;
     }
     .messages {
-        border: 1px solid #ddd;
-        border-radius: 8px;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-corner-medium);
         height: calc(100vh - 240px);
+        min-height: 120px;
         overflow-y: auto;
-        padding: 12px;
-        background-color: #f9f9f9;
+        overflow-x: hidden;
+        padding: var(--md-sys-spacing-3);
+        background-color: var(--md-sys-color-surface-container-low);
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: var(--md-sys-spacing-2);
         flex: 1;
         .message {
             max-width: 90%;
-            padding: 8px 12px;
-            border-radius: 8px;
+            min-width: 0;
+            padding: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+            border-radius: var(--md-sys-shape-corner-medium);
             word-break: break-word;
+            overflow-wrap: anywhere;
             .meta {
                 font-size: 12px;
                 margin-bottom: 4px;
                 display: flex;
-                gap: 8px;
+                flex-wrap: wrap;
+                gap: var(--md-sys-spacing-2);
+                min-width: 0;
                 .userName {
                     font-weight: bold;
+                    overflow-wrap: anywhere;
                 }
                 .time {
-                    color: #999;
+                    color: var(--md-sys-color-on-surface-variant);
+                    flex-shrink: 0;
                 }
             }
             .content {
                 font-size: 14px;
+                overflow-wrap: anywhere;
             }
             &.system {
                 align-self: center;
-                background-color: #fff3cd;
-                color: #856404;
+                background-color: var(--md-sys-color-warning-container);
+                color: var(--md-sys-color-on-warning-container);
                 font-style: italic;
                 .meta {
                     display: none;
@@ -535,73 +548,57 @@ onUnmounted(async () => {
             }
             &.self {
                 align-self: flex-end;
-                background-color: #d1e7ff;
+                background-color: var(--md-sys-color-info-container);
+                color: var(--md-sys-color-on-info-container);
             }
             &.other {
                 align-self: flex-start;
-                background-color: #e9e9e9;
+                background-color: var(--md-sys-color-surface-container-high);
+                color: var(--md-sys-color-on-surface);
             }
         }
         .emptyTip {
             align-self: center;
-            color: #999;
+            color: var(--md-sys-color-on-surface-variant);
             margin-top: auto;
             margin-bottom: auto;
         }
     }
     .inputArea {
         display: flex;
-        gap: 8px;
+        gap: var(--md-sys-spacing-2);
+        min-width: 0;
         input {
-            flex-grow: 1;
-            flex-shrink: 1;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            margin: 0px;
+            flex: 1 1 0;
+            width: auto;
+            min-width: 0;
+            margin: 0;
         }
         button {
+            flex-shrink: 0;
             white-space: nowrap;
-            margin: 0px;
-            border: none;
-            border-radius: 6px;
-            background-color: #4a90e2;
-            color: white;
-            cursor: pointer;
-            &:hover:not(:disabled) {
-                background-color: #357abd;
-            }
-            &:disabled {
-                background-color: #aaa;
-                cursor: not-allowed;
-            }
+            margin: 0;
         }
     }
 }
 .chatDisabled {
-    padding: 20px 10px;
+    padding: var(--md-sys-spacing-4) var(--md-sys-spacing-3);
+    min-width: 0;
+    overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
     gap: 16px;
     align-items: center;
     .disabledTip {
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
         font-size: 14px;
         text-align: center;
     }
     .enableBtn {
-        padding-left: 24px;
-        padding-right: 24px;
-        border: none;
-        border-radius: 6px;
-        background-color: #4a90e2;
-        color: white;
-        cursor: pointer;
-        &:hover {
-            background-color: #357abd;
-        }
+        min-width: 120px;
     }
     .contactTip {
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
         font-size: 14px;
     }
 }

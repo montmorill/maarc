@@ -114,7 +114,7 @@ function deleteFile() {
             </div>
         </div>
     </div>
-    <SideBar ref="editSidebar">
+    <SideBar ref="editSidebar" class="editSidebar">
         <h1>编辑资源</h1>
         <table class="fullWidth"><tbody>
             <tr>
@@ -152,7 +152,7 @@ function deleteFile() {
 .empty-state {
     text-align: center;
     padding: 60px 0px;
-    color: #666;
+    color: var(--md-sys-color-on-surface-variant);
     p{
         margin-bottom: 10px;
     }
@@ -161,25 +161,27 @@ function deleteFile() {
 .file-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: var(--md-sys-spacing-5);
 }
 
 .file-item {
     width: 200px;
+    max-width: 100%;
     height: 200px;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
+    box-sizing: border-box;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-small);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    background-color: #fff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: var(--md-sys-color-surface);
+    box-shadow: var(--md-sys-elevation-level1);
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .file-item:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--md-sys-elevation-level2);
 }
 
 .file-preview {
@@ -187,7 +189,7 @@ function deleteFile() {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #f5f5f5;
+    background-color: var(--md-sys-color-surface-container-low);
     overflow: hidden;
 }
 
@@ -211,23 +213,24 @@ function deleteFile() {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #f0f0f0;
+    background-color: var(--md-sys-color-surface-container-low);
 }
 
 .svg-icon {
     font-size: 14px;
     font-weight: bold;
-    color: #666;
+    color: var(--md-sys-color-on-surface-variant);
     padding: 4px 8px;
-    border: 2px solid #666;
+    border: 2px solid var(--md-sys-color-on-surface-variant);
     border-radius: 4px;
 }
 
 .file-info {
-    padding: 7px;
+    padding: var(--md-sys-spacing-2);
     text-align: center;
-    background-color: #fff;
-    height: 65px;
+    background-color: var(--md-sys-color-surface);
+    min-height: 65px;
+    flex-shrink: 0;
     box-sizing: border-box;
 }
 
@@ -235,7 +238,7 @@ function deleteFile() {
     margin: 0 0 8px 0;
     font-size: 14px;
     font-weight: 500;
-    color: #333;
+    color: var(--md-sys-color-on-surface);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -247,8 +250,9 @@ function deleteFile() {
     align-items: center;
     .file-owner {
         margin: 0;
+        min-width: 0;
         font-size: 12px;
-        color: #B3B3B3;
+        color: var(--md-sys-color-on-surface-variant);
         max-width: calc(100% - 50px);
         white-space: nowrap;
         text-overflow: ellipsis;
@@ -280,6 +284,23 @@ function deleteFile() {
     .smallNote {
         margin-top: 10px;
         font-size: 14px;
+    }
+}
+
+.editSidebar {
+    :deep(table) {
+        width: 100%;
+    }
+    :deep(td:first-child) {
+        white-space: nowrap;
+    }
+    :deep(input) {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+    :deep(td) {
+        overflow-wrap: anywhere;
     }
 }
 

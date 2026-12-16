@@ -237,8 +237,9 @@ function close() {
 
 <style lang="scss" scoped>
 .ufg-prompt {
-    min-width: 220px;
-    max-width: 320px;
+    width: min(320px, 100%);
+    min-width: 0;
+    max-width: 100%;
     .title {
         font-size: 16px;
         font-weight: bold;
@@ -248,20 +249,21 @@ function close() {
     .loading, .empty, .error {
         text-align: center;
         padding: 20px 0;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
     }
     .error {
-        color: #c0392b;
+        color: var(--md-sys-color-error);
     }
     .group-list {
-        max-height: 260px;
+        max-height: min(260px, 45vh);
         overflow-y: auto;
         margin-bottom: 10px;
         .group-item {
-            background-color: #eee;
-            border-radius: 6px;
+            background-color: var(--md-sys-color-surface-container-high);
+            border-radius: var(--md-sys-shape-corner-small);
             margin-bottom: 4px;
-            padding: 8px 10px;
+            padding: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+            min-width: 0;
             &:last-child {
                 margin-bottom: 0;
             }
@@ -269,25 +271,30 @@ function close() {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                gap: 8px;
+                gap: var(--md-sys-spacing-2);
+                min-width: 0;
                 .group-label {
                     display: flex;
                     align-items: center;
-                    gap: 8px;
+                    gap: var(--md-sys-spacing-2);
                     flex: 1;
+                    min-width: 0;
                     cursor: pointer;
                     input[type="checkbox"] {
-                        width: 16px;
-                        height: 16px;
                         cursor: pointer;
                     }
                     span {
                         font-size: 14px;
+                        min-width: 0;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
                     }
                 }
                 .gear-icon {
                     width: 18px;
                     height: 18px;
+                    flex-shrink: 0;
                     cursor: pointer;
                     opacity: 0.6;
                     transition: opacity 0.2s;
@@ -298,25 +305,24 @@ function close() {
                 }
             }
             .group-actions {
-                margin-top: 8px;
-                padding-top: 8px;
-                border-top: 1px solid #ddd;
+                margin-top: var(--md-sys-spacing-2);
+                padding-top: var(--md-sys-spacing-2);
+                border-top: 1px solid var(--md-sys-color-outline-variant);
                 display: flex;
                 flex-wrap: wrap;
-                gap: 6px;
+                gap: var(--md-sys-spacing-2);
                 input {
-                    flex: 1;
-                    width: 80px;
-                    padding: 4px 8px;
-                    font-size: 14px;
+                    flex: 1 1 100px;
+                    width: auto;
+                    min-width: 0;
+                    margin: 0;
                 }
                 button {
                     white-space: nowrap;
-                    font-size: 14px;
                 }
                 .rename-error {
                     width: 100%;
-                    color: #c0392b;
+                    color: var(--md-sys-color-error);
                     font-size: 12px;
                 }
             }
@@ -330,26 +336,29 @@ function close() {
         }
         .new-group-input-row {
             display: flex;
-            gap: 6px;
+            flex-wrap: wrap;
+            gap: var(--md-sys-spacing-2);
             input {
-                flex: 1;
-                padding: 4px 8px;
-                font-size: 14px;
+                flex: 1 1 120px;
+                width: auto;
+                min-width: 0;
+                margin: 0;
             }
             button {
                 white-space: nowrap;
             }
         }
         .new-group-error {
-            color: #c0392b;
+            color: var(--md-sys-color-error);
             font-size: 12px;
             margin-top: 4px;
         }
     }
     .buttons {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
-        gap: 10px;
+        gap: var(--md-sys-spacing-2);
         button {
             min-width: 70px;
         }

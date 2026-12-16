@@ -112,7 +112,7 @@ const bottomCards = toCards(bottomItems);
         align-items: center;
         justify-content: center;
         gap: 2px;
-        color: #1c1c22;
+        color: var(--md-sys-color-on-surface);
 
         &.card-top {
             /* 上半：左、右、上；下半：左、右、下 —— 交界处无横边，两半正好相接 */

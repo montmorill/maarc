@@ -79,7 +79,7 @@ let swl: SwipeListener|undefined
 @use '@/styles/globalValues';
 @use '@maarc/core/styles/safeArea.scss' as safe;
 
-$topbar-body-vert-width: 180px;
+$topbar-body-vert-width: 220px;
 .notifExists{
     position: absolute;
     top: 9px;
@@ -87,13 +87,15 @@ $topbar-body-vert-width: 180px;
 }
 .topbarBodyVertical{
     position: fixed;
-    top: 0px;
-    right: 0px;
+    top: 0;
+    right: 0;
     height: 100vh;
     width: $topbar-body-vert-width;
-    transition: 0.3s;
-    box-shadow: 0px 0px 12px 0px black;
-    background-color: white;
+    box-sizing: border-box;
+    transition: right var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized);
+    box-shadow: var(--md-sys-elevation-level3);
+    background-color: var(--md-sys-color-surface-container-low);
+    border-radius: var(--md-sys-shape-corner-large) 0 0 var(--md-sys-shape-corner-large);
     z-index: 960;
     padding-top: globalValues.$topbar-height-total;
     padding-right: safe.$safe-right;
@@ -102,8 +104,8 @@ $topbar-body-vert-width: 180px;
     user-select: none;
 }
 .topbarBodyVertical.folded{
-    right: - $topbar-body-vert-width;
-    box-shadow: 0px 0px 0px 0px black;
+    right: -$topbar-body-vert-width;
+    box-shadow: none;
 }
 .topbarText{
     display: flex;
@@ -114,7 +116,7 @@ $topbar-body-vert-width: 180px;
         height: 14px;
         transform: rotate(90deg);
         object-fit: contain;
-        transition: 0.2s;
+        transition: transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
     }
     img.activeSubFoldImg{
         transform: rotate(0deg);
@@ -122,37 +124,47 @@ $topbar-body-vert-width: 180px;
 }
 .topbarItem{
     position: relative;
-    padding: 10px;
-    font-size: 20px;
-    border-top: 1px solid #ddd;
-    color: #333;
+    padding: 12px 16px;
+    font-size: var(--md-sys-typescale-title-small-size);
+    line-height: var(--md-sys-typescale-title-small-line-height);
+    font-weight: 500;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface);
     cursor: pointer;
+    transition: background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+    &:hover{
+        background-color: var(--md-sys-color-surface-container-high);
+    }
 }
 .topbarSubItemList{
-    font-size: 16px;
-    margin:10px 0px 0px 8px;
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+    margin: 8px 0 0 8px;
     div{
-        border-top: 1px solid #ddd;
-        padding: 8px;
-        color: #666;
+        border-top: 1px solid var(--md-sys-color-outline-variant);
+        padding: 10px 12px;
+        color: var(--md-sys-color-on-surface-variant);
+        border-radius: var(--md-sys-shape-corner-small);
         &:hover{
-            background-color: #ccc;
-            color: black;
+            background-color: var(--md-sys-color-surface-container-high);
+            color: var(--md-sys-color-on-surface);
         }
     }
 }
 .cover{
     position: fixed;
-    left: 0px;
-    right: 0px;
-    top: 0px;
-    bottom: 0px;
-    transition: 0.3s;
-    background-color: black;
-    opacity: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    transition: left var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
+        opacity var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+    background-color: var(--md-sys-color-scrim);
+    opacity: 0.32;
     z-index: 800;
 }
 .cover.folded{
     left: 100vw;
+    opacity: 0;
 }
 </style>

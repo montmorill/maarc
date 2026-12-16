@@ -116,9 +116,12 @@ async function upgradeToMember() {
 
 <style scoped lang="scss">
 .container {
+    width: 100%;
     max-width: 400px;
     margin: 0 auto;
-    padding: 20px;
+    padding: var(--md-sys-spacing-5);
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
 }
 
 h1 {
@@ -152,25 +155,26 @@ h1 {
 
 .choice-btn {
     flex: 1;
-    padding: 16px 12px;
-    border: 2px solid #e0e0e0;
-    border-radius: 12px;
+    min-width: 0;
+    padding: var(--md-sys-spacing-4) var(--md-sys-spacing-3);
+    border: 2px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
     text-align: left;
     cursor: pointer;
-    background-color: #fafafa;
+    background-color: var(--md-sys-color-surface-container-low);
     transition: all 0.2s ease;
 
     &:hover {
-        border-color: #4caf50;
-        background-color: #f0f9f0;
+        border-color: var(--md-sys-color-success);
+        background-color: var(--md-sys-color-success-container);
     }
 
     &.primary {
-        border-color: #4caf50;
-        background-color: #f0f9f0;
+        border-color: var(--md-sys-color-success);
+        background-color: var(--md-sys-color-success-container);
 
         &:hover {
-            background-color: #e0f2e0;
+            background-color: var(--md-sys-color-success-container);
         }
     }
 }
@@ -183,17 +187,18 @@ h1 {
 }
 
 .rule {
-    padding: 8px 12px;
-    border-radius: 8px;
-    background-color: #f7f7f7;
-    border: 1px solid #e0e0e0;
+    padding: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+    border-radius: var(--md-sys-shape-corner-small);
+    background-color: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    min-width: 0;
     a {
-        color: cornflowerblue;
+        color: var(--md-sys-color-primary);
         text-decoration: underline;
     }
     .rule-smaller{
         font-size: 14px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
     }
 }
 
@@ -201,16 +206,16 @@ h1 {
     width: 100%;
     font-size: 16px;
     cursor: pointer;
-    border-radius: 8px;
+    border-radius: var(--md-sys-shape-corner-small);
     border: none;
-    background-color: #4caf50;
-    color: white;
+    background-color: var(--md-sys-color-success);
+    color: var(--md-sys-color-on-success);
     transition: opacity 0.3s ease;
 
     &:disabled {
-        background-color: #cccccc;
+        background-color: var(--md-sys-color-surface-container-highest);
+        color: var(--md-sys-color-on-surface-variant);
         cursor: not-allowed;
-        opacity: 0.7;
     }
 }
 </style>

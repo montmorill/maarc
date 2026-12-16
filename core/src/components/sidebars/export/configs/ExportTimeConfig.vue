@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { watch } from 'vue';
 import ConfigSection from '../../configs/shared/ConfigSection.vue';
+import SchemaConfigNode from '../../configs/shared/SchemaConfigNode.vue';
+import { exportTimeSchema } from '@maarc/core/models/schemas';
 import { storeToRefs } from 'pinia';
 import { useRenderOptionsStore } from '@maarc/core/models/stores/renderOptionsStore';
 import { fromYMD } from '@maarc/core/utils/timeUtils/timeStr';
@@ -32,14 +34,7 @@ watch(()=>timeMomentStr.value, (newVal)=>{
 <template>
 <ConfigSection :title="'导出特定时间点'">
 <table class="fullWidth"><tbody>
-    <tr>
-        <td style="width: 120px;">
-            预览
-        </td>
-        <td>
-            <input v-model="timeConfig.enabledPreview" type="checkbox"/>
-        </td>
-    </tr>
+    <SchemaConfigNode :schema="exportTimeSchema" :root="timeConfig" :path="[]" root-mode />
     <tr>
         <td colspan="2">
             <input v-model.lazy="timeMomentStr" placeholder="YYYY-MM-DD"/>

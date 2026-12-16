@@ -107,7 +107,8 @@ onMounted(async()=>{
                 我知道了{{ noticeCountdown > 0 ? `（${noticeCountdown}）` : '' }}
             </button>
         </Notice>
-        <table v-else><tbody>
+        <div v-else class="wideTableContainer">
+        <table><tbody>
             <tr>
                 <td>昵称</td>
                 <td>
@@ -144,6 +145,7 @@ onMounted(async()=>{
                 </td>
             </tr>
         </tbody></table>
+        </div>
     </div>
 </template>
 
@@ -160,27 +162,26 @@ ol{
 }
 table{
     margin:auto;
+    max-width:100%;
     background-color: transparent;
     font-size: large;
-    color:gray
+    color:var(--md-sys-color-on-surface-variant)
 }
 .registerClosed{
     text-align: center;
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
     margin-top: 50px;
 }
 td{
     background-color: transparent;
-}
-input{
-    background-color: #eee;
+    overflow-wrap:anywhere;
 }
 .notice{
     margin-top: 50px;
     a{
         text-decoration: underline;
         font-weight: bold;
-        color: white;
+        color: var(--md-sys-color-surface);
     }
 }
 .smallNote{

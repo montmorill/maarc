@@ -43,9 +43,9 @@ defineExpose({
 
 <template>
 <div class="wait" :class="{showing}">
-    <div class="shadowDiv">
-        <div class="spinner"></div>
-        <button v-if="showCancelBtn" class="cancelWaiting danger" @click="apiStore.abortAll">
+    <div class="overlay">
+        <div class="spinner" role="progressbar" aria-label="加载中"></div>
+        <button v-if="showCancelBtn" class="cancelWaiting md-btn md-btn--tonal md-btn--sm" @click="apiStore.abortAll">
             取消
         </button>
     </div>
@@ -55,63 +55,48 @@ defineExpose({
 <style scoped lang="scss">
 .wait{
     position: fixed;
-    top:100vh;
-    left: 0px;
-    right: 0px;
-    height: 100vh;
+    inset: 0;
     z-index: 50000;
-    transition: 0s;
-}
-.shadowDiv {
-    position: fixed;
-    left: 0px;
-    right: 0px;
-    height: 100px;
-    bottom: -100px;
-    z-index: 50001;
-    box-shadow: 0px 0px 0px 0px black;
-}
-.spinner {
-    position: absolute;
-    top: 0px;
-    border: 10px solid white;
-    border-top: 10px solid cornflowerblue;
-    box-sizing: border-box;
-    left: calc(50% - 35px);
-    width: 70px;
-    height: 70px;
-    border-radius: 1000px;
-    animation: none;
-}
-.cancelWaiting{
-    position: absolute;
-    bottom: 120px;
-    width: 100px;
-    box-sizing: border-box;
-    left: calc(50% - 50px);
-    transition: 0.5s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.32);
+    visibility: hidden;
     opacity: 0;
-    z-index: 50002;
-    border: 2px solid white;
+    pointer-events: none;
+    transition: opacity var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-standard),
+        visibility 0s linear var(--md-sys-motion-duration-medium1);
 }
 .wait.showing{
-    top:0px;
-    .shadowDiv{
-        box-shadow: 0px 0px 300px 100px black;
-        transition: 0.5s;
-        .spinner{
-            transition: 0.5s;
-            -webkit-animation: spin 2s cubic-bezier(0.9, 0.1, 0.1, 0.9) infinite;
-            animation: spin 2s cubic-bezier(0.9, 0.1, 0.1, 0.9) infinite;
-            top: -200px; 
-            @keyframes spin {
-                0% { transform: rotate(0deg); }
-                100% { transform: rotate(360deg); }
-            }
-        }
-        .cancelWaiting{
-            opacity: 1;
-        }
-    }
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-standard),
+        visibility 0s;
+}
+.overlay{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--md-sys-spacing-6);
+    opacity: 1;
+}
+.spinner{
+    width: 56px;
+    height: 56px;
+    box-sizing: border-box;
+    border: 4px solid var(--md-sys-color-surface-container-highest);
+    border-top-color: var(--md-sys-color-primary);
+    border-radius: 50%;
+    animation: spin 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes spin{
+    to { transform: rotate(360deg); }
+}
+.cancelWaiting{
+    min-height: 32px;
+    height: 32px;
+    padding: 0 var(--md-sys-spacing-4);
+    box-sizing: border-box;
 }
 </style>

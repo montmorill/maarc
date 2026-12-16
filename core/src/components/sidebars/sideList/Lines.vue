@@ -248,7 +248,7 @@ onUnmounted(()=>{
     left: 4px;
     bottom: 0px;
     font-size: 10px;
-    color: #aaa;
+    color: var(--md-sys-color-outline);
     padding: 3px;
     cursor: pointer;
 }
@@ -268,6 +268,9 @@ onUnmounted(()=>{
     .parentLineName{
         font-size: 16px;
         max-width: 120px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }
 </style>

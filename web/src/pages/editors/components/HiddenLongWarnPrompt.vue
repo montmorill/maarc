@@ -26,13 +26,13 @@ const emit = defineEmits<{
     justify-content: center;
     align-items: center;
     gap: 10px;
-    color:#666;
+    color:var(--md-sys-color-on-surface-variant);
     .hiddenLongTitle{
-        color:black;
+        color:var(--md-sys-color-on-surface);
         font-size: 22px;
     }
     b{
-        color:plum
+        color:var(--md-sys-color-secondary)
     }
 }
 </style>

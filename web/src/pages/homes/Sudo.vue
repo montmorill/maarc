@@ -60,7 +60,7 @@ async function getMaxSaveId() {
 </script>
 
 <template>
-<div style="padding: 20px;">
+<div class="sudoPage">
     <div class="modes">
         <button :class="mode=='initAdmin'?'confirm':'minor'"
             @click="mode='initAdmin';initAdminResMsg = undefined">
@@ -145,20 +145,43 @@ async function getMaxSaveId() {
 </template>
 
 <style lang="scss" scoped>
+.sudoPage{
+    padding: var(--md-sys-spacing-5);
+    max-width: 100%;
+    box-sizing: border-box;
+}
 .modes{
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: flex-start;
-    margin-bottom: 10px;
-    height: 50px;
+    gap: var(--md-sys-spacing-2);
+    margin-bottom: var(--md-sys-spacing-3);
+    min-height: 50px;
     button{
         transition: 0s;
+        margin: 0;
     }
 }
 .inputs{
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--md-sys-spacing-3);
     align-items: center;
+    width: 100%;
+    min-width: 0;
+    > input{
+        max-width: 100%;
+    }
+    > textarea{
+        width: 100%;
+        max-width: 480px;
+        box-sizing: border-box;
+    }
+    > div{
+        max-width: 100%;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
 }
 </style>

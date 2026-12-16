@@ -168,9 +168,10 @@ onMounted(async()=>{
 }
 .iconAddRow{
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: var(--md-sys-spacing-2);
     margin: 10px 0;
     button{
         margin: 0;
@@ -188,15 +189,15 @@ onMounted(async()=>{
         flex-direction: column;
         align-items: stretch;
         border-radius: 10px;
-        box-shadow: 0px 0px 5px 0px #ccc;
-        background-color: #eee;
-        border: 2px solid #eee;
+        box-shadow: 0px 0px 5px 0px var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-high);
+        border: 2px solid var(--md-sys-color-surface-container-high);
         overflow: visible;
         &:first-child{
             margin-top: 0px;
         }
         &.shown{
-            border-color: #666;
+            border-color: var(--md-sys-color-on-surface-variant);
             .groupFoldIcon{
                 transform: rotate(180deg);
             }
@@ -208,7 +209,7 @@ onMounted(async()=>{
         gap: 6px;
         height: 30px;
         padding: 5px;
-        color: #333;
+        color: var(--md-sys-color-on-surface);
         font-size: 16px;
         cursor: pointer;
         user-select: none;
@@ -222,11 +223,11 @@ onMounted(async()=>{
         }
         .groupCount{
             font-size: 12px;
-            color: #666;
+            color: var(--md-sys-color-on-surface-variant);
         }
     }
     .groupBody{
-        background-color: white;
+        background-color: var(--md-sys-color-surface);
         padding: 8px;
         border-radius: 0px 0px 8px 8px; // 外层容器的radius - 边框宽度
         display: flex;
@@ -245,12 +246,11 @@ onMounted(async()=>{
                 gap: 2px;
                 flex: 1;
                 font-size: 13px;
-                color: #aaa;
+                color: var(--md-sys-color-outline);
                 input{
                     width: 70px;
-                    border-radius: 0px;
-                    border: 0px;
-                    border-bottom: 1px solid #ccc;
+                    max-width: 100%;
+                    min-width: 0;
                     margin: 0px;
                 }
             }
@@ -258,7 +258,7 @@ onMounted(async()=>{
     }
     .noIcons{
         font-size: 13px;
-        color: #999;
+        color: var(--md-sys-color-on-surface-variant);
         padding: 10px;
     }
 }
@@ -277,7 +277,7 @@ onMounted(async()=>{
         }
     }
     input::placeholder{
-        color: #bbb;
+        color: var(--md-sys-color-outline-variant);
     }
 }
 .centerPreview{

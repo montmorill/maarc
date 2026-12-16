@@ -288,12 +288,12 @@ function mergeLineStyles(importedStyles: unknown[]) {
 }
 .smallNote{
     font-size: 12px;
-    color: #666;
+    color: var(--md-sys-color-on-surface-variant);
     margin: 0;
 }
 .exportList{
     width: 100%;
-    border: 1px solid #ddd;
+    border: 1px solid var(--md-sys-color-surface-container-highest);
     border-radius: 8px;
     overflow: hidden;
     margin-bottom: 4px;
@@ -303,18 +303,18 @@ function mergeLineStyles(importedStyles: unknown[]) {
     align-items: center;
     gap: 8px;
     padding: 8px 10px;
-    background-color: #f5f5f5;
-    border-bottom: 1px solid #ddd;
+    background-color: var(--md-sys-color-surface-container-low);
+    border-bottom: 1px solid var(--md-sys-color-surface-container-highest);
     font-weight: bold;
     font-size: 14px;
 }
 .listTitle{
-    color: #333;
+    color: var(--md-sys-color-on-surface);
 }
 .listBody{
     max-height: 300px;
     overflow-y: auto;
-    background-color: #fff;
+    background-color: var(--md-sys-color-surface);
 }
 .checkboxLabel{
     display: flex;
@@ -325,28 +325,29 @@ function mergeLineStyles(importedStyles: unknown[]) {
 }
 .listItem{
     padding: 6px 10px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--md-sys-color-surface-container-high);
 }
 .listItem:last-child{
     border-bottom: none;
 }
 .listItem:hover{
-    background-color: #f9f9f9;
+    background-color: var(--md-sys-color-surface-container-low);
 }
 .styleName{
-    color: #333;
+    color: var(--md-sys-color-on-surface);
     word-break: break-all;
 }
 .noStyles{
     font-size: 13px;
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
     padding: 10px;
 }
 .btnGroup{
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     width: 100%;
-    gap: 8px;
+    gap: var(--md-sys-spacing-2);
 }
 .btnGroup button{
     flex: 1;

@@ -180,7 +180,7 @@ onMounted(async()=>{
         <td>
             <div class="userName nowrapEllipsis">
                 <span class="userNameText">
-                    <span v-if="u.id === userInfo.id" style="color: cornflowerblue">(我)</span>
+                    <span v-if="u.id === userInfo.id" style="color: var(--md-sys-color-primary)">(我)</span>
                     {{ u.name }}
                 </span>
                 <span class="userId">—{{ u.id }}—</span>
@@ -208,14 +208,14 @@ onMounted(async()=>{
         </td>
     </tr>
     <tr>
-        <td :colspan="userInfo.isAdmin ? 5 : 4" style="color: #666; font-size: 14px;">仅显示当前排序前50的用户</td>
+        <td :colspan="userInfo.isAdmin ? 5 : 4" style="color: var(--md-sys-color-on-surface-variant); font-size: 14px;">仅显示当前排序前50的用户</td>
     </tr>
     <tr>
-        <td :colspan="userInfo.isAdmin ? 5 : 4" style="color: #666; font-size: 14px;">按id搜索请输入“id:”前缀，如 id:1</td>
+        <td :colspan="userInfo.isAdmin ? 5 : 4" style="color: var(--md-sys-color-on-surface-variant); font-size: 14px;">按id搜索请输入“id:”前缀，如 id:1</td>
     </tr>
 </tbody></table>
 </div>
-<SideBar ref="infoSidebar">
+<SideBar ref="infoSidebar" class="infoSidebar">
     <h1>个人信息</h1>
     <table v-if="editingUser" class="fullWidth">
         <tbody>
@@ -333,10 +333,27 @@ onMounted(async()=>{
     .userId{
         line-height: 1em;
         font-size: 10px;
-        color: #aaa;
+        color: var(--md-sys-color-outline);
     }
 }
 .smallNote{
     margin-top: 10px;
+}
+.searchControl{
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+.infoSidebar{
+    :deep(table) {
+        width: 100%;
+    }
+    :deep(input), :deep(textarea) {
+        width: 100%;
+        max-width: 180px;
+        min-width: 0;
+    }
+    :deep(td) {
+        overflow-wrap: anywhere;
+    }
 }
 </style>

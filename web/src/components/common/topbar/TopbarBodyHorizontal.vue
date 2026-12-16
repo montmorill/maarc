@@ -38,50 +38,60 @@ function clickHandler(item: TopbarModelItem){
     display: flex;
     justify-content: left;
     align-items: center;
+    gap: 4px;
     user-select: none;
-    border-left: 1px solid #aaa;
-    padding-left: 10px;
+    padding-left: 6px;
 }
 .topbarText {
     cursor: pointer;
-    font-size: 20px;
-    color: #333;
-    padding: 6px 10px 6px 10px;
+    font-size: var(--md-sys-typescale-title-small-size);
+    line-height: var(--md-sys-typescale-title-small-line-height);
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface-variant);
+    padding: 8px 12px;
+    border-radius: var(--md-sys-shape-corner-full);
+    transition: color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+        background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
 }
 .topbarItem{
     position: relative;
-    border-radius: 4px;
+    border-radius: var(--md-sys-shape-corner-full);
     &:hover{
-        background-color: rgb(213, 213, 213);
+        background-color: var(--md-sys-color-surface-container-high);
         .topbarSubItemList{
-            display: block;
+            display: flex;
         }
         .topbarText{
-            color: black;
+            color: var(--md-sys-color-on-surface);
         }
     }
 }
 .topbarSubItemList{
     position: absolute;
-    white-space: nowrap;
     display: none;
-    top: 38px;
-    left: -3px;
-    min-width: 100px;
-    background-color: white;
-    box-shadow: 0 0 5px 0 rgba(0,0,0,0.8);
-    border-radius: 5px;
-    padding: 5px;
+    flex-direction: column;
+    top: 100%;
+    left: 0;
+    min-width: 148px;
+    padding: 8px;
+    background-color: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    box-shadow: var(--md-sys-elevation-level2);
+    border-radius: var(--md-sys-shape-corner-medium);
+    z-index: 100;
+    white-space: nowrap;
     div{
         cursor: pointer;
-        font-size: 18px;
-        color: #888;
-        border-radius: 4px;
-        margin: 4px;
-        padding: 10px;
+        font-size: var(--md-sys-typescale-body-medium-size);
+        line-height: var(--md-sys-typescale-body-medium-line-height);
+        color: var(--md-sys-color-on-surface-variant);
+        border-radius: var(--md-sys-shape-corner-small);
+        margin: 0;
+        padding: 10px 12px;
+        transition: background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
         &:hover {
-            color: #333;
-            background-color: rgb(213, 213, 213);
+            color: var(--md-sys-color-on-surface);
+            background-color: var(--md-sys-color-surface-container-high);
         }
     }
 }

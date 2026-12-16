@@ -61,19 +61,19 @@ onMounted(()=>{
         <img src="/donate-au-wx.webp" class="qrcode"/>
         <div class="mobile-hint">电脑：请使用手机对准屏幕微信扫一扫</div>
         <div class="mobile-hint">手机：请长按保存并在微信扫一扫中打开相册</div>
-        <div class="mobile-hint" style="color:black">为了便于联系，昵称请尽量填QQ昵称或maarc交流群中的群名片</div>
+        <div class="mobile-hint" style="color:var(--md-sys-color-on-surface)">为了便于联系，昵称请尽量填QQ昵称或maarc交流群中的群名片</div>
         <RouterLink :to="{name:aboutName}" class="linkBlock linkBlockMinor">关于本项目的信息</RouterLink>
     </div>
 </template>
 
 <style scoped lang="scss">
-$theme-red: #c41e3a;
+$theme-red: var(--md-sys-color-error);
 
 .sponsor {
     max-width: 720px;
     margin: 0 auto;
     padding: 40px 20px;
-    color: #333;
+    color: var(--md-sys-color-on-surface);
     line-height: 1.7;
 
     h1 {
@@ -90,7 +90,7 @@ $theme-red: #c41e3a;
         font-size: 20px;
         margin-top: 0;
         margin-bottom: 12px;
-        color: #444;
+        color: var(--md-sys-color-on-surface);
         border-left: 4px solid $theme-red;
         padding-left: 10px;
     }
@@ -98,38 +98,41 @@ $theme-red: #c41e3a;
     .mobile-hint{
         text-align: center;
         font-size: 14px;
-        color: #999
+        color: var(--md-sys-color-on-surface-variant)
     }
 
     .qrcode{
         display: block;
         margin: 10px auto;
-        width: 200px;
+        width: min(200px, 100%);
+        height: auto;
         border-radius: 20px;
-        box-shadow: 0px 0px 4px 0px #aaa;
+        box-shadow: 0px 0px 4px 0px var(--md-sys-color-outline);
         &:hover {
-            box-shadow: 2px 4px 6px 0px #999;
+            box-shadow: 2px 4px 6px 0px var(--md-sys-color-on-surface-variant);
         }
     }
 
     .linkBlock {
         display: block;
         text-align: center;
-        width: 200px;
+        width: min(200px, 100%);
+        max-width: 100%;
+        box-sizing: border-box;
         margin: 28px auto;
         padding: 2px;
         border-radius: 6px;
         background-color: $theme-red;
         font-size: 17px;
-        color: white;
+        color: var(--md-sys-color-surface);
         text-decoration: none;
         font-weight: bold;
-        box-shadow: 0px 0px 4px 0px #aaa;
+        box-shadow: 0px 0px 4px 0px var(--md-sys-color-outline);
         &:hover {
-            box-shadow: 2px 4px 6px 0px #999;
+            box-shadow: 2px 4px 6px 0px var(--md-sys-color-on-surface-variant);
         }
         &.linkBlockMinor{
-            background-color: #666;
+            background-color: var(--md-sys-color-on-surface-variant);
         }
     }
 

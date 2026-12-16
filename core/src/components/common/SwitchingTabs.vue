@@ -36,56 +36,23 @@ onMounted(async ()=>{
 </script>
 
 <template>
-    <div class="switchingTabs">
-        <div class="controls">
-            <div v-for="t,idx in props.texts" @click="switchTo(idx)" :class="{selected:idx==selectedTab}">
+    <div class="md-tabs-layout">
+        <div class="md-tabs" role="tablist">
+            <button
+                v-for="t,idx in props.texts"
+                :key="idx"
+                type="button"
+                role="tab"
+                :aria-selected="idx == selectedTab"
+                @click="switchTo(idx)"
+                class="md-tab"
+                :class="{'md-tab--selected': idx == selectedTab}"
+            >
                 {{ t }}
-            </div>
+            </button>
         </div>
-        <div class="tabsContainer" ref="tabsContainer">
+        <div class="md-tabs-content" ref="tabsContainer">
             <slot></slot>
         </div>
     </div>
 </template>
-
-<style scoped>
-.tabsContainer{
-    position: relative;
-}
-.switchingTabs{
-    display: flex;
-    flex-direction: column;
-    background-color: #fff;
-    gap:5px
-}
-.controls>div:hover{
-    color: #333;
-    background-color: #eee;
-    border-bottom: 4px solid #aaa;
-}
-.controls>div.selected{
-    color: cornflowerblue;
-    border-bottom: 4px solid cornflowerblue;
-    font-weight: bold;
-    background-color: rgb(237, 243, 255);
-}
-.controls>div{
-    flex-grow: 1;
-    padding: 10px 4px 10px 3px;
-    color:#333;
-    border-bottom: 4px solid #ccc;
-    text-align: center;
-    cursor: pointer;
-    flex-basis: 10px;
-    border-radius: 5px 5px 0px 0px;
-    transition: 0.2s;
-}
-.controls{
-    display: flex;
-    flex-direction: row;
-    justify-content:space-around;
-    align-items: center;
-    user-select: none;
-    background-color: #f6f6f6;
-}
-</style>

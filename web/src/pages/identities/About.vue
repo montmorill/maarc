@@ -98,7 +98,8 @@ onBeforeMount(async () => {
 .about{
     padding-top: 40px;
     text-align: center;
-    color: gray;
+    color: var(--md-sys-color-on-surface-variant);
+    overflow-wrap: anywhere;
     a{
         text-decoration: underline;
     }
@@ -109,7 +110,10 @@ onBeforeMount(async () => {
 .thankList{
     font-size: 14px;
     text-align: left;
-    width: fit-content;
+    width: 100%;
+    max-width: 640px;
+    padding: 0 var(--md-sys-spacing-3);
+    box-sizing: border-box;
     margin-left: auto;
     margin-right: auto;
     .contributors{
@@ -124,8 +128,8 @@ onBeforeMount(async () => {
             flex-wrap: nowrap;
             align-items: center;
             justify-content: space-between;
-            color: #666;
-            background-color: #eee;
+            color: var(--md-sys-color-on-surface-variant);
+            background-color: var(--md-sys-color-surface-container-high);
             &>div{
                 height: 22px;
                 padding: 0px 5px;
@@ -136,8 +140,8 @@ onBeforeMount(async () => {
             }
             .contributorName{
                 font-size: 14px;
-                background-color: #666;
-                color: white;
+                background-color: var(--md-sys-color-on-surface-variant);
+                color: var(--md-sys-color-surface);
             }
             &, .contributorName{
                 border-radius: 6px;
@@ -152,9 +156,11 @@ onBeforeMount(async () => {
     margin: 0px auto 20px auto;
     padding: 10px;
     border-radius: 30px;
-    background-color: #f0f0f0;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    background-color: var(--md-sys-color-surface-container-low);
+    box-shadow: var(--md-sys-elevation-level2);
     width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
     img{
         width: 100px;
         height: 100px;
@@ -164,7 +170,7 @@ onBeforeMount(async () => {
         font-size: 22px;
         line-height: 28px;
         font-weight: bold;
-        color: #333;
+        color: var(--md-sys-color-on-surface);
         display: flex;
         justify-content: center;
         gap: 8px;
@@ -173,7 +179,7 @@ onBeforeMount(async () => {
             flex-basis: 16px;
             flex-shrink: 0;
             flex-grow: 0;
-            border-bottom: 1.5px solid #999;
+            border-bottom: 1.5px solid var(--md-sys-color-on-surface-variant);
             overflow: visible;
             position: relative;
             cursor: pointer;
@@ -185,9 +191,9 @@ onBeforeMount(async () => {
             height: 0px;
             padding: 0px 4px 0px 4px;
             box-sizing: border-box;
-            background-color: white;
+            background-color: var(--md-sys-color-surface);
             border-radius: 4px;
-            box-shadow: 0px 0px 5px 0px black;
+            box-shadow: 0px 0px 5px 0px var(--md-sys-color-on-surface);
             left: 0px;
             opacity: 0;
             overflow: hidden;
@@ -198,7 +204,7 @@ onBeforeMount(async () => {
             transition: 0.3s;
         }
         .ab:hover{
-            background-color: #ddd;
+            background-color: var(--md-sys-color-surface-container-highest);
             .af{
                 top: -28px;
                 height: 24px;
@@ -210,7 +216,7 @@ onBeforeMount(async () => {
     .appName1{
         font-size: 16px;
         margin-top: 6px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
     }
 }
 .gitInfo{
@@ -220,22 +226,29 @@ onBeforeMount(async () => {
     gap: 4px;
     font-size: 14px;
     margin: 20px auto;
+    width: 100%;
+    max-width: 520px;
+    padding: 0 var(--md-sys-spacing-3);
+    box-sizing: border-box;
     &>div{
         display: flex;
         align-items: center;
         gap: 12px;
+        min-width: 0;
         &>div{
             flex-grow: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
         &>div:first-child{
             flex-basis: 0px;
             font-weight: bold;
-            color: #aaa;
+            color: var(--md-sys-color-outline);
             text-align: right;
         }
         &>div:last-child{
             flex-basis: 40px;
-            color: #666;
+            color: var(--md-sys-color-on-surface-variant);
             text-align: left;
         }
     }

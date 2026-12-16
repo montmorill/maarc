@@ -207,14 +207,14 @@ onMounted(()=>window.setTimeout(()=>{show.value = true}, 10))
 
 .notice-group {
     margin: 12px 0;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--md-sys-color-surface-container-high);
     border-radius: 12px;
     padding: 4px 16px;
 
     .notice-group-title {
         cursor: pointer;
         font-weight: 600;
-        color: #111827;
+        color: var(--md-sys-color-on-surface);
         padding: 10px 0;
         user-select: none;
     }
@@ -223,14 +223,14 @@ onMounted(()=>window.setTimeout(()=>{show.value = true}, 10))
 .notices {
     text-align: left;
     padding-left: 20px;
-    color: #4b5563;
+    color: var(--md-sys-color-on-surface-variant);
 
     li {
         margin: 8px 0px;
     }
 
     a {
-        color: #2563eb;
+        color: var(--md-sys-color-primary);
         text-decoration: none;
 
         &:hover {
@@ -258,10 +258,10 @@ onMounted(()=>window.setTimeout(()=>{show.value = true}, 10))
 .info {
     text-align: left;
     font-size: 0.9rem;
-    color: #4b5563;
+    color: var(--md-sys-color-on-surface-variant);
 
     .val {
-        color: #111827;
+        color: var(--md-sys-color-on-surface);
     }
 
     &>div {
@@ -280,7 +280,7 @@ onMounted(()=>window.setTimeout(()=>{show.value = true}, 10))
     font-family: monospace;
     font-size: 10px;
     word-break: break-all;
-    color: #6b7280;
+    color: var(--md-sys-color-on-surface-variant);
 }
 
 .btn.lite {
@@ -290,11 +290,11 @@ onMounted(()=>window.setTimeout(()=>{show.value = true}, 10))
 
 .hint {
     text-align: center;
-    color: #6b7280;
+    color: var(--md-sys-color-on-surface-variant);
 }
 
 @media (max-width: 768px) {
-    .download-grid {
+    .derive-page .download-grid {
         grid-template-columns: 1fr;
     }
 }

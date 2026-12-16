@@ -104,7 +104,7 @@ defineExpose({ open })
 <style scoped lang="scss">
 .filter-tip {
     font-size: 12px;
-    color: #666;
+    color: var(--md-sys-color-on-surface-variant);
     margin-bottom: 6px;
 }
 .search-control {
@@ -117,12 +117,12 @@ defineExpose({ open })
 .loading-tip {
     text-align: center;
     padding: 40px 0;
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
 }
 .empty-state {
     text-align: center;
     padding: 40px 0;
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
 }
 .file-list {
     display: flex;
@@ -132,7 +132,12 @@ defineExpose({ open })
 .file-item {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--md-sys-spacing-2);
+    min-width: 0;
+}
+.file-item button {
+    flex-shrink: 0;
+    margin: 0;
 }
 .file-thumb {
     width: 30px;
@@ -141,10 +146,10 @@ defineExpose({ open })
     flex-shrink: 0;
 }
 .file-name {
-    width: 150px;
+    flex: 1 1 auto;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    flex-grow: 1;
 }
 </style>

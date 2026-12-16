@@ -184,12 +184,12 @@ onMounted(()=>{
     width: 300px;
     max-height: 300px;
     overflow: auto;
-    background: white;
+    background: var(--md-sys-color-surface);
     border-radius: 6px;
     box-shadow: 0px 4px 12px rgba(0,0,0,0.4);
-    border: 1px solid #e6e6e6;
+    border: 1px solid var(--md-sys-color-surface-container-high);
     .noRes{
-      color:#666;
+      color:var(--md-sys-color-on-surface-variant);
       padding: 12px;
       font-size: 14px;
     }
@@ -204,12 +204,12 @@ onMounted(()=>{
       padding:8px 10px;
       cursor: pointer;
       gap:10px;
-      border-top: 1px solid #f3f3f3;
+      border-top: 1px solid var(--md-sys-color-surface-container-low);
       &:hover{
-        background: #f6f8ff;
+        background: var(--md-sys-color-info-container);
       }
       &.selected{
-        background: #ddd;
+        background: var(--md-sys-color-surface-container-highest);
       }
       .resMain{
         flex-shrink: 0;
@@ -224,11 +224,11 @@ onMounted(()=>{
         .resName{
           font-weight:600;
           font-size:14px;
-          color:#222;
+          color:var(--md-sys-color-on-surface);
         }
         .resNameS{
           font-size:12px;
-          color:#666;
+          color:var(--md-sys-color-on-surface-variant);
         }
       }
       .resLines{
@@ -249,10 +249,10 @@ onMounted(()=>{
     }
     .resItemCount{
       text-align: center;
-      color: #aaa;
+      color: var(--md-sys-color-outline);
       font-size: 12px;
       padding: 4px 0px;
-      border-top: 1px solid #f3f3f3;
+      border-top: 1px solid var(--md-sys-color-surface-container-low);
       &:first-child{
         border-top: 0px;
       }

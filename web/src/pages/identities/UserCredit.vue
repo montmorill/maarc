@@ -101,15 +101,23 @@ onMounted(()=>{
     gap: 10px;
 }
 .user-credit{
-    height: 100%;
+    min-height: 100%;
+    height: auto;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
 }
 .change-form{
-    gap: 4px;
-    background-color: #eee;
-    border-radius: 10px;
-    padding: 10px;
+    gap: var(--md-sys-spacing-2);
+    background-color: var(--md-sys-color-surface-container-high);
+    border-radius: var(--md-sys-shape-corner-medium);
+    padding: var(--md-sys-spacing-3);
+    max-width: 100%;
+    box-sizing: border-box;
+    input{
+        max-width: 100%;
+    }
     .lite{
-        margin-top: 10px;
+        margin-top: var(--md-sys-spacing-2);
         font-size: 14px;
     }
 }

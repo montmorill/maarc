@@ -76,32 +76,41 @@ defineExpose({ show })
     position: fixed;
     top: 100px;
     right:-200px;
-    height: 60px;
+    min-height: 60px;
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+    padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
     display: flex;
     align-items: center;
     justify-content: center;
     transition: 0.5s;
     margin: 0px;
-    color:white;
+    color:var(--md-sys-color-on-surface);
+    border-radius: var(--md-sys-shape-corner-small);
+    box-shadow: var(--md-sys-elevation-level2);
     z-index: 1000000;
     div{
-        max-width: 180px;
-        color:white;
+        max-width: 100%;
+        color: inherit;
         word-break: break-all;
+        overflow-wrap: anywhere;
         white-space: pre-wrap;
     }
     &.success{
-        background-color: #339933;
+        background-color: var(--md-sys-color-success);
+        color: var(--md-sys-color-on-success);
     }
     &.failed{
-        background-color: #cc2222;
+        background-color: var(--md-sys-color-error);
+        color: var(--md-sys-color-on-error);
     }
     &.info{
-        background-color: #666666;
+        background-color: var(--md-sys-color-inverse-surface);
+        color: var(--md-sys-color-inverse-on-surface);
     }
     &.warning{
-        background-color: rgb(255, 132, 0);
-        color:black;
+        background-color: var(--md-sys-color-warning-container);
+        color: var(--md-sys-color-on-warning-container);
     }
 }
 </style>

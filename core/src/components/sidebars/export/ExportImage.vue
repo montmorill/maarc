@@ -511,17 +511,23 @@ const showFileFormatPrompt = ref(false)
 }
 .configItem{
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: var(--md-sys-spacing-2);
     .itemName{
-        color:#666;
+        color:var(--md-sys-color-on-surface-variant);
     }
     input{
         max-width: 140px;
     }
+    select{
+        max-width: 100%;
+        min-width: 0;
+    }
 }
 .explainItem{
-    color: #333;
+    color: var(--md-sys-color-on-surface);
     font-size: 14px;
 }
 .exportOps{
@@ -532,10 +538,10 @@ const showFileFormatPrompt = ref(false)
 .note{
     margin: 8px 0px;
     font-size: 14px;
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
     text-align: center;
     .downloadAnchor{
-        color: cornflowerblue;
+        color: var(--md-sys-color-primary);
         text-decoration: underline;
     }
 }
@@ -546,8 +552,8 @@ const showFileFormatPrompt = ref(false)
 .questionMark{
     height: 12px;
     width: 12px;
-    border: 1.5px solid #aaa;
-    color: #aaa;
+    border: 1.5px solid var(--md-sys-color-outline);
+    color: var(--md-sys-color-outline);
     font-size: 10px;
     line-height: 12px;
     text-align: center;
@@ -556,27 +562,50 @@ const showFileFormatPrompt = ref(false)
     display: inline-block;
 }
 .questionMarkBlue{
-    border-color: cornflowerblue;
-    color: cornflowerblue;
+    border-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-primary);
 }
 
 .rangeDisplay{
     margin-top: -10px;
     font-size: 12px;
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
     text-align: center;
 }
 .fileFormatName{
-    color: cornflowerblue;
+    color: var(--md-sys-color-primary);
     margin-right: 4px;
 }
 
 .exportConfigs{
-    padding: 20px 0px 100px;
+    padding: var(--md-sys-spacing-5) 0 100px;
+    min-width: 0;
 }
 
 .apng-notice-entry{
     cursor: pointer;
-    color: #999
+    color: var(--md-sys-color-on-surface-variant)
+}
+:deep(.md-drawer) {
+    table {
+        width: 100%;
+    }
+    td, th {
+        overflow-wrap: anywhere;
+    }
+    table input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=number]) {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+    table input[type=number] {
+        width: 100px;
+        max-width: 100%;
+        min-width: 0;
+    }
+    table select {
+        max-width: 100%;
+        min-width: 0;
+    }
 }
 </style>

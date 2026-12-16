@@ -116,7 +116,7 @@ select{
     }
 }
 .syncGroupBox{
-    background-color: white;
+    background-color: var(--md-sys-color-surface);
     border-radius: 10px;
     padding: 10px;
     margin: 4px 0;

@@ -150,9 +150,9 @@ function applyFlex(){
 }
 .opss{
     position: fixed;
-    background-color: rgba($color: #fff, $alpha: 0.85);
+    background-color: rgba($color: var(--md-sys-color-surface), $alpha: 0.85);
     border-radius: 10px;
-    box-shadow: 0px 0px 5px 0px black;
+    box-shadow: 0px 0px 5px 0px var(--md-sys-color-on-surface);
     display: flex;
     justify-content: center;
     gap: 2px;
@@ -169,7 +169,7 @@ function applyFlex(){
     &>div{
         width: 40px;
         height: 40px;
-        background-color: #ccc;
+        background-color: var(--md-sys-color-outline-variant);
         border-radius: 5px;
         user-select: none;
         line-height: 40px;

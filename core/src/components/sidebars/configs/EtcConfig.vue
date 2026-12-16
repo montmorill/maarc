@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useSaveStore } from '@maarc/core/models/stores/saveStore';
 import ConfigSection from './shared/ConfigSection.vue';
+import SchemaConfigNode from './shared/SchemaConfigNode.vue';
+import { etcConfigSchema } from '@maarc/core/models/schemas';
 import { useEnvStore } from '@maarc/core/models/stores/envStore';
 import { useConfigStore } from '@maarc/core/models/stores/configStore';
 import { storeToRefs } from 'pinia';
@@ -76,18 +78,7 @@ onUnmounted(()=>{
             <b>重置所有站名位置</b>
         </td>
     </tr>
-    <tr>
-        <td>线路<br/>延长<br/>手柄<br/>长度</td>
-        <td>
-            正<input v-model="config.lineExtensionHandleLengthVert" style="width: 80px;"/><br/>
-            斜<input v-model="config.lineExtensionHandleLengthInc" style="width: 80px;"/><br/>
-            <div class="explain">
-                可填固定值，例如 200 <br/>
-                可填倍率，例如 *1.5<br/>
-                斜着的填写例如^200，则识别为直角边为200的等腰直角三角形的斜边
-            </div>
-        </td>
-    </tr>
+    <SchemaConfigNode :schema="etcConfigSchema" :root="config" :path="[]" root-mode />
     <tr v-if="browserInfo">
         <td colspan="2" class="browserInfo">
             <div>
@@ -138,7 +129,7 @@ onUnmounted(()=>{
     }
     .ver{
         font-size: 14px;
-        color: gray;
+        color: var(--md-sys-color-on-surface-variant);
     }
 }
 </style>

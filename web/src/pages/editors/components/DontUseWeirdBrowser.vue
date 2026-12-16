@@ -31,9 +31,9 @@ b{
     margin: 0px 2px;
 }
 .wrong{
-    color: red;
+    color: var(--md-sys-color-error);
 }
 .right{
-    color: green;
+    color: var(--md-sys-color-success);
 }
 </style>

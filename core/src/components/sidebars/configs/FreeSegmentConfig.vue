@@ -3,6 +3,8 @@ import { useConfigStore } from '@maarc/core/models/stores/configStore';
 import { useEnvStore } from '@maarc/core/models/stores/envStore';
 import { usePreventLeavingUnsavedStore } from '@maarc/core/utils/eventUtils/preventLeavingUnsaved';
 import ConfigSection from './shared/ConfigSection.vue';
+import SchemaConfigForm from './shared/SchemaConfigForm.vue';
+import { freeSegmentConfigSchema } from '@maarc/core/models/schemas';
 import { storeToRefs } from 'pinia';
 import { ref, watch } from 'vue';
 
@@ -64,23 +66,8 @@ function applySnapRayAnglesForFree() {
             </tr>
         </template>
     </tbody></table>
+    <SchemaConfigForm :schema="freeSegmentConfigSchema" :model="config" @change="preventLeaving" />
     <table><tbody>
-        <tr><th>自由点车站团生成</th></tr>
-        <tr>
-            <td>
-                <select v-model="config.freePtClusterMode" @change="preventLeaving">
-                    <option value="loose">宽松</option>
-                    <option value="strict">严格</option>
-                    <option value="off">关闭</option>
-                </select>
-                <div class="explain">
-                    <p>控制自由点如何参与车站团生成。</p>
-                    <p>宽松：默认设置</p>
-                    <p>严格：仅吸附点位上</p>
-                    <p>关闭：自由点不参与车站团生成，以便完全手动控制连接</p>
-                </div>
-            </td>
-        </tr>
         <tr>
             <td>
                 <button @click="envStore.rerender()">手动触发重绘</button>
@@ -107,5 +94,8 @@ function applySnapRayAnglesForFree() {
 <style lang="scss" scoped>
 textarea{
     width: 120px;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 </style>

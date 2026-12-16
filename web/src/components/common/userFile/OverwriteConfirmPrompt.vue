@@ -45,8 +45,9 @@ const { pending } = storeToRefs(overwriteConfirmStore)
 
 <style lang="scss" scoped>
 .overwriteConfirm {
-    min-width: 240px;
-    max-width: 360px;
+    width: min(360px, 100%);
+    min-width: 0;
+    max-width: 100%;
     .title {
         font-size: 16px;
         font-weight: bold;
@@ -54,14 +55,15 @@ const { pending } = storeToRefs(overwriteConfirmStore)
         margin-bottom: 10px;
     }
     .items {
-        max-height: 320px;
+        max-height: min(320px, 50vh);
         overflow-y: auto;
         margin-bottom: 10px;
         .item {
-            background-color: #eee;
-            border-radius: 6px;
+            min-width: 0;
+            background-color: var(--md-sys-color-surface-container-high);
+            border-radius: var(--md-sys-shape-corner-small);
             margin-bottom: 6px;
-            padding: 8px 10px;
+            padding: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
             &:last-child {
                 margin-bottom: 0;
             }
@@ -73,12 +75,13 @@ const { pending } = storeToRefs(overwriteConfirmStore)
             }
             .thumbs {
                 display: flex;
+                flex-wrap: wrap;
                 align-items: center;
                 justify-content: center;
-                gap: 10px;
+                gap: var(--md-sys-spacing-2);
                 .arrow {
                     font-size: 18px;
-                    color: #666;
+                    color: var(--md-sys-color-on-surface-variant);
                 }
                 .thumbBox {
                     display: flex;
@@ -89,20 +92,20 @@ const { pending } = storeToRefs(overwriteConfirmStore)
                         width: 96px;
                         height: 96px;
                         object-fit: contain;
-                        background-color: white;
-                        border: 1px solid #ccc;
+                        background-color: var(--md-sys-color-surface);
+                        border: 1px solid var(--md-sys-color-outline-variant);
                         border-radius: 4px;
                     }
                     .thumbFallback {
                         display: flex;
                         align-items: center;
                         justify-content: center;
-                        color: #999;
+                        color: var(--md-sys-color-on-surface-variant);
                         font-size: 13px;
                     }
                     .thumbLabel {
                         font-size: 12px;
-                        color: #666;
+                        color: var(--md-sys-color-on-surface-variant);
                     }
                 }
             }
@@ -110,8 +113,9 @@ const { pending } = storeToRefs(overwriteConfirmStore)
     }
     .buttons {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
-        gap: 10px;
+        gap: var(--md-sys-spacing-2);
         button {
             min-width: 80px;
         }

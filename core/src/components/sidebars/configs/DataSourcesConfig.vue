@@ -346,33 +346,39 @@ async function loadAll() {
     gap: 10px;
 }
 .dsItem{
-    border-radius: 10px;
-    padding: 8px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    padding: var(--md-sys-spacing-2);
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    box-shadow: 0px 0px 5px 0px #ccc;
-    background-color: #eee;
-    overflow: hidden;
+    gap: var(--md-sys-spacing-2);
+    box-shadow: var(--md-sys-elevation-level1);
+    background-color: var(--md-sys-color-surface-container-high);
+    overflow: visible;
+    min-width: 0;
     .dsHead{
         display: flex;
+        flex-wrap: wrap;
+        gap: var(--md-sys-spacing-2);
         justify-content: space-between;
         align-items: center;
         .dsName{
+            min-width: 0;
             font-weight: bold;
             font-size: 14px;
+            overflow-wrap: anywhere;
         }
         .dsType{
+            flex-shrink: 0;
             font-size: 12px;
-            color: #666;
-            background: #eee;
+            color: var(--md-sys-color-on-surface-variant);
+            background: var(--md-sys-color-surface);
             padding: 2px 6px;
-            border-radius: 4px;
+            border-radius: var(--md-sys-shape-corner-extra-small);
         }
     }
     .dsUrl{
         font-size: 12px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         word-break: break-all;
     }
     .dsOps{
@@ -383,14 +389,17 @@ async function loadAll() {
 }
 .dsOps{
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 6px;
+    gap: var(--md-sys-spacing-2);
 }
 .dsModal{
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    min-width: 240px;
+    gap: var(--md-sys-spacing-2);
+    width: min(320px, 100%);
+    min-width: 0;
+    max-width: 100%;
     .dsModalTitle{
         font-weight: bold;
         font-size: 14px;
@@ -398,22 +407,29 @@ async function loadAll() {
     }
     .dsModalName{
         font-size: 13px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         text-align: center;
         word-break: break-all;
     }
     .dsField{
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 6px;
+        gap: var(--md-sys-spacing-2);
+        min-width: 0;
         input{
+            flex: 1 1 180px;
             width: 180px;
+            max-width: 100%;
+            min-width: 0;
             font-size: 13px;
+            margin: 0;
         }
         &.typeField{
             justify-content: center;
             select{
                 width: 180px;
+                max-width: 100%;
             }
         }
     }
@@ -422,7 +438,7 @@ async function loadAll() {
         flex-direction: column;
         gap: 4px;
         font-size: 13px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
         label{
             display: flex;
             align-items: center;
@@ -432,8 +448,8 @@ async function loadAll() {
     }
     .dsWarn{
         font-size: 12px;
-        color: #a70;
-        background: #fff8e1;
+        color: var(--md-sys-color-warning);
+        background: var(--md-sys-color-warning-container);
         padding: 4px 6px;
         border-radius: 4px;
         text-align: center;
@@ -444,15 +460,15 @@ async function loadAll() {
     gap: 6px;
     .flag{
         font-size: 11px;
-        color: #fff;
-        background: #666;
+        color: var(--md-sys-color-surface);
+        background: var(--md-sys-color-on-surface-variant);
         padding: 1px 5px;
         border-radius: 4px;
         cursor: pointer;
         user-select: none;
         &.off{
-            background: #eee;
-            color: #666;
+            background: var(--md-sys-color-surface-container-high);
+            color: var(--md-sys-color-on-surface-variant);
         }
     }
 }
@@ -461,16 +477,16 @@ async function loadAll() {
     padding: 4px 6px;
     border-radius: 4px;
     &.success{
-        color: #2a7;
-        background: #e8f5e9;
+        color: var(--md-sys-color-success);
+        background: var(--md-sys-color-success-container);
     }
     &.warning{
-        color: #a70;
-        background: #fff8e1;
+        color: var(--md-sys-color-warning);
+        background: var(--md-sys-color-warning-container);
     }
     &.error{
-        color: #c22;
-        background: #ffebee;
+        color: var(--md-sys-color-error);
+        background: var(--md-sys-color-error-container);
     }
 }
 </style>

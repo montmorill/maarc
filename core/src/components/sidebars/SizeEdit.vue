@@ -456,9 +456,11 @@ function executeScale() {
 }
 .sizeEdit {
     height: 270px;
+    max-width: 100%;
+    box-sizing: border-box;
     padding: 5px;
     margin: auto;
-    background-color: #ccc;
+    background-color: var(--md-sys-color-outline-variant);
     border-radius: 10px;
     display: grid;
     grid-template-rows: 1fr 2fr 1fr;
@@ -466,7 +468,7 @@ function executeScale() {
     row-gap: 5px;
     column-gap: 5px;
     &>div{
-        background-color: white;
+        background-color: var(--md-sys-color-surface);
         border-radius: 5px;
     }
 }
@@ -487,14 +489,14 @@ function executeScale() {
     align-items: center;
 }
 .sizePreview{
-    background-color: #666;
-    color:white;
+    background-color: var(--md-sys-color-on-surface-variant);
+    color:var(--md-sys-color-surface);
     padding: 3px;
     border-radius: 5px;
 }
 .sizeDisplay{
     gap: 10px;
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
     .wh{
         font-size: 12px;
     }
@@ -506,16 +508,19 @@ function executeScale() {
 .incrementEdit{
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: var(--md-sys-spacing-2);
     margin: auto;
     margin: 10px 0px 10px;
     width: 250px;
+    max-width: 100%;
+    box-sizing: border-box;
     padding: 5px;
-    background-color: #ccc;
+    background-color: var(--md-sys-color-outline-variant);
     border-radius: 10px;
-    color: white;
+    color: var(--md-sys-color-surface);
     button{
         @include plusMinusBtn()
     }
@@ -531,9 +536,9 @@ function executeScale() {
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: white;
+        background-color: var(--md-sys-color-surface);
         padding: 5px;
-        color:#999;
+        color:var(--md-sys-color-on-surface-variant);
         border-radius: 5px;
         .incDisplay{
             width: 80px;
@@ -557,16 +562,19 @@ function executeScale() {
 
 .explain{
     width: 250px;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
     margin: auto;
     margin-top: 10px;
     border-radius: 10px;
-    background-color: #ccc;
-    color: white;
+    background-color: var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-surface);
     font-size: 14px;
     padding: 5px;
     a{
         text-decoration: underline;
-        color:white;
+        color:var(--md-sys-color-surface);
     }
 }
 
@@ -583,8 +591,10 @@ input[type=number]{
     gap: 4px;
     .fitPadRow {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
+        justify-content: center;
+        gap: var(--md-sys-spacing-2);
     }
     .fitPadInput {
         width: 60px;
@@ -602,12 +612,16 @@ input[type=number]{
 
 .scaleRow {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    gap: var(--md-sys-spacing-2);
 }
 
 .scaleOpBtns {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 4px;
 }
 
@@ -615,28 +629,28 @@ input[type=number]{
     padding: 4px 10px;
     font-size: 13px;
     &.active {
-        border: #555 2px solid;
-        background-color: #555;
-        color: white;
+        border: var(--md-sys-color-on-surface-variant) 2px solid;
+        background-color: var(--md-sys-color-on-surface-variant);
+        color: var(--md-sys-color-surface);
     }
 }
 
 .scaleInput {
     width: 72px;
     padding: 5px 6px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--md-sys-color-surface-container-highest);
     border-radius: 4px;
     font-size: 14px;
     &:focus {
         outline: none;
-        border-color: #888;
+        border-color: var(--md-sys-color-on-surface-variant);
     }
 }
 
 .scalePreview {
     font-size: 12px;
-    .gray { color: #aaa; }
-    .bold { font-weight: bold; color: #555; }
+    .gray { color: var(--md-sys-color-outline); }
+    .bold { font-weight: bold; color: var(--md-sys-color-on-surface-variant); }
 }
 
 .scaleExecBtn {
@@ -655,12 +669,12 @@ input[type=number]{
     .promptConfirmTitle {
         font-size: 18px;
         font-weight: bold;
-        color: #c0392b;
+        color: var(--md-sys-color-error);
     }
     .promptConfirmMsg {
         text-align: center;
         font-size: 14px;
-        color: #333;
+        color: var(--md-sys-color-on-surface);
         line-height: 1.6;
         max-width: 240px;
     }
@@ -669,7 +683,7 @@ input[type=number]{
         align-items: center;
         gap: 4px;
         font-size: 13px;
-        color: #666;
+        color: var(--md-sys-color-on-surface-variant);
     }
     .promptConfirmBtns {
         display: flex;

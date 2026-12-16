@@ -12,6 +12,11 @@ import { useIdentitiesRoutesJump } from './routes/routesJump';
 import { loginExpireHrsDefault, useAuthLocalConfigStore } from '@/app/localConfig/authLocalConfig';
 import { useBrowserInfoStore } from '@maarc/core/app/globalStores/browserInfo';
 import { passwordResetName } from './routes/routesNames';
+import M3Button from '@maarc/core/components/ui/M3Button.vue';
+import M3Card from '@maarc/core/components/ui/M3Card.vue';
+import M3TextField from '@maarc/core/components/ui/M3TextField.vue';
+import M3Select from '@maarc/core/components/ui/M3Select.vue';
+import M3Switch from '@maarc/core/components/ui/M3Switch.vue';
 
 interface F3SsoAudienceIssuerOptions {
     id: string;
@@ -102,6 +107,18 @@ async function Logout() {
     showPop("已退出登录","success");
 }
 
+const expireOptions = [
+    { label: '3小时', value: '3' },
+    { label: '24小时', value: '24' },
+    { label: '7天', value: '168' },
+    { label: '30天', value: '720' },
+    { label: '365天', value: '8760' },
+]
+const expireHrs = computed({
+    get: () => String(loginExpireHrs.value),
+    set: (value: string) => { loginExpireHrs.value = Number(value) },
+})
+
 const leftTimeDisplay = computed<string>(()=>{
     if(!userInfo){
         return '0小时';
@@ -121,170 +138,68 @@ onMounted(async()=>{
 </script>
 
 <template>
-    <div>
-        <h1>登录</h1>
-    </div>
-    <div v-if="showAccountPasswordLogin">
-        <table><tbody>
-            <tr>
-                <td>昵称</td>
-                <td>
-                    <input v-model="userName" type="text"/>
-                </td>
-            </tr>
-            <tr>
-                <td>密码</td>
-                <td>
-                    <input v-model="password" type="password"/>
-                </td>
-            </tr>
-        </tbody></table>
-        <div class="login">
-            <RouterLink v-if="showRegisterBtn" class="register" :to="registerRoute()"><button class="minor">
-               注册
-            </button></RouterLink>
-            <button @click="Login" class="confirm">登录</button>
-        </div>
-        <div class="needExpire">
-            <div @click="setExpire=!setExpire" style="cursor: pointer;text-decoration: underline;">登录状态保持</div>
-            <select v-show="setExpire" v-model="loginExpireHrs">
-                <option :value="3">3小时</option>
-                <option :value="24">24小时</option>
-                <option :value="168">7天</option>
-                <option :value="720">30天</option>
-                <option :value="8760">365天</option>
-            </select>
-        </div>
-        <div v-show="setExpire" style="color:red; text-align: center;">仅在自己的设备上选择较长时间</div>
-        <template v-if="failedGuide">
-            <!-- <div class="guide" style="color:red">{{ failedGuide }}</div> -->
-            <div class="guide">
-                <RouterLink :to="{name: passwordResetName}" style="color:green;text-decoration: underline;font-weight: bold;">
-                    如果忘记密码，点此重置
-                </RouterLink>
+<div class="loginPage">
+    <h1>登录</h1>
+    <M3Card variant="outlined" class="loginCard">
+        <template v-if="showAccountPasswordLogin">
+            <div class="formFields">
+                <M3TextField v-model="userName" label="昵称" />
+                <M3TextField v-model="password" label="密码" type="password" />
             </div>
-        </template>
-        <div class="guide" style="font-size: 13px;" v-else>
-            <div><b>本应用对浏览器标准性非常敏感</b></div>
-            <div>如果遇到异常现象，请先</div>
-            <!--苹果设备的浏览器内核是系统的一部分，应该提示检查系统版本-->
-            <template v-if="isIPhoneOrIPad">
-                <div>在设置中确认设备<b>是否有苹果系统更新</b></div>
-                <div><b>如果苹果设备过旧，即使系统最新也可能出问题</b></div>
-            </template>
-            <!--其他设备提示检查浏览器正规性-->
-            <template v-else>
-                <div>确认浏览器<b>是否“正规”</b></div>
-                <div>
-                    <b>不要</b>使用“华为浏览器”、“夸克浏览器”、“百度App”等非正规浏览器（包括一切设备自带浏览器），
-                    请确保使用<b class="good"> Edge、Chrome、Firefox、Safari </b>这四个正规浏览器
+            <div class="login">
+                <M3Button v-if="showRegisterBtn" variant="outlined" @click="router.push(registerRoute())">
+                    注册
+                </M3Button>
+                <M3Button @click="Login">登录</M3Button>
+            </div>
+            <div class="needExpire">
+                <M3Switch v-model="setExpire" label="保持登录状态" />
+                <M3Select v-if="setExpire" v-model="expireHrs" label="有效期" :options="expireOptions" />
+            </div>
+            <div v-show="setExpire" class="warnNote smallNote">仅在自己的设备上选择较长时间</div>
+            <template v-if="failedGuide">
+                <div class="guide">
+                    <RouterLink :to="{name: passwordResetName}">如果忘记密码，点此重置</RouterLink>
                 </div>
             </template>
-            <div>否则本程序可能无法正常工作</div>
-            <div>如果使用正规浏览器后问题仍存在，请向管理员报告</div>
-        </div>
-    </div>
-    <div v-if="enableSsoLogin" class="ssoLogin">
-        <div v-if="ssoLoading">正在加载 SSO 登录选项…</div>
-        <div v-else-if="ssoConfig?.enabled && ssoConfig.issuers.length > 0">
-            <div v-for="issuer in ssoConfig.issuers" :key="issuer.id" class="ssoIssuer">
-                <button @click="ssoLogin(issuer)">使用 {{ issuer.displayName }} 账号登录</button>
+            <div class="guide" v-else>
+                <div><b>本应用对浏览器标准性非常敏感</b></div>
+                <div>如果遇到异常现象，请先</div>
+                <!-- 苹果设备的浏览器内核是系统的一部分，应该提示检查系统版本 -->
+                <template v-if="isIPhoneOrIPad">
+                    <div>在设置中确认设备<b>是否有苹果系统更新</b></div>
+                    <div><b>如果苹果设备过旧，即使系统最新也可能出问题</b></div>
+                </template>
+                <template v-else>
+                    <div>确认浏览器<b>是否“正规”</b></div>
+                    <div>
+                        <b>不要</b>使用“华为浏览器”、“夸克浏览器”、“百度App”等非正规浏览器（包括一切设备自带浏览器），
+                        请确保使用 <b class="good">Edge、Chrome、Firefox、Safari</b> 这四个正规浏览器
+                    </div>
+                </template>
+                <div>否则本程序可能无法正常工作</div>
+                <div>如果使用正规浏览器后问题仍存在，请向管理员报告</div>
+            </div>
+        </template>
+        <div v-if="enableSsoLogin" class="ssoLogin">
+            <div v-if="ssoLoading">正在加载 SSO 登录选项…</div>
+            <div v-else-if="ssoConfig?.enabled && ssoConfig.issuers.length > 0">
+                <div v-for="issuer in ssoConfig.issuers" :key="issuer.id" class="ssoIssuer">
+                    <M3Button variant="tonal" @click="ssoLogin(issuer)">
+                        使用 {{ issuer.displayName }} 账号登录
+                    </M3Button>
+                </div>
             </div>
         </div>
-    </div>
-    <div style="height: 10vh;"></div>
+    </M3Card>
     <div class="loginInfo" v-if="userInfo">
-        当前登录：
-        [{{ userTypeReadable(userInfo.type??0) }}]{{ userInfo.name }}<br/>
-        登录有效期：{{ leftTimeDisplay }}<br/>
-        <button @click="Logout" class="logout">退出登录</button>
+        <div>
+            当前登录：[{{ userTypeReadable(userInfo.type??0) }}]{{ userInfo.name }}<br/>
+            登录有效期：{{ leftTimeDisplay }}
+        </div>
+        <M3Button variant="outlined" size="sm" @click="Logout">退出登录</M3Button>
     </div>
+</div>
 </template>
 
-<style scoped lang="scss">
-.guide{
-    margin: 10px;
-    margin-top: 20px;
-    text-align: center;
-    border-radius: 5px;
-    color: #999;
-    background-color: #f7f7f7;
-    padding: 4px;
-    div{
-        margin-bottom: 6px;
-    }
-    b{
-        color: plum;
-    }
-    .good{
-        color: olivedrab
-    }
-}
-table{
-    margin:auto;
-    background-color: transparent;
-    font-size: large;
-    color:gray
-}
-td{
-    background-color: transparent;
-}
-input{
-    background-color: #eee;
-}
-.needExpire{
-    text-align: center;
-    height: 60px;
-    margin-top: 20px;
-    font-size: small;
-    color: #999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    white-space: nowrap;
-    flex-wrap: wrap;
-}
-.needExpire select{
-    padding: 2px;
-    margin: 2px;
-    margin-left: 10px;
-}
-.login{
-    display: flex;
-    justify-content: center;
-    gap: 20px
-}
-button.logout{
-    background-color: gray;
-    color:white;
-    padding: 2px;
-}
-.footer{
-    position: fixed;
-    bottom: 0px;
-    left: 0px;
-    right: 0px;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    box-sizing: border-box;
-}
-.loginInfo{
-    background-color: white;
-    padding: 5px;
-    color:gray;
-    font-size:small;
-    text-align: center;
-    position: fixed;
-    margin: 0px;
-    left: calc(10px + env(safe-area-inset-left, 0px));
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    box-shadow: 0px 0px 8px 0px gray;
-    border-radius: 5px;
-}
-.ssoLogin{
-    text-align: center;
-    margin-top: 10px;
-}
-.ssoIssuer{
-    margin: 8px 0;
-}
-</style>
+

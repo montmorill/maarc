@@ -23,7 +23,7 @@ const show = ref(false)
 
 <style scoped lang="scss">
 .toolItem{
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--md-sys-color-surface-container-highest);
     padding: 12px;
 }
 .toolMain{
@@ -56,7 +56,7 @@ const show = ref(false)
 }
 .toolExplain{
     margin-top: 8px;
-    border-top: 1px dashed #ddd;
+    border-top: 1px dashed var(--md-sys-color-surface-container-highest);
     padding-top: 8px;
 }
 </style>

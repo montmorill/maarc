@@ -1,35 +1,38 @@
-.options{
-    .optionSection{
-        border-bottom: 1px solid #aaa;
-        padding: 10px 0px 10px 0px;
-        margin-bottom: 10px;
+.options {
+    .optionSection {
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        padding: 12px 0;
+        margin-bottom: 12px;
     }
-    td.colorPickerTd{
+    td.colorPickerTd {
         display: flex;
         justify-content: center;
         padding: 10px;
     }
-    .viewableRange{
+    .viewableRange {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        input[type=range]{
-            margin: 0px;
+        input[type=range] {
+            margin: 0;
         }
-        input[type=number]{
-            padding: 1px;
-            margin: 0px;
+        input[type=number] {
+            padding: 6px 8px;
+            margin: 4px 0;
             width: 70px;
         }
     }
-    .coord{
-        input{
+    .coord {
+        input {
             width: 130px;
         }
     }
-    h2{
+    h2 {
         text-align: center;
-        font-size: 18px;
+        font-size: var(--md-sys-typescale-title-medium-size);
+        line-height: var(--md-sys-typescale-title-medium-line-height);
+        font-weight: 500;
+        color: var(--md-sys-color-on-surface);
     }
 }

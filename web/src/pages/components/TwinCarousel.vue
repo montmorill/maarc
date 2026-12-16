@@ -140,7 +140,7 @@ onBeforeUnmount(() => clearTimeout(timer));
             writing-mode: vertical-lr;
             font-size: 11px;
             letter-spacing: 2px;
-            color: #1c1c22;
+            color: var(--md-sys-color-on-surface);
             background: #ececf1;
             border-style: solid;
             border-color: #c6c6d0;

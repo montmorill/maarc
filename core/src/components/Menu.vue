@@ -179,17 +179,17 @@ $dist-from-edge: 5px;
         gap: $gap;
     }
     .snapEnabled{
-        box-shadow: 0px 0px 8px 0px green;
+        box-shadow: 0px 0px 8px 0px var(--md-sys-color-success);
     }
     .sqrBtn{
-        background-color: white;
+        background-color: var(--md-sys-color-surface);
         img{
             width: 100%;
             height: 100%;
         }
     }
     .foldBtn, .searchBtn{
-        background-color: white;
+        background-color: var(--md-sys-color-surface);
         display: flex;
         justify-content: center;
         align-items: center;
@@ -228,19 +228,19 @@ $dist-from-edge: 5px;
     font-size: 14px;
 }
 .saveBtn{
-    color: white;
-    background-color: olivedrab;
+    color: var(--md-sys-color-surface);
+    background-color: var(--md-sys-color-success);
     position: relative;
     &:hover{
-        background-color: green;
+        background-color: var(--md-sys-color-success);
     }
     .saveRedDot{
         width: 12px;
         height: 12px;
         border-radius: 1000px;
         box-sizing: border-box;
-        background-color: red;
-        border: 2px solid white;
+        background-color: var(--md-sys-color-error);
+        border: 2px solid var(--md-sys-color-surface);
         position: absolute;
         right: -6px;
         top: -6px;

@@ -51,30 +51,33 @@ const emits = defineEmits<{
     align-items: center;
 }
 .background{
-    background-color: black;
+    background-color: var(--md-sys-color-on-surface);
     opacity: 0.2;
 }
-input{
-    width: 25px;
-    height: 25px;
-}
 .panel{
-    border-radius: 10px;
-    box-shadow: 0 0 10px 0 black;
-    height: 200px;
-    width: 300px;
-    background-color: white;
+    border-radius: var(--md-sys-shape-corner-medium);
+    box-shadow: var(--md-sys-elevation-level3);
+    min-height: 200px;
+    height: auto;
+    width: min(300px, calc(100vw - 32px));
+    max-width: 100%;
+    box-sizing: border-box;
+    background-color: var(--md-sys-color-surface);
     z-index: 20001;
     display: flex;
     flex-direction: column;
     justify-content: space-around;
     align-items: center;
-    padding: 10px;
+    gap: var(--md-sys-spacing-2);
+    padding: var(--md-sys-spacing-4);
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 .noSave{
     display: flex;
     align-items: center;
-    margin-top: 20px;
+    gap: var(--md-sys-spacing-1);
+    margin-top: var(--md-sys-spacing-4);
 }
 .fixFill{
   position: fixed;

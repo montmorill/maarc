@@ -36,14 +36,14 @@ const emit = defineEmits<{
     justify-content: center;
     align-items: center;
     gap: 10px;
-    color:#666;
+    color:var(--md-sys-color-on-surface-variant);
     text-align: center;
     .heartbeatFailTitle{
-        color:black;
+        color:var(--md-sys-color-on-surface);
         font-size: 22px;
     }
     b{
-        color:palevioletred;
+        color:var(--md-sys-color-secondary);
     }
 }
 </style>

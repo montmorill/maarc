@@ -112,3 +112,29 @@ bun run --filter @maarc/web build-here         # 输出到 web/dist/
 - OpenAPI JSON：`/swagger/v1/swagger.json`
 - 聊天 WebSocket：`/chat`
 - 协作 WebSocket：`/collab`（HTTP 快照接口：`/collab/snapshot`）
+
+## UI 与 Material Design
+
+界面遵循 **逻辑与表现分离**：Vue 组件只描述逻辑与语义 class，视觉样式集中在可替换的主题层中。
+
+- 主题入口：`core/src/styles/theme.scss`，默认引入 Material Design 3 主题 `core/src/styles/themes/material.scss`
+- 设计令牌（颜色、圆角、海拔、动效、字体排印、间距）定义在 `themes/material.scss` 的 `--md-sys-*` 变量中；替换主题或覆盖这些变量即可整体换肤
+- 通用控件提取在 `core/src/components/ui/`：`M3Button`、`M3IconButton`、`M3TextField`、`M3Select`、`M3Card`、`M3Chip`、`M3Switch`、`M3Dialog`，组件不使用 scoped 视觉样式，仅输出 `.md-*` 语义 class
+- 原生 `input` / `textarea` / `select` / checkbox / radio / range / color / file 均由主题层按 Material 3 样式统一
+- 新页面应优先使用上述控件与令牌，不再硬编码颜色和圆角；复杂自定义页面也应尽量使用语义 class，把皮肤放到主题层
+
+详见 [`core/src/components/ui/README.md`](../core/src/components/ui/README.md)。
+
+## 配置 schema 化
+
+简单配置项通过 [schemastery](https://github.com/shigma/schemastery) schema 描述，并由通用表单组件自动渲染，新增/调整字段时无需重复编写表单模板：
+
+- schema 定义：`core/src/models/schemas/`
+  - `editorLocalConfig.ts` / `exportLocalConfig.ts` / `saveConfig.ts` / `paletteConfig.ts`
+  - `helpers.ts` 提供标签、说明、分组、条件显示、预设动作、颜色/滑块/数字文本等构建辅助
+- 通用渲染器：`core/src/components/sidebars/configs/shared/SchemaConfigForm.vue` 与 `SchemaConfigNode.vue`
+- 已迁移：编辑器 / 性能配置、配色、地毯、文本标签、自由点聚合、扩展手柄、拼音转换字段以及多个导出配置面板
+- 复杂列表/自定义编辑器（线路样式、图案、数据源、本地文件等）仍保留专用组件，但复用同一配置区域与主题样式
+- schema 只负责数据描述与校验，视图只按语义控件渲染；持久化键名、默认值、旧存档兼容与归一化逻辑仍由现有 store 维护
+
+新增配置项时，优先在对应 schema 中声明字段（必要时使用 `when` / `presets` / `writeAs` 等元数据），并确认 `core` 测试与类型检查通过。

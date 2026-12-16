@@ -98,7 +98,7 @@ onMounted(()=>{
         </select>
     </div>
 </h1>
-<div style="overflow-x: auto;">
+<div class="wideTableContainer">
 <table v-if="searchRes" class="fullWidth index saveList"><tbody>
     <tr>
         <th style="width: 100px;min-width: 100px">点击进入</th>
@@ -152,8 +152,11 @@ onMounted(()=>{
 </template>
 
 <style scoped lang="scss">
+.saveList td {
+    overflow-wrap: anywhere;
+}
 .searchStatus{
-    color: #666; 
+    color: var(--md-sys-color-on-surface-variant); 
     font-size: 16px;
 }
 @media screen and (max-width: 600px) {

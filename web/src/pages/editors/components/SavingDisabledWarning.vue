@@ -22,35 +22,35 @@ const { loginRoute } = useIdentitiesRoutesJump()
 
 <style scoped lang="scss">
 .saving-disabled-warning{
-    color:white;
+    color:var(--md-sys-color-surface);
     animation: colorBlink 1s ease-out infinite;
     white-space: pre-wrap;
     line-height: 22px;
     a {
         margin-left: 16px;
-        color: white;
+        color: var(--md-sys-color-surface);
         text-decoration: underline;
     }
     button {
         display: block;
-        background-color: white;
+        background-color: var(--md-sys-color-surface);
         margin: 6px auto 3px;
         padding: 3px 20px;
-        color: red;
+        color: var(--md-sys-color-error);
         font-weight: bold;
     }
     &.warning-hidden {
         transform: translateY(140%);
-        background-color: red;
+        background-color: var(--md-sys-color-error);
         animation: none;
     }
 }
 @keyframes colorBlink {
     0% {
-        background-color: red;
+        background-color: var(--md-sys-color-error);
     }
     100% {
-        background-color: orange;
+        background-color: var(--md-sys-color-warning);
     }
 }
 </style>

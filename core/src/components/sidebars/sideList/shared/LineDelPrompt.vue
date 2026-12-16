@@ -63,7 +63,7 @@ const emit = defineEmits<{
         gap: 15px;
     }
     .promptDelSta{
-        color: gray;
+        color: var(--md-sys-color-on-surface-variant);
         gap: 5px;
     }
 }

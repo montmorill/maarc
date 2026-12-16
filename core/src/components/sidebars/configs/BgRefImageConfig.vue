@@ -122,6 +122,9 @@ watch(() => config.value.bgRefImage.url, (newVal, oldVal)=>{
 .bgRefImage{
     .urlInput{
         width: 240px;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
         font-size: 12px;
         resize: none;
         word-break: break-all;
@@ -133,7 +136,7 @@ watch(() => config.value.bgRefImage.url, (newVal, oldVal)=>{
         input{
             width: 80px;
             &::placeholder {
-                color: #aaa;
+                color: var(--md-sys-color-outline);
             }
         }
     }

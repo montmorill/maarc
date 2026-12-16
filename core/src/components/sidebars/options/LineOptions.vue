@@ -766,8 +766,9 @@ onMounted(()=>{
 <style scoped lang="scss">
 .rangeWithInput{
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: var(--md-sys-spacing-2);
     margin-top: 4px;
 }
 .gradientRangeMemory{
@@ -790,7 +791,7 @@ onMounted(()=>{
         align-items: center;
         justify-content: space-between;
         width: 130px;
-        background-color: #eee;
+        background-color: var(--md-sys-color-surface-container-high);
         padding: 2px 6px;
         .memoryText{
             cursor: pointer;
@@ -805,7 +806,7 @@ onMounted(()=>{
     }
 }
 .nameAndColorTd{
-    background-color: white;
+    background-color: var(--md-sys-color-surface);
     &>div{
         padding: 10px;
         display: flex;
@@ -813,12 +814,14 @@ onMounted(()=>{
         align-items: center;
         gap: 5px;
         input{
-            background-color: #eee;
+            background-color: var(--md-sys-color-surface-container-high);
             text-align: center;
             margin: 0px;
             font-size: 14px;
             width: 240px;
-            border: none;
+            max-width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
         }
         input:first-child{
             font-size: 18px;
@@ -835,6 +838,31 @@ onMounted(()=>{
     span{
         margin-right: 3px;
         white-space: nowrap;
+    }
+}
+</style>
+
+<style scoped lang="scss">
+:deep(.md-drawer) {
+    table {
+        width: 100%;
+    }
+    td, th {
+        overflow-wrap: anywhere;
+    }
+    table input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=number]) {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+    table input[type=number] {
+        width: 100px;
+        max-width: 100%;
+        min-width: 0;
+    }
+    table select {
+        max-width: 100%;
+        min-width: 0;
     }
 }
 </style>

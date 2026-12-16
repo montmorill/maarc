@@ -12,20 +12,25 @@ const footerLinkRight = import.meta.env.VITE_FooterLinkRight
 
 <style lang="scss" scoped>
 .footer{
-    height: 40px;
-    padding-top: 20px;
+    min-height: 48px;
+    height: auto;
+    padding: var(--md-sys-spacing-4) 0 var(--md-sys-spacing-2);
     width: 100%;
-    background-color: white;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface-variant);
     z-index: 100;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 10px;
-    &>div{
+    gap: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+    box-sizing: border-box;
+    & > div{
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: var(--md-sys-spacing-2);
+        min-width: 0;
     }
     & :nth-child(1){
         justify-content: flex-start;
@@ -39,11 +44,12 @@ const footerLinkRight = import.meta.env.VITE_FooterLinkRight
 <style lang="scss">
 .footer {
     a{
-        font-size: 14px;
-        color: #aaa;
+        font-size: var(--md-sys-typescale-body-small-size);
+        line-height: var(--md-sys-typescale-body-small-line-height);
+        color: var(--md-sys-color-on-surface-variant);
         text-decoration: none;
         &:hover {
-            color: cornflowerblue;
+            color: var(--md-sys-color-primary);
             text-decoration: underline;
         }
     }

@@ -328,13 +328,15 @@ const failedNamesText = computed(()=>{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: var(--md-sys-spacing-2);
     margin: 3px 0;
     padding: 3px 0;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
     .presetName{
+        min-width: 0;
         font-size: 14px;
         word-break: break-all;
+        overflow-wrap: anywhere;
     }
     button{
         font-size: 14px;
@@ -342,7 +344,7 @@ const failedNamesText = computed(()=>{
 }
 .presetEmpty{
     font-size: 13px;
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
     margin: 10px 0px;
 }
 .addPresetBtn{
@@ -353,11 +355,11 @@ const failedNamesText = computed(()=>{
 }
 .batchModeSelect{
     display: block;
-    max-width: unset;
-    margin: 3px auto !important;
+    width: 100%;
+    max-width: 100%;
+    margin: 4px 0 !important;
     box-sizing: border-box;
     font-size: 14px;
-    margin: 4px 0;
 }
 .convertAllBtn{
     display: block;
@@ -366,14 +368,14 @@ const failedNamesText = computed(()=>{
     margin-left: 0;
     margin-right: 0;
     &:disabled{
-        background-color: #999;
+        background-color: var(--md-sys-color-on-surface-variant);
         cursor: default;
     }
 }
 .convertResult{
     margin: 6px 10px;
     font-size: 14px;
-    color: #999;
+    color: var(--md-sys-color-on-surface-variant);
     p{
         display: flex;
         justify-content: space-between;
@@ -388,8 +390,10 @@ const failedNamesText = computed(()=>{
 .presetModal{
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    min-width: 240px;
+    gap: var(--md-sys-spacing-2);
+    width: min(320px, 100%);
+    min-width: 0;
+    max-width: 100%;
     .presetModalTitle{
         font-weight: bold;
         font-size: 14px;
@@ -397,13 +401,18 @@ const failedNamesText = computed(()=>{
     }
     .presetNameField{
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+        gap: var(--md-sys-spacing-2);
         font-size: 13px;
         input{
+            flex: 1 1 160px;
             width: 180px;
+            max-width: 100%;
+            min-width: 0;
             font-size: 13px;
+            margin: 0;
         }
     }
     .presetOps{

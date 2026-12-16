@@ -756,17 +756,21 @@ onBeforeUnmount(()=>{
 
 <style scoped lang="scss">
 .load-error{
-    background-color: white;
+    background-color: var(--md-sys-color-surface);
     position: fixed;
     left: 0px; top: 0px;
     width: 100vw; height: 100vh;
+    box-sizing: border-box;
+    padding: var(--md-sys-spacing-5);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    text-align: center;
     font-size: 22px;
-    color: #999;
-    gap: 20px;
+    color: var(--md-sys-color-on-surface-variant);
+    gap: var(--md-sys-spacing-5);
+    overflow-wrap: anywhere;
     a { color: inherit }
     a, button { font-size: 16px; }
 }
@@ -779,9 +783,12 @@ onBeforeUnmount(()=>{
     position: fixed;
     top: calc(10px + env(safe-area-inset-top, 0px));
     right: calc(10px + env(safe-area-inset-right, 0px));
+    max-width: calc(100vw - 20px);
     z-index: 499;
     display: flex;
-    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--md-sys-spacing-2);
     align-items: flex-start;
 }
 </style>

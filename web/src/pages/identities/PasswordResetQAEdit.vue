@@ -92,39 +92,48 @@ onMounted(async() => {
 
 <style scoped lang="scss">
 .container {
+    width: 100%;
     max-width: 400px;
     margin: 0 auto;
-    padding: 0px;
+    padding: 0 var(--md-sys-spacing-2);
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
 }
 h1 {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: var(--md-sys-spacing-5);
 }
 .form {
     display: flex;
     flex-direction: column;
-    margin: 20px 0px;
+    gap: var(--md-sys-spacing-3);
+    margin: var(--md-sys-spacing-5) 0;
 }
 .row {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: var(--md-sys-spacing-2);
 }
 input {
-    flex: 1;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    flex: 1 1 160px;
+    width: auto;
+    min-width: 0;
+    margin: 0;
 }
 .save-btn {
     cursor: pointer;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 .example{
-    background-color: #ff450054;
-    padding: 4px;
-    border-radius: 4px;
+    background-color: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+    padding: var(--md-sys-spacing-1) var(--md-sys-spacing-2);
+    border-radius: var(--md-sys-shape-corner-extra-small);
     font-size: 12px;
-    margin: 4px;
+    margin: var(--md-sys-spacing-1);
+    overflow-wrap: anywhere;
 }
 </style>

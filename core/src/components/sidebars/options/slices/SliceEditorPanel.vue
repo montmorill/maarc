@@ -63,16 +63,16 @@ const isFlashingTop = props.flashingRowIdx === indices?.fromIdx
 }
 
 .editor-panel.time {
-  background: #bbdefb;
+  background: var(--md-sys-color-primary-container);
   &:deep(.editorTitle) {
-    color: #2196f3;
+    color: var(--md-sys-color-primary);
   }
 }
 
 .editor-panel.style {
-  background: #c8e6c9;
+  background: var(--md-sys-color-success-container);
   &:deep(.editorTitle) {
-    color: #4caf50;
+    color: var(--md-sys-color-success);
   }
 }
 </style>

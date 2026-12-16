@@ -68,6 +68,7 @@ onMounted(()=>{
 <style scoped lang="scss">
 .gitInfo{
     text-align: left;
+    overflow-wrap: anywhere;
     &>div{
         margin: 10px 0px 10px 0px;
         font-weight: bold;
@@ -75,7 +76,7 @@ onMounted(()=>{
     }
     .ver{
         font-size: 14px;
-        color: gray;
+        color: var(--md-sys-color-on-surface-variant);
         font-weight: normal;
     }
 }
@@ -85,8 +86,9 @@ h3{
 }
 .sources{
     line-height: 2em;
-    color: gray;
+    color: var(--md-sys-color-on-surface-variant);
     font-size: 14px;
+    overflow-wrap: anywhere;
 }
 .license{
     font-size: 14px;

@@ -145,15 +145,21 @@ onMounted(() => {
 
 .group-ops {
     margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--md-sys-spacing-2);
+    min-width: 0;
 
     select {
         font-size: 16px;
+        max-width: 100%;
     }
 }
 
 .empty-saves-tip {
     text-align: center;
-    color: #666;
+    color: var(--md-sys-color-on-surface-variant);
     margin: 20px 0;
 }
 

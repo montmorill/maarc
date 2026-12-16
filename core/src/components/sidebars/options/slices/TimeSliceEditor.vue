@@ -82,8 +82,11 @@ function blur() {
     }
     input{
         display: block;
-        padding: 4px;
         width: 120px;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        margin: 0;
     }
     td{
         white-space: nowrap;

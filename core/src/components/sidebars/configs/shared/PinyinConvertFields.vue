@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { PinyinConvertConfig } from '@maarc/core/models/config';
-import { PinyinCaseType, PinyinVariantType, PinyinUStyle } from '@maarc/core/components/composables/pinyinConverter';
+import { pinyinConvertSchema } from '@maarc/core/models/schemas';
+import SchemaConfigNode from './SchemaConfigNode.vue';
 import { ref } from 'vue';
 
 /**
  * 拼音转换设置表格（存档默认设置与各个预设共用）。
- * 直接就地改写 settings 的字段，不做 v-model —— 与 config.pinyinConvert 的写法一致。
+ * 由 pinyinConvertSchema 生成表单，直接就地改写 settings 的字段。
  */
 defineProps<{
     settings:PinyinConvertConfig
@@ -16,72 +17,10 @@ const rulesNoteExpanded = ref(false)
 
 <template>
 <tbody>
-    <tr>
-        <td style="min-width: 50px;">大小写</td>
-        <td>
-            <select v-model="settings.caseType">
-                <option :value="PinyinCaseType.Pascal">每字首字母大写</option>
-                <option :value="PinyinCaseType.FirstUpper">整体首字母大写</option>
-                <option :value="PinyinCaseType.WordsFirstUpper">每词首字母大写</option>
-                <option :value="PinyinCaseType.AllUpper">全大写</option>
-                <option :value="PinyinCaseType.AllLower">全小写</option>
-            </select>
-        </td>
-    </tr>
-    <tr>
-        <td style="min-width: 50px;">方言</td>
-        <td>
-            <select v-model="settings.variantType">
-                <option :value="PinyinVariantType.Mandarin">普通话</option>
-                <option :value="PinyinVariantType.Cantonese">广东话</option>
-            </select>
-        </td>
-    </tr>
-    <tr>
-        <td>字间<br/>空格</td>
-        <td>
-            <input v-model="settings.spaceBetweenChars" type="checkbox">
-        </td>
-    </tr>
-    <tr>
-        <td>中英<br/>空格</td>
-        <td>
-            <input v-model="settings.spaceBetweenMixed" type="checkbox">
-        </td>
-    </tr>
-    <tr>
-        <td>绿</td>
-        <td>
-            <select v-model="settings.uStyle">
-                <option :value="undefined">默认</option>
-                <option :value="PinyinUStyle.U">lu</option>
-                <option :value="PinyinUStyle.Umlaut">lü</option>
-                <option :value="PinyinUStyle.V">lv</option>
-            </select>
-        </td>
-    </tr>
-    <tr>
-        <td>略</td>
-        <td>
-            <select v-model="settings.ueStyle">
-                <option :value="undefined">默认</option>
-                <option :value="PinyinUStyle.U">lue</option>
-                <option :value="PinyinUStyle.Umlaut">lüe</option>
-                <option :value="PinyinUStyle.V">lve</option>
-            </select>
-        </td>
-    </tr>
-    <tr>
-        <td>
-            自定义<br/>规则
-        </td>
-        <td>
-            <textarea v-model="settings.rules"></textarea>
-        </td>
-    </tr>
+    <SchemaConfigNode :schema="pinyinConvertSchema" :root="settings" :path="[]" root-mode />
     <tr>
         <td colspan="2">
-            <button class="lite" @click="rulesNoteExpanded = !rulesNoteExpanded">
+            <button type="button" class="lite" @click="rulesNoteExpanded = !rulesNoteExpanded">
                 {{ rulesNoteExpanded ? '收起自定义规则说明': '展开自定义规则说明' }}
             </button>
             <div v-show="rulesNoteExpanded" class="smallNote">
@@ -104,10 +43,18 @@ const rulesNoteExpanded = ref(false)
 <style lang="scss" scoped>
 textarea{
     width: 180px;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     height: 180px;
+}
+select{
+    max-width: 100%;
+    min-width: 0;
 }
 .smallNote{
     text-align: left;
+    overflow-wrap: anywhere;
 }
 .example-p{
     margin-left: 10px;

@@ -276,10 +276,10 @@ onUnmounted(()=>{
     &>div{
         border-radius: 10px;
         margin: 16px 0px 16px 0px;
-        box-shadow: 0px 0px 5px 0px #ccc;
-        background-color: #eee;
+        box-shadow: 0px 0px 5px 0px var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-high);
         overflow: visible;
-        border: 2px solid #eee;
+        border: 2px solid var(--md-sys-color-surface-container-high);
         &:first-child{
             margin-top: 0px;
         }
@@ -307,7 +307,7 @@ onUnmounted(()=>{
             }
         }
         &.showDetail {
-            border-color: #666;
+            border-color: var(--md-sys-color-on-surface-variant);
             .preview{
                 img {
                     transform: rotate(180deg);
@@ -315,13 +315,13 @@ onUnmounted(()=>{
             }
         }
         .detail{
-            background-color: white;
+            background-color: var(--md-sys-color-surface);
             padding: 8px;
             border-radius: 0px 0px 8px 8px; // 外层容器的radius - 边框宽度
             .dsNote{
                 font-size: 12px;
-                color: #a70;
-                background: #fff8e1;
+                color: var(--md-sys-color-warning);
+                background: var(--md-sys-color-warning-container);
                 border-radius: 4px;
                 padding: 4px 6px;
                 margin-bottom: 6px;
@@ -332,12 +332,14 @@ onUnmounted(()=>{
             }
             .name{
                 display: flex;
+                flex-wrap: wrap;
                 justify-content: center;
                 align-items: center;
+                gap: var(--md-sys-spacing-2);
                 input{
                     width: 120px;
-                    border-radius: 0px;
-                    border-width: 0px 0px 1px 0px;
+                    max-width: 100%;
+                    min-width: 0;
                 }
             }
             .noBase{
@@ -349,7 +351,7 @@ onUnmounted(()=>{
                     display: flex;
                     align-items: center;
                     font-size: 14px;
-                    color: #666;
+                    color: var(--md-sys-color-on-surface-variant);
                     cursor: pointer;
                     input{
                         margin-right: 4px;
@@ -360,15 +362,17 @@ onUnmounted(()=>{
                 .layer{
                     border-radius: 5px;
                     margin: 8px 0px 0px 0px;
-                    box-shadow: 0px 0px 5px 0px #ccc;
+                    box-shadow: 0px 0px 5px 0px var(--md-sys-color-outline-variant);
                     padding-bottom: 1px;
                     &>div{
                         margin: 5px;
                         display: flex;
+                        flex-wrap: wrap;
                         align-items: center;
-                        gap: 14px;
+                        gap: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+                        min-width: 0;
                         b{
-                            color: #666;
+                            color: var(--md-sys-color-on-surface-variant);
                             font-size: 13px;
                         }
                         &>div{
@@ -381,13 +385,14 @@ onUnmounted(()=>{
                             align-items: center;
                             .leftPart{
                                 width: 100px;
+                                max-width: 100%;
                                 display: flex;
                                 justify-content: center;
                             }
                         }
                         .colorConfig{
                             .following{
-                                color: #999;
+                                color: var(--md-sys-color-on-surface-variant);
                                 font-size: 14px;
                             }
                             .colorModeSelect{
@@ -406,6 +411,8 @@ onUnmounted(()=>{
                         .dashConfigInput{
                             margin: 0px;
                             width: 120px;
+                            max-width: 100%;
+                            min-width: 0;
                         }
                         .embeddedPattern{
                             display: flex;
@@ -414,20 +421,20 @@ onUnmounted(()=>{
                             justify-content: space-between;
                             gap: 6px;
                             span{
-                                color: #999;
+                                color: var(--md-sys-color-on-surface-variant);
                                 font-size: 14px;
                             }
                             button.lite{
                                 font-size: 14px;
                                 text-decoration: underline;
                                 &:hover{
-                                    color:black
+                                    color:var(--md-sys-color-on-surface)
                                 }
                             }
                         }
                     }
                     .layerHead{
-                        background-color: #f3f3f3;
+                        background-color: var(--md-sys-color-surface-container-low);
                         margin: 0px;
                         padding: 0px 6px;
                         border-radius: 5px 5px 0px 0px;
@@ -445,10 +452,10 @@ onUnmounted(()=>{
                             font-size: 14px;
                         }
                         button.lsMoveUp{
-                            color: #666;
+                            color: var(--md-sys-color-on-surface-variant);
                         }
                         button.lsDelete{
-                            color: plum
+                            color: var(--md-sys-color-secondary)
                         }
                     }
                 }
@@ -456,8 +463,9 @@ onUnmounted(()=>{
             .layersOps{
                 margin-top: 10px;
                 display: flex;
+                flex-wrap: wrap;
                 justify-content: center;
-                gap: 6px;
+                gap: var(--md-sys-spacing-2);
             }
         }
     }

@@ -207,6 +207,7 @@ const sDisplay = computed(()=>{
         position: absolute;
         right: -46px;
         bottom: 0;
+        max-width: 100%;
         height: 22px;
         padding: 0 2px;
         display: flex;
@@ -218,14 +219,17 @@ const sDisplay = computed(()=>{
         img{
             width: 18px;
             height: 18px;
+            flex-shrink: 0;
         }
         div{
             font-size: 14px;
             line-height: 14px;
-            color: #fff;
+            color: var(--md-sys-color-surface);
             white-space: nowrap;
             overflow: hidden;
+            text-overflow: ellipsis;
             text-align: center;
+            min-width: 0;
         }
     }
     &:hover{
@@ -233,6 +237,11 @@ const sDisplay = computed(()=>{
         .save-avatar-status{
             right: 0px;
             filter: brightness(1.1);
+        }
+    }
+    @media (hover: none) {
+        .save-avatar-status{
+            right: 0;
         }
     }
 }

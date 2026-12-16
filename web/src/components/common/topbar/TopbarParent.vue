@@ -56,25 +56,27 @@ function toggleFold(){
 @use '@/styles/globalValues';
 @use '@maarc/core/styles/safeArea.scss' as safe;
 
-$topbar-logo-area-width : 110px;
+$topbar-logo-area-width: 128px;
 
 .notifExists{
     position: absolute;
-    top:-1px;right: -1px;
+    top: -1px;
+    right: -1px;
 }
 .logo{
     width: $topbar-logo-area-width;
-    height: 42px;
+    height: 48px;
     position: absolute;
-    left: 10px;
+    left: 12px;
     display: flex;
     align-items: center;
-    gap:5px;
+    gap: 8px;
     cursor: pointer;
     img{
         object-fit: contain;
-        height: 40px;
-        width: 40px;
+        height: 36px;
+        width: 36px;
+        border-radius: var(--md-sys-shape-corner-small);
     }
     .logoText{
         flex-grow: 1;
@@ -82,24 +84,27 @@ $topbar-logo-area-width : 110px;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        text-align: center;
-        gap: 0px;
-        color: #333;
+        text-align: left;
+        gap: 0;
+        color: var(--md-sys-color-on-surface);
         .logoText1{
-            font-size: 18px;
-            height: 23px;
+            font-size: var(--md-sys-typescale-title-medium-size);
+            line-height: var(--md-sys-typescale-title-medium-line-height);
+            font-weight: 600;
+            letter-spacing: var(--md-sys-typescale-title-medium-tracking);
         }
         .logoText2{
-            font-size: 10px;
+            font-size: var(--md-sys-typescale-label-small-size);
+            line-height: var(--md-sys-typescale-label-small-line-height);
+            color: var(--md-sys-color-on-surface-variant);
         }
     }
 }
-
 .topbarParent{
     position: fixed;
-    top: 0px;
-    left: 0px;
-    right: 0px;
+    top: 0;
+    left: 0;
+    right: 0;
     height: globalValues.$topbar-height-total;
     padding: safe.$safe-top safe.$safe-right 0 safe.$safe-left;
     box-sizing: border-box;
@@ -107,44 +112,48 @@ $topbar-logo-area-width : 110px;
     display: flex;
     justify-content: left;
     align-items: center;
-    background-color: white;
+    background-color: var(--md-sys-color-surface);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
 .topbarParentShadow{
-    position: fixed;
-    top: 0px;
-    left: 0px;
-    right: 0px;
-    height: globalValues.$topbar-height-total;
-    z-index: 900;
-    box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.7);
+    display: none;
 }
-
 .right{
     position: absolute;
-    right: calc(10px + #{safe.$safe-right});
+    right: calc(12px + #{safe.$safe-right});
     display: flex;
     justify-content: right;
-    gap: 7px;
+    gap: 8px;
     align-items: center;
     .avt{
+        display: inline-flex;
+        border-radius: var(--md-sys-shape-corner-full);
         img{
-            width: 35px;
-            height: 35px;
-            border-radius: 1000px;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--md-sys-shape-corner-full);
             object-fit: contain;
+            border: 1px solid var(--md-sys-color-outline-variant);
         }
     }
     .foldBtn{
-        height: 25px;
-        width: 25px;
-        padding: 5px;
-        border-radius: 1000px;
-        background-color: #eee;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        width: 40px;
+        padding: 0;
+        border-radius: var(--md-sys-shape-corner-full);
+        background-color: transparent;
         cursor: pointer;
         position: relative;
+        transition: background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+        &:hover{
+            background-color: var(--md-sys-color-surface-container-high);
+        }
         img{
-            width: 25px;
-            height: 25px;
+            width: 22px;
+            height: 22px;
             object-fit: contain;
         }
     }
@@ -152,10 +161,9 @@ $topbar-logo-area-width : 110px;
         cursor: pointer;
     }
 }
-
 .topbarHori{
     display: none;
-    margin-left: calc($topbar-logo-area-width + 10px);
+    margin-left: calc($topbar-logo-area-width + 14px);
 }
 @media screen and (min-width: 650px){
     .foldBtn{
