@@ -19,7 +19,7 @@ const emit = defineEmits<{
 </Prompt>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .hiddenLong{
     display: flex;
     flex-direction: column;

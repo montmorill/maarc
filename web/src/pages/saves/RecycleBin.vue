@@ -112,7 +112,7 @@ onMounted(() => {
     </SideBar>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .empty-tip {
     text-align: center;
     color: var(--md-sys-color-on-surface-variant);

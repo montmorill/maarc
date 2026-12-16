@@ -92,7 +92,7 @@ onMounted(()=>{
 </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .user-credit, .change-form{
     display: flex;
     flex-direction: column;

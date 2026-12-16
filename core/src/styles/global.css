@@ -1,7 +1,7 @@
-// @maarc/core global structural reset. Visual presentation lives in a replaceable
-// theme (see ./theme.scss and ./themes/material.scss).
+/* @maarc/core global structural reset. Visual presentation lives in a replaceable */
+/* theme (see ./theme.css and ./themes/material.css). */
 
-@use './theme.scss';
+@import './theme.css';
 
 *,
 *::before,

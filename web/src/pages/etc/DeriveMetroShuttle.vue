@@ -65,8 +65,7 @@ async function copyQQGroup() {
     </div>
 </template>
 
-<style scoped lang="scss">
-@use './styles/derive-intro-pages.scss';
+<style scoped>
 
 .hero-subtitle {
     font-size: 1.1rem;
@@ -81,7 +80,7 @@ async function copyQQGroup() {
     gap: 20px;
 
     .poker-frame {
-        // 扑克牌长宽比，圆角取短边（宽度）的 10%，竖直半径换算为高度的百分比
+        /* 扑克牌长宽比，圆角取短边（宽度）的 10%，竖直半径换算为高度的百分比 */
         aspect-ratio: 5 / 7;
         overflow: hidden;
         border-radius: 10% / 7.15%;

@@ -75,11 +75,8 @@ let swl: SwipeListener|undefined
 </div>
 </template>
 
-<style scoped lang="scss">
-@use '@/styles/globalValues';
-@use '@maarc/core/styles/safeArea.scss' as safe;
+<style scoped>
 
-$topbar-body-vert-width: 220px;
 .notifExists{
     position: absolute;
     top: 9px;
@@ -90,21 +87,21 @@ $topbar-body-vert-width: 220px;
     top: 0;
     right: 0;
     height: 100vh;
-    width: $topbar-body-vert-width;
+    width: 220px;
     box-sizing: border-box;
     transition: right var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized);
     box-shadow: var(--md-sys-elevation-level3);
     background-color: var(--md-sys-color-surface-container-low);
     border-radius: var(--md-sys-shape-corner-large) 0 0 var(--md-sys-shape-corner-large);
     z-index: 960;
-    padding-top: globalValues.$topbar-height-total;
-    padding-right: safe.$safe-right;
+    padding-top: var(--global-topbar-height-total);
+    padding-right: var(--safe-right);
     display: flex;
     flex-direction: column;
     user-select: none;
 }
 .topbarBodyVertical.folded{
-    right: -$topbar-body-vert-width;
+    right: -220px;
     box-shadow: none;
 }
 .topbarText{

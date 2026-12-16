@@ -44,7 +44,7 @@ onBeforeUnmount(() => {
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .recent-updates-collapsible{
     display: flex;
     flex-direction: column;

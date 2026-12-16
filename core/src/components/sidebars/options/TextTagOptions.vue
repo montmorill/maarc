@@ -387,14 +387,14 @@ defineExpose({
 </SideBar>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .iconSelect{
     min-width: 100px;
     max-width: 170px;
 }
 </style>
 
-<style scoped lang="scss">
+<style scoped>
 :deep(.md-drawer) {
     table {
         width: 100%;

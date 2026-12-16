@@ -706,7 +706,7 @@ function triggerAction(action: FieldAction) {
 </tr>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .schemaGroupRow th {
     text-align: center;
 }

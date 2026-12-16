@@ -34,7 +34,7 @@ const rows: { feature: string, official: string, private: string, local: string 
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .solutionsCompare{
     margin: 10px auto;
     min-width: 100%;

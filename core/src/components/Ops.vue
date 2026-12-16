@@ -135,7 +135,7 @@ function applyFlex(){
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .opBtnTextSub{
     font-size: 8px;
     line-height: 10px;
@@ -150,7 +150,7 @@ function applyFlex(){
 }
 .opss{
     position: fixed;
-    background-color: rgba($color: var(--md-sys-color-surface), $alpha: 0.85);
+    background-color: color-mix(in srgb, var(--md-sys-color-surface) 85%, transparent);
     border-radius: 10px;
     box-shadow: 0px 0px 5px 0px var(--md-sys-color-on-surface);
     display: flex;

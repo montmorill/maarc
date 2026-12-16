@@ -57,7 +57,7 @@ onMounted(()=>{
     .osc_link_color * {color: #9b9b9b !important;}
 </style>
 
-<style lang="scss" scoped>
+<style scoped>
 .gitInfo{
     display: flex;
     flex-wrap: wrap;

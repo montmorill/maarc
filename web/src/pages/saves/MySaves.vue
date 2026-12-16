@@ -116,7 +116,7 @@ onMounted(async () => {
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .ownerNameInH1 {
     letter-spacing: normal;
     margin-right: 0.1em;

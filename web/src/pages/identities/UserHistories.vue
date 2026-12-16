@@ -200,7 +200,7 @@ onMounted(()=>{
 <div class="smallNote loadMore" v-if="userInfo.isAdmin">提示：可点击激活的筛选条件移除</div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .conditions{
     display: flex;
     flex-wrap: wrap;

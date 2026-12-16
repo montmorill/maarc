@@ -142,7 +142,7 @@ onMounted(async() => {
     <UserFileUpload ref="uploadSidebar" :type="UserFileType.Icon" :on-success="onUploadSuccess" />
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .search-bar{
     display: flex;
     flex-wrap: wrap;

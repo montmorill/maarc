@@ -119,7 +119,7 @@ defineExpose({
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 /* 全链路用 flex 拉伸，不用百分比高度，父级给多大就用多大 */
 .carousel-host {
     flex: 1;

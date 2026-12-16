@@ -387,7 +387,7 @@ onUnmounted(async () => {
 </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .chatRoomOuter {
     display: inline-block;
 }

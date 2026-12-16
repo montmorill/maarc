@@ -249,7 +249,7 @@ onUnmounted(()=>{
 <Loading v-else></Loading>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .favoriteTip{
     text-align: center;
     color: var(--md-sys-color-on-surface-variant);

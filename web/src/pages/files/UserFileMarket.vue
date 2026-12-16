@@ -69,7 +69,7 @@ onMounted(() => {
     <div class="usage-hint">此处会显示作者公开的资源，收藏后，你可以在编辑器内的“文本标签图标”处添加它们，并通过标签插入指定图片到画布中</div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .user-file-market-container {
     h2 {
         font-size: 18px;

@@ -234,9 +234,7 @@ onMounted(()=>{
 </div>
 </template>
 
-<style scoped lang="scss">
-$serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
-
+<style scoped>
 .home-official{
     padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     overflow-wrap: anywhere;
@@ -264,7 +262,7 @@ $serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
         padding: 0 24px;
         text-align: center;
         .heroBig{
-            font-family: $serif;
+            font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
             font-size: 44px;
             font-weight: bold;
             letter-spacing: 4px;
@@ -318,7 +316,7 @@ $serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
     justify-content: space-between;
     align-items: center;
     .upgradeTitle, .coopRulesTitle{
-        font-family: $serif;
+        font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
         font-weight: bold;
         font-size: 15px;
         color: var(--md-sys-color-on-surface);
@@ -353,7 +351,7 @@ $serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
         margin-bottom: var(--md-sys-spacing-6);
     }
     .tutorialGroupName{
-        font-family: $serif;
+        font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
         font-size: 20px;
         color: var(--md-sys-color-on-surface);
         margin: 0 0 12px 0;
@@ -454,7 +452,7 @@ $serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
         h3{
             margin: 0 0 8px 0;
             font-size: 18px;
-            font-family: $serif;
+            font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
             color: var(--md-sys-color-on-surface);
         }
         p{

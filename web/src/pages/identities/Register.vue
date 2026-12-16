@@ -149,7 +149,7 @@ onMounted(async()=>{
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 p{
     margin: 4px 0px;
     text-indent: 2em;

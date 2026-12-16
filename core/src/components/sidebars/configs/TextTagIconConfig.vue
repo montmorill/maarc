@@ -160,7 +160,7 @@ onMounted(async()=>{
 </SideBar>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .ttIconConfig{
     display: flex;
     flex-direction: column;
@@ -229,7 +229,7 @@ onMounted(async()=>{
     .groupBody{
         background-color: var(--md-sys-color-surface);
         padding: 8px;
-        border-radius: 0px 0px 8px 8px; // 外层容器的radius - 边框宽度
+        border-radius: 0px 0px 8px 8px; /* 外层容器的radius - 边框宽度 */
         display: flex;
         flex-direction: column;
         align-items: stretch;

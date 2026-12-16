@@ -20,7 +20,7 @@ const { loginRoute } = useIdentitiesRoutesJump()
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .saving-disabled-warning{
     color:var(--md-sys-color-surface);
     animation: colorBlink 1s ease-out infinite;

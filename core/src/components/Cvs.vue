@@ -148,7 +148,7 @@ defineExpose({init})
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .cvsFrame{
     position: fixed;
     inset: 0px;
@@ -173,15 +173,7 @@ defineExpose({init})
     color: var(--md-sys-color-surface);
     background-color: var(--md-sys-color-success);
     animation: greenBackgroundblink 1s infinite;
-    $some-green: rgb(0, 80, 0);
-    $lighter-green: rgb(0, 150, 0);
-    will-change: background-color;
-    @keyframes greenBackgroundblink {
-        0% { background-color: $some-green; box-shadow: 0px 0px 10px 3px $some-green; }
-        50% { background-color: $lighter-green; box-shadow: 0px 0px 10px 3px $lighter-green;}
-        100% { background-color: $some-green; box-shadow: 0px 0px 10px 3px $some-green; }
-    }
-    b{
+    will-change: background-color;    b{
         font-size: 26px;
         margin: 0px 2px 0px 2px;
     }
@@ -217,5 +209,11 @@ defineExpose({init})
     button+button{
         margin-left: 1em;
     }
+}
+
+@keyframes greenBackgroundblink {
+    0% { background-color: rgb(0, 80, 0); box-shadow: 0px 0px 10px 3px rgb(0, 80, 0); }
+    50% { background-color: rgb(0, 150, 0); box-shadow: 0px 0px 10px 3px rgb(0, 150, 0);}
+    100% { background-color: rgb(0, 80, 0); box-shadow: 0px 0px 10px 3px rgb(0, 80, 0); }
 }
 </style>

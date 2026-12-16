@@ -99,5 +99,5 @@ onUnmounted(()=>{
     <TextTagOptions ref="textTagOptionsPanel" @changed="edited=true"></TextTagOptions>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 </style>

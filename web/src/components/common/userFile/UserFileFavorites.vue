@@ -101,7 +101,7 @@ defineExpose({ open })
     </SideBar>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .filter-tip {
     font-size: 12px;
     color: var(--md-sys-color-on-surface-variant);

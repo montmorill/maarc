@@ -28,13 +28,13 @@ const msg = computed(() => {
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .collabOverlay{
     position: fixed;
     left: 0; top: 0;
     width: 100vw; height: 100vh;
     background-color: rgba(255, 255, 255, 0.75);
-    z-index: 400; // 低于聊天窗(499)，断线时聊天仍可用
+    z-index: 400; /* 低于聊天窗(499)，断线时聊天仍可用 */
     display: flex;
     justify-content: center;
     align-items: center;

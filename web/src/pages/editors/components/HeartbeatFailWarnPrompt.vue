@@ -29,7 +29,7 @@ const emit = defineEmits<{
 </Prompt>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .heartbeatFail{
     display: flex;
     flex-direction: column;

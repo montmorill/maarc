@@ -314,7 +314,7 @@ onMounted(async()=>{
 </SideBar>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .lastActive{
     font-size: 14px;
 }

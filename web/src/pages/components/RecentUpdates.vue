@@ -124,7 +124,7 @@ onMounted(async() => {
   </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .recent-updates {
     background-color: var(--md-sys-color-surface-container-high);
     padding: 10px 10px;

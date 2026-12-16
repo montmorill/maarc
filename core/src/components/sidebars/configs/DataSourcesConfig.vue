@@ -338,7 +338,7 @@ async function loadAll() {
 </ConfigSection>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .dataSources{
     padding: 5px;
     display: flex;

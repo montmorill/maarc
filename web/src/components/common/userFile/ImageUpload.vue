@@ -548,7 +548,7 @@ defineExpose({ open, close });
     </SideBar>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .fileUpload {
     display: flex;
     flex-direction: column;

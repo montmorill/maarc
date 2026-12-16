@@ -46,13 +46,7 @@
         justify-content: center;
         align-items: center;
         color: var(--md-sys-color-outline);
-        animation: pulse 1s infinite;
-        @keyframes pulse {
-            0% { color: var(--md-sys-color-on-surface); }
-            40% { color: var(--md-sys-color-on-surface); }
-            100% { color: var(--md-sys-color-outline-variant); }
-        }
-    }
+        animation: pulse 1s infinite;    }
     .settingsBtn {
         right: 40px;
         display: flex;
@@ -91,25 +85,23 @@
         }
     }
     .duplicateBtn {
-        $size: 10px;
-        $dist: 5px;
         right: 120px;
         .dupA,
         .dupB {
             background-color: var(--md-sys-color-surface-container-lowest);
             position: absolute;
-            height: $size;
-            width: $size;
+            height: 10px;
+            width: 10px;
             border: 1.5px solid var(--md-sys-color-outline);
             border-radius: 3px;
         }
         .dupA {
-            left: $dist;
-            top: $dist;
+            left: 5px;
+            top: 5px;
         }
         .dupB {
-            bottom: $dist;
-            right: $dist;
+            bottom: 5px;
+            right: 5px;
         }
     }
 }
@@ -137,4 +129,10 @@
     margin-top: 6px;
     font-size: var(--md-sys-typescale-body-medium-size);
     max-height: 80px;
+}
+
+@keyframes pulse {
+    0% { color: var(--md-sys-color-on-surface); }
+    40% { color: var(--md-sys-color-on-surface); }
+    100% { color: var(--md-sys-color-outline-variant); }
 }

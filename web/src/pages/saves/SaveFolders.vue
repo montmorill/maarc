@@ -207,7 +207,7 @@ watch(() => route.params.folderId, () => {
     </SideBar>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .breadcrumb {
     display: flex;
     align-items: center;

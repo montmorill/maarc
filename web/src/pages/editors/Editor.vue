@@ -754,7 +754,7 @@ onBeforeUnmount(()=>{
     <UserFileFavorites ref="userFileFavorites" />
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .load-error{
     background-color: var(--md-sys-color-surface);
     position: fixed;
@@ -777,7 +777,7 @@ onBeforeUnmount(()=>{
 .cache-preventer{
     position: fixed;
     z-index: -1;
-    top: -100px; //藏起来
+    top: -100px; /* 藏起来 */
 }
 .chatRoomWrap{
     position: fixed;

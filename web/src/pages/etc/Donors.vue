@@ -8,7 +8,7 @@ import DonorList from '../components/DonorList.vue';
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .donorListPage{
     max-width: 600px;
     margin: 20px auto;

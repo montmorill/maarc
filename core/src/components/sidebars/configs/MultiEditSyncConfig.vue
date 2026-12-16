@@ -98,7 +98,7 @@ function setSyncGroup(group: string, e: Event) {
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 select{
     font-size: 16px;
 }

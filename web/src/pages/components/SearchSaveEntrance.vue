@@ -42,7 +42,7 @@ onMounted(()=>{
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .searchSave{
     display: flex;
     flex-direction: column;

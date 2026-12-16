@@ -94,7 +94,7 @@ onBeforeMount(async () => {
     </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .about{
     padding-top: 40px;
     text-align: center;

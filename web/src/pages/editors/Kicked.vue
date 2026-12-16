@@ -10,7 +10,7 @@ import Notice from '@maarc/core/components/common/Notice.vue';
 </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .kicked{
     margin-top: 60px;
     display: flex;

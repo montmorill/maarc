@@ -165,7 +165,7 @@ const siteLinks = getSiteLinks()
 </ConfigSection>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .faqs{
     display: flex;
     flex-direction: column;

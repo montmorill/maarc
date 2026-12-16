@@ -34,7 +34,7 @@ function configChangeHandler(){
 </ConfigSection>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .watermarkReset{
     margin-top: 6px;
 }

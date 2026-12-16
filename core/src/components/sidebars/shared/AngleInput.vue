@@ -33,7 +33,7 @@ const degrees = computed<number>({
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .angle-input {
     display: flex;
     flex-direction: column;

@@ -10,7 +10,7 @@ const footerLinkRight = import.meta.env.VITE_FooterLinkRight
     </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .footer{
     min-height: 48px;
     height: auto;
@@ -41,7 +41,7 @@ const footerLinkRight = import.meta.env.VITE_FooterLinkRight
     }
 }
 </style>
-<style lang="scss">
+<style>
 .footer {
     a{
         font-size: var(--md-sys-typescale-body-small-size);

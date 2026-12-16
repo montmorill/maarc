@@ -505,7 +505,7 @@ const showFileFormatPrompt = ref(false)
     </SideBar>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .ok{
     margin-top: 20px;
 }

@@ -46,7 +46,7 @@ const blocks = computed<{id:string, styles:CSSProperties, w:number, h:number, ke
         :class="classes"></canvas>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 canvas {
     width: 100%;
     height: 100%;
@@ -55,17 +55,17 @@ canvas {
     transition-timing-function: linear;
 }
 .mainCvs{
-    transition-timing-function: cubic-bezier(0, 0.9, 0, 0.9);//出现地越快越好
+    transition-timing-function: cubic-bezier(0, 0.9, 0, 0.9); /* 出现地越快越好 */
     &.insnif{
-        transition-timing-function: cubic-bezier(0.9, 0, 0.9, 0);//消失地越慢越好
+        transition-timing-function: cubic-bezier(0.9, 0, 0.9, 0); /* 消失地越慢越好 */
         opacity: 0.4;
     }
 }
 .activeCvs{
-    transition: 0s;//瞬间出现
+    transition: 0s; /* 瞬间出现 */
     &.invisible{
         transition: 0.15s;
-        transition-timing-function: cubic-bezier(0.5, 0, 0.5, 0);//慢速消失
+        transition-timing-function: cubic-bezier(0.5, 0, 0.5, 0); /* 慢速消失 */
         opacity: 0;
     }
 }

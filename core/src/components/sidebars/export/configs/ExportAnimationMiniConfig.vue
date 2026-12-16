@@ -20,7 +20,7 @@ const { animationMini } = storeToRefs(useExportLocalConfigStore())
 </ConfigSection>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .animationNotice{
     padding: 4px 0;
 }

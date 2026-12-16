@@ -144,7 +144,7 @@ async function getMaxSaveId() {
 </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .sudoPage{
     padding: var(--md-sys-spacing-5);
     max-width: 100%;

@@ -85,7 +85,7 @@ const bottomCards = toCards(bottomItems);
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .combinations {
     max-width: 600px;
     margin: 20px auto;

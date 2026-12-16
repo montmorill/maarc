@@ -576,7 +576,7 @@ defineExpose({
 </SideBar>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .lineMergeSelect{
     max-width: 180px;
 }
@@ -605,7 +605,7 @@ defineExpose({
 }
 </style>
 
-<style scoped lang="scss">
+<style scoped>
 :deep(.md-drawer) {
     table {
         width: 100%;

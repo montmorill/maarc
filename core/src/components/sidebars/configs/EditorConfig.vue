@@ -23,7 +23,7 @@ onMounted(()=>{
 <PerformanceConfig />
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .schemaSectionNote{
     text-align: left;
     margin-top: 4px;

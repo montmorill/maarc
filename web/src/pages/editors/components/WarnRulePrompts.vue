@@ -165,7 +165,7 @@ function handleWarnPrimaryAction() {
     </Prompt>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .warn-prompt {
     display: flex;
     flex-direction: column;

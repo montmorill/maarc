@@ -99,12 +99,12 @@ const childrenCount = computed<number>(()=>{
     <img :src="searchIcon" class="search-icon" @click="centerOnLine" title="点击寻找该线路的位置"/>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .btn-icon{
     width: 20px;
     height: 20px;
     margin: 5px;
-    filter: brightness(0) contrast(1000%); // 变纯黑
+    filter: brightness(0) contrast(1000%); /* 变纯黑 */
     &.btn-icon-bigger{
         width: 22px;
         height: 22px;
@@ -127,7 +127,7 @@ const childrenCount = computed<number>(()=>{
     pointer-events: none;
 }
 .search-icon{
-    // 需要外层线路卡片是 position 非 static 才能正确定位
+    /* 需要外层线路卡片是 position 非 static 才能正确定位 */
     position: absolute;
     right: -10px;
     top: -10px;
@@ -144,11 +144,11 @@ const childrenCount = computed<number>(()=>{
     }
 }
 .lock-icon{
-    // 同 search-icon，位于其左侧
+    /* 同 search-icon，位于其左侧 */
     position: absolute;
     right: 18px;
     top: -10px;
-    // 总尺寸与原 img 一致：内容 18 + 原 padding 3*2 = 24
+    /* 总尺寸与原 img 一致：内容 18 + 原 padding 3*2 = 24 */
     width: 24px;
     height: 24px;
     border-radius: 5px;
@@ -169,9 +169,9 @@ const childrenCount = computed<number>(()=>{
     }
     &.locked{
         background-color: #f0d878;
-        // 滤镜只作用于内层 img，避免连同背景一起变白
+        /* 滤镜只作用于内层 img，避免连同背景一起变白 */
         img{
-            filter: brightness(0) invert(1); // 图标变为纯白
+            filter: brightness(0) invert(1); /* 图标变为纯白 */
         }
     }
 }

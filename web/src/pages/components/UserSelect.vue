@@ -89,7 +89,7 @@ onMounted(() => {
 </Prompt>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .user-select-title{
     font-size: 18px;
     font-weight: bold;

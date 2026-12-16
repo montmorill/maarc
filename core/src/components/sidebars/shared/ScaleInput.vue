@@ -42,7 +42,7 @@ const rangeVal = computed<number>({
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .scaleInput{
     display: flex;
     flex-direction: column;

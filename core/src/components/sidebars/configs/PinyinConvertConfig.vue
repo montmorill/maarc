@@ -315,7 +315,7 @@ const failedNamesText = computed(()=>{
 </ConfigSection>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .smallNote{
     text-align: left;
 }

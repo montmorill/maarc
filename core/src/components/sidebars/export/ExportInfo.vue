@@ -215,7 +215,7 @@ async function copyText(txt: string) {
     </ConfigSection>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 button {
     display: block;
     margin: 10px auto;

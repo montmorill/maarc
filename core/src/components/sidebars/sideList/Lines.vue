@@ -242,7 +242,7 @@ onUnmounted(()=>{
         :line="editingSlicesLine" @close="sidebar?.fold()"></SliceEditorTable>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .fakeLineMark{
     position: absolute;
     left: 4px;

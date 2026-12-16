@@ -66,9 +66,7 @@ onMounted(()=>{
     </div>
 </template>
 
-<style scoped lang="scss">
-$theme-red: var(--md-sys-color-error);
-
+<style scoped>
 .sponsor {
     max-width: 720px;
     margin: 0 auto;
@@ -81,7 +79,7 @@ $theme-red: var(--md-sys-color-error);
         font-size: 26px;
         margin-bottom: 24px;
         padding: 0;
-        color: $theme-red;
+        color: var(--md-sys-color-error);
         border-bottom: none;
         letter-spacing: normal;
     }
@@ -91,7 +89,7 @@ $theme-red: var(--md-sys-color-error);
         margin-top: 0;
         margin-bottom: 12px;
         color: var(--md-sys-color-on-surface);
-        border-left: 4px solid $theme-red;
+        border-left: 4px solid var(--md-sys-color-error);
         padding-left: 10px;
     }
 
@@ -122,7 +120,7 @@ $theme-red: var(--md-sys-color-error);
         margin: 28px auto;
         padding: 2px;
         border-radius: 6px;
-        background-color: $theme-red;
+        background-color: var(--md-sys-color-error);
         font-size: 17px;
         color: var(--md-sys-color-surface);
         text-decoration: none;

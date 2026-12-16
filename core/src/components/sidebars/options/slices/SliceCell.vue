@@ -78,7 +78,7 @@ function needBottomBar(): boolean {
   </td>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .cell-slice {
   height: 40px;
   padding: 0;

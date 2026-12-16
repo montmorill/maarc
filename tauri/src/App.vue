@@ -28,5 +28,5 @@ onMounted(()=>{
     <Wait ref="wait"/>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 </style>

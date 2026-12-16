@@ -71,7 +71,7 @@ defineExpose({ show })
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .box {
     position: fixed;
     top: 100px;

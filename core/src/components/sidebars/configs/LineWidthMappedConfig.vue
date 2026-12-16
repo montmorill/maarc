@@ -107,7 +107,7 @@ onMounted(()=>{
 </ConfigSection>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .lineWidthMappedOuter{
     width: 100%;
     overflow-x: auto;

@@ -1,0 +1,7 @@
+:root {
+    --default-transition-time: 0.15s;
+    --global-main-div-lr-margin: 20px;
+    --global-topbar-height: 56px;
+    --global-topbar-height-total: calc(var(--global-topbar-height) + var(--safe-top));
+    --global-body-height: calc(100vh - var(--global-topbar-height) - var(--safe-top));
+}

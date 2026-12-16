@@ -482,7 +482,7 @@ defineExpose({ startCreating })
     </Prompt>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .create-quota-notice :deep(.notice) {
     max-width: 320px;
 }

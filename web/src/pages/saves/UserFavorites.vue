@@ -137,7 +137,7 @@ onMounted(() => {
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .group-name {
     font-size: 15px;
     letter-spacing: normal;

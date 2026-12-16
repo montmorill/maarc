@@ -168,7 +168,7 @@ const sDisplay = computed(()=>{
 </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .save-avatar{
     width: 90px;
     height: 90px;

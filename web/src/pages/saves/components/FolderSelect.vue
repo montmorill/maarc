@@ -84,7 +84,7 @@ const emit = defineEmits<{
     </Prompt>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .folder-select-title {
     font-size: 18px;
     font-weight: bold;

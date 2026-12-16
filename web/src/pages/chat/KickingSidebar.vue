@@ -216,7 +216,7 @@ defineExpose({ extend })
 </SideBar>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .kickingSidebarContent {
     padding: var(--md-sys-spacing-4) var(--md-sys-spacing-3);
     display: flex;

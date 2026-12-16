@@ -1,0 +1,6 @@
+@import '@maarc/core/styles/global.css';
+@import './globalValues.css';
+@import './login.css';
+@import './itemIntro.css';
+@import './saveList.css';
+@import './derive-intro-pages.css';

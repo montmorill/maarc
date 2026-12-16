@@ -71,7 +71,7 @@ defineExpose({
 
 </SideBar>
 </template>
-<style scoped lang="scss">
+<style scoped>
 :deep(.md-drawer) {
     table {
         width: 100%;

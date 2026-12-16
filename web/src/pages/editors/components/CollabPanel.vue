@@ -197,7 +197,7 @@ defineExpose({ notifyCollabClosed, notifyRoomClosed })
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .collabOuter {
     display: inline-block;
 }
@@ -361,7 +361,7 @@ defineExpose({ notifyCollabClosed, notifyRoomClosed })
                     font-weight: bold;
                     margin-right: 4px;
                 }
-                // 进/出房属系统事件，弱化为居中浅色斜体（对应 ChatRoom 的 system 变体）
+                /* 进/出房属系统事件，弱化为居中浅色斜体（对应 ChatRoom 的 system 变体） */
                 &.join,
                 &.leave {
                     text-align: center;

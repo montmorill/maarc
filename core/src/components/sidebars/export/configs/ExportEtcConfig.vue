@@ -39,8 +39,8 @@ const { bgRefImage, grid } = storeToRefs(exportLocalConfig)
 </ConfigSection>
 </template>
 
-<style lang="scss" scoped>
-// TODO: 改为统一的“range+显示”组件
+<style scoped>
+/* TODO: 改为统一的“range+显示”组件 */
 .rangeDisplay{
     margin-top: -10px;
     font-size: 12px;

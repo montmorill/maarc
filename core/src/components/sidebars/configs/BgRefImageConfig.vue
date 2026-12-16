@@ -118,7 +118,7 @@ watch(() => config.value.bgRefImage.url, (newVal, oldVal)=>{
 </ConfigSection>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .bgRefImage{
     .urlInput{
         width: 240px;

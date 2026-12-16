@@ -21,7 +21,7 @@ const show = ref(false)
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .toolItem{
     border-bottom: 1px solid var(--md-sys-color-surface-container-highest);
     padding: 12px;

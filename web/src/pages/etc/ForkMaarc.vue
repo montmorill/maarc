@@ -91,8 +91,7 @@ onMounted(()=>window.setTimeout(()=>{show.value = true}, 10))
     </div>
 </template>
 
-<style scoped lang="scss">
-@use './styles/derive-intro-pages.scss';
+<style scoped>
 
 a {
     color: var(--md-sys-color-primary);

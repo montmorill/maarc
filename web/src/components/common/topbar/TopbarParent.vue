@@ -52,11 +52,8 @@ function toggleFold(){
 </div>
 </template>
 
-<style scoped lang="scss">
-@use '@/styles/globalValues';
-@use '@maarc/core/styles/safeArea.scss' as safe;
+<style scoped>
 
-$topbar-logo-area-width: 128px;
 
 .notifExists{
     position: absolute;
@@ -64,7 +61,7 @@ $topbar-logo-area-width: 128px;
     right: -1px;
 }
 .logo{
-    width: $topbar-logo-area-width;
+    width: 128px;
     height: 48px;
     position: absolute;
     left: 12px;
@@ -105,8 +102,8 @@ $topbar-logo-area-width: 128px;
     top: 0;
     left: 0;
     right: 0;
-    height: globalValues.$topbar-height-total;
-    padding: safe.$safe-top safe.$safe-right 0 safe.$safe-left;
+    height: var(--global-topbar-height-total);
+    padding: var(--safe-top) var(--safe-right) 0 var(--safe-left);
     box-sizing: border-box;
     z-index: 1000;
     display: flex;
@@ -120,7 +117,7 @@ $topbar-logo-area-width: 128px;
 }
 .right{
     position: absolute;
-    right: calc(12px + #{safe.$safe-right});
+    right: calc(12px + var(--safe-right));
     display: flex;
     justify-content: right;
     gap: 8px;
@@ -163,7 +160,7 @@ $topbar-logo-area-width: 128px;
 }
 .topbarHori{
     display: none;
-    margin-left: calc($topbar-logo-area-width + 14px);
+    margin-left: calc(128px + 14px);
 }
 @media screen and (min-width: 650px){
     .foldBtn{

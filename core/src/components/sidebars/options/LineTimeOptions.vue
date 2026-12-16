@@ -96,11 +96,11 @@ watch(()=>props.line, ()=>{
 </SideBar>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 
 </style>
 
-<style scoped lang="scss">
+<style scoped>
 :deep(.md-drawer) {
     table {
         width: 100%;

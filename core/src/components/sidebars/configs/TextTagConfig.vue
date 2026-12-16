@@ -50,7 +50,7 @@ watch(() => [
 </ConfigSection>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .textTagNote{
     text-align: left;
     margin-top: 4px;

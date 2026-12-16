@@ -148,7 +148,7 @@ function deleteFile() {
     </SideBar>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .empty-state {
     text-align: center;
     padding: 60px 0px;

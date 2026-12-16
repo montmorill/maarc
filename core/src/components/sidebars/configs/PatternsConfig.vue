@@ -268,7 +268,7 @@ onMounted(()=>{
 </ConfigSection>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .patterns{
     padding: 5px;
     &>div{

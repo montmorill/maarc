@@ -71,8 +71,7 @@ import { forkMaarcName } from './routes/routesNames';
     </div>
 </template>
 
-<style scoped lang="scss">
-@use './styles/derive-intro-pages.scss';
+<style scoped>
 
 .decoupling-upstream-alert {
     .hero {

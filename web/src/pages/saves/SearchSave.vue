@@ -151,7 +151,7 @@ onMounted(()=>{
     <CommentList v-if="commentShow" :save-id="commentSaveId" :is-owner="commentIsOwner" @close="commentShow = false"></CommentList>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .saveList td {
     overflow-wrap: anywhere;
 }

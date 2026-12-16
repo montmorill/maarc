@@ -1,10 +1,9 @@
 .arrangeableList {
-    $filterHeight: 48px;
     .filter {
         position: absolute;
         inset: 0;
         bottom: unset;
-        height: $filterHeight;
+        height: 48px;
         z-index: 10;
         background-color: var(--md-sys-color-surface-container-high);
         box-shadow: var(--md-sys-elevation-level2);
@@ -20,7 +19,7 @@
     .lines {
         position: absolute;
         inset: 0;
-        top: $filterHeight;
+        top: 48px;
         background-color: var(--md-sys-color-surface-container);
         display: flex;
         flex-direction: column;
@@ -58,12 +57,7 @@
     }
     .lines > div.flash {
         animation: flashPulse 0.2s infinite alternate;
-    }
-    @keyframes flashPulse {
-        from { background-color: var(--md-sys-color-surface-container-lowest); }
-        to { background-color: var(--md-sys-color-primary-container); }
-    }
-    .newLine {
+    }    .newLine {
         font-size: 20px;
         cursor: pointer;
         color: var(--md-sys-color-primary);
@@ -102,4 +96,9 @@
     .moveBtn {
         cursor: ns-resize;
     }
+}
+
+@keyframes flashPulse {
+    from { background-color: var(--md-sys-color-surface-container-lowest); }
+    to { background-color: var(--md-sys-color-primary-container); }
 }

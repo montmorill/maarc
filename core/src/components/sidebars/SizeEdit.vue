@@ -439,19 +439,16 @@ function executeScale() {
 </SideBar>
 </template>
 
-<style scoped lang="scss">
-@mixin plusMinusBtn {
-    width: 22px;
-    height: 22px;
-    line-height: 22px;
-    padding: 0px;
-    margin: 0px;
-}
+<style scoped>
 .btnPair{
     display: flex;
     gap: 3px;
     button{
-        @include plusMinusBtn()
+        width: 22px;
+        height: 22px;
+        line-height: 22px;
+        padding: 0px;
+        margin: 0px;
     }
 }
 .sizeEdit {
@@ -522,7 +519,11 @@ function executeScale() {
     border-radius: 10px;
     color: var(--md-sys-color-surface);
     button{
-        @include plusMinusBtn()
+        width: 22px;
+        height: 22px;
+        line-height: 22px;
+        padding: 0px;
+        margin: 0px;
     }
     &>*{
         flex-grow: 1;
@@ -582,7 +583,7 @@ input[type=number]{
     width: 70px;
 }
 
-// -------- 图幅适配 --------
+/* -------- 图幅适配 -------- */
 .fitPad{
     display: flex;
     align-items: center;
@@ -601,7 +602,7 @@ input[type=number]{
     }
 }
 
-// -------- 坐标乘除 --------
+/* -------- 坐标乘除 -------- */
 .scaleSection {
     display: flex;
     flex-direction: column;

@@ -1,11 +1,11 @@
-// Material Design 3 design tokens and shared component classes for MAARC.
-// All UI surfaces should consume these tokens instead of hard-coded colors/sizes.
+/* Material Design 3 design tokens and shared component classes for MAARC. */
+/* All UI surfaces should consume these tokens instead of hard-coded colors/sizes. */
 
-@use '../configSection.scss';
-@use '../options.scss';
-@use '../arrangableList.scss';
-@use '../bangPanel.scss';
-@use '../safeArea.scss' as safe;
+@import '../configSection.css';
+@import '../options.css';
+@import '../arrangableList.css';
+@import '../bangPanel.css';
+@import '../safeArea.css';
 
 :root {
     color-scheme: light;
@@ -1205,7 +1205,7 @@ button.lite {
 .statusDisplay {
     z-index: 999;
     position: fixed;
-    bottom: calc(20px + #{safe.$safe-bottom});
+    bottom: calc(20px + var(--safe-bottom));
     left: 16px;
     right: 16px;
     width: fit-content;
@@ -1421,7 +1421,7 @@ code {
     position: relative;
     box-sizing: border-box;
     height: 100vh;
-    padding: calc(12px + #{safe.$safe-top}) calc(12px + #{safe.$safe-right}) calc(12px + #{safe.$safe-bottom}) 12px;
+    padding: calc(12px + var(--safe-top)) calc(12px + var(--safe-right)) calc(12px + var(--safe-bottom)) 12px;
     overflow-y: auto;
     overflow-x: hidden;
     min-width: 0;

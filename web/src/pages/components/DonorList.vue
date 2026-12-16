@@ -80,7 +80,7 @@ const donors = computed<Donor[]>(() => {
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .donor-list{
     display: flex;
     flex-direction: column;

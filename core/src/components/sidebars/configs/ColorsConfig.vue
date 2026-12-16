@@ -44,7 +44,7 @@ function setToDark(){
 </ConfigSection>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .colorActions{
     display: flex;
     justify-content: center;

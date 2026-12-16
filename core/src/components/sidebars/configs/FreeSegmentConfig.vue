@@ -91,7 +91,7 @@ function applySnapRayAnglesForFree() {
 </ConfigSection>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 textarea{
     width: 120px;
     max-width: 100%;

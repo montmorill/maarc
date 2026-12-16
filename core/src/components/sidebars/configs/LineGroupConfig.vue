@@ -119,7 +119,7 @@ function create() {
 </ConfigSection>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 input{
     width: 120px;
     max-width: 100%;

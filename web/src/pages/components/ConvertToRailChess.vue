@@ -83,7 +83,7 @@ defineExpose({extend})
 </SideBar>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .upload-btn {
     display: block;
     margin: auto;

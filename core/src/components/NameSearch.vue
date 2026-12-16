@@ -171,7 +171,7 @@ onMounted(()=>{
   </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .searchStation{
   .searchInput{
     width: 300px;

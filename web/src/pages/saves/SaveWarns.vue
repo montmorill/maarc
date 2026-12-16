@@ -132,7 +132,7 @@ onMounted(() => {
     </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .save-warns-page {
     max-width: 900px;
     margin: 0 auto;

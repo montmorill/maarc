@@ -207,7 +207,7 @@ function handleLines(
   </ConfigSection>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .input-group {
   display: flex;
   flex-direction: column;

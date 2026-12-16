@@ -105,7 +105,7 @@ onMounted(async()=>{
 </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .diff-usage{
     margin: 10px 0px;
     padding: 10px;

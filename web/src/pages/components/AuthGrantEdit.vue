@@ -254,7 +254,7 @@ onMounted(async() => {
 </Prompt>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 select{
     margin: 0px;
     max-width: 100%;

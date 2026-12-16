@@ -235,7 +235,7 @@ function close() {
     </Prompt>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .ufg-prompt {
     width: min(320px, 100%);
     min-width: 0;

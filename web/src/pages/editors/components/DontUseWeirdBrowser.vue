@@ -26,7 +26,7 @@ const browserName = computed<string>(()=>{
 </Prompt>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 b{
     margin: 0px 2px;
 }

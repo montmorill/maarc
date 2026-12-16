@@ -53,7 +53,7 @@ function confirm(){
     </Prompt>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .multiEditSyncInit{
     display: flex;
     flex-direction: column;

@@ -105,7 +105,7 @@ onBeforeUnmount(() => clearTimeout(timer));
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .twin-carousel {
     display: flex;
     flex-direction: column;

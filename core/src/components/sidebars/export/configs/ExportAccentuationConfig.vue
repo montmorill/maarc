@@ -144,7 +144,7 @@ onMounted(()=>{
 </ConfigSection>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .acc-lines-selected{
     display: flex;
     flex-wrap: wrap;

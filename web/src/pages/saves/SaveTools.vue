@@ -72,7 +72,7 @@ const list: ToolItem[] = [
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .app-tools {
     padding: var(--md-sys-spacing-5);
     max-width: 1200px;

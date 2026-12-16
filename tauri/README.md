@@ -62,7 +62,7 @@ bun run --filter @maarc/tauri gen:icons
 | 功能 | core 侧约定 | minimal 实现要点 |
 |---|---|---|
 | Pinia + persist 插件 | core 的 5 个 store 依赖 `pinia-plugin-persistedstate`；vue/pinia 必须单实例 | `main.ts` 中 `createPinia().use(piniaPluginPersistedstate)`，与 web 相同 |
-| 全局样式 | core 不自引样式，宿主必须全局引入一次，否则组件静默变形 | `@use '@maarc/core/styles/global.scss'` + `import '@aurouscia/au-color-picker/style.css'` |
+| 全局样式 | core 不自引样式，宿主必须全局引入一次，否则组件静默变形 | `@import '@maarc/core/styles/global.css'` + `import '@aurouscia/au-color-picker/style.css'` |
 | 编辑器宿主组件 | 挂载 `Cvs.vue`/`Menu.vue`；接线 `@save-data(mustBackup)` 与 `@leave`；存档进出走会话 API `loadSaveIntoEditor` / `prepareSavePayload` / `disposeEditor`（`@maarc/core/app/editorSession.ts`），不直接操作 core store 的装配时序 | 对应 web 的 `Editor.vue` 的极简版：无权限判定、无心跳、无压缩上传 |
 | 当前存档 id | `setCurrentSaveIdRaw(id)`，core 不读 route | minimal 无路由，用本地存档标识（或固定值）设置 |
 | 运行配置注入 | `configureCore(config)`（`@maarc/core/app/coreConfig.ts`），core 不读 `import.meta.env` | minimal 阶段可只注入 `apiUrlBase`，其余留 undefined |

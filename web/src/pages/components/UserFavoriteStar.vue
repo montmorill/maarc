@@ -46,7 +46,7 @@ function handleUpdated(newIsFavorited: boolean) {
     </span>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .user-favorite-star-wrap{
     display: inline-block;
     line-height: 0;

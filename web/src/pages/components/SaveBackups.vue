@@ -62,7 +62,7 @@ onMounted(async()=>{
 </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .file-time{
     font-size: 14px;
     overflow-wrap: anywhere;

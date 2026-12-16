@@ -53,7 +53,7 @@ onMounted(async () => {
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .ssoCallback{
     text-align: center;
     padding: var(--md-sys-spacing-5);

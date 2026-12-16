@@ -52,7 +52,7 @@ defineExpose({
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .wait{
     position: fixed;
     inset: 0;

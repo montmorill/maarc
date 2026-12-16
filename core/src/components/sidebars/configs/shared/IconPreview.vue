@@ -12,7 +12,7 @@ const props = defineProps<{data?:TextTagIconData}>();
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .iconPreview{
     display: flex;
     align-items: center;

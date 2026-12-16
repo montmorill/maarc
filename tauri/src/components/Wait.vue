@@ -53,7 +53,7 @@ defineExpose({
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .wait{
     position: fixed;
     inset: 0;
@@ -72,14 +72,14 @@ defineExpose({
     width: 70px;
     height: 70px;
     border-radius: 1000px;
-    animation: spin 2s cubic-bezier(0.9, 0.1, 0.1, 0.9) infinite;
-    @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-    }
-}
+    animation: spin 2s cubic-bezier(0.9, 0.1, 0.1, 0.9) infinite;}
 .cancelWaiting{
     min-width: 100px;
     box-sizing: border-box;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 </style>

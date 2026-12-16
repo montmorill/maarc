@@ -65,7 +65,7 @@ onMounted(()=>{
 </ConfigSection>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .gitInfo{
     text-align: left;
     overflow-wrap: anywhere;

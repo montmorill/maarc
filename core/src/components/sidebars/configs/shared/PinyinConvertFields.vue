@@ -40,7 +40,7 @@ const rulesNoteExpanded = ref(false)
 </tbody>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 textarea{
     width: 180px;
     max-width: 100%;

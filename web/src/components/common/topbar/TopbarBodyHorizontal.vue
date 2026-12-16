@@ -28,7 +28,7 @@ function clickHandler(item: TopbarModelItem){
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .notifExists{
     position: absolute;
     top: 6px;

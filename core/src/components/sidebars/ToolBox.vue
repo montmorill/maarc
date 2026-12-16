@@ -172,7 +172,7 @@ defineExpose({
 </SideBar>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 button{
     display: inline-flex;
     align-items: center;

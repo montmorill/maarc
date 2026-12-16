@@ -30,6 +30,6 @@ function recoverFaqToTopbar(){
 </FaqAsConfig>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 
 </style>

@@ -120,5 +120,5 @@ const sameNameAndFarEnough = computed(()=>{
     <ControlPointOptions @changed="edited=true" ref="controlPointOptionsPanel"></ControlPointOptions>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 </style>

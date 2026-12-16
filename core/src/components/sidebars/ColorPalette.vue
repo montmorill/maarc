@@ -175,7 +175,7 @@ const emit = defineEmits<{
 </SideBar>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .palette{
     display: flex;
     flex-direction: column;

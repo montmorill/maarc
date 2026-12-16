@@ -198,8 +198,7 @@ onMounted(()=>window.setTimeout(()=>{show.value = true}, 10))
     </div>
 </template>
 
-<style scoped lang="scss">
-@use './styles/derive-intro-pages.scss';
+<style scoped>
 
 .download-grid {
     grid-template-columns: repeat(3, 1fr);

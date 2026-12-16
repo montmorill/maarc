@@ -134,7 +134,7 @@ onMounted(()=>{
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .releaseNotes{
    display: flex;
    flex-wrap: wrap;
@@ -251,7 +251,7 @@ onMounted(()=>{
 .poker-frame {
     width: min(160px, 100%);
     margin: 50px auto 10px;
-        // 扑克牌长宽比，圆角取短边（宽度）的 10%，竖直半径换算为高度的百分比
+        /* 扑克牌长宽比，圆角取短边（宽度）的 10%，竖直半径换算为高度的百分比 */
         aspect-ratio: 5 / 7;
         overflow: hidden;
         border-radius: 10% / 7.15%;

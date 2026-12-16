@@ -66,23 +66,22 @@ onMounted(()=>{
 <OverwriteConfirmPrompt></OverwriteConfirmPrompt>
 </template>
 
-<style scoped lang="scss">
-@use '@/styles/globalValues';
+<style scoped>
 
 .mainOuter{
     width: 100vw;
-    position: absolute; //只能absolute不能fixed
-    top: globalValues.$topbar-height-total;
-    height: globalValues.$body-height;
+    position: absolute; /* 只能absolute不能fixed */
+    top: var(--global-topbar-height-total);
+    height: var(--global-body-height);
     transition: 0s;
     overflow: auto;
 }
 
 .main{
-    width: calc(100vw - 2 * globalValues.$mainDivLRMargin);
+    width: calc(100vw - 2 * var(--global-main-div-lr-margin));
     margin: auto;
     margin-top: 0px;
-    height: globalValues.$body-height;
+    height: var(--global-body-height);
     box-sizing: border-box;
     max-width: 1400px;
     transition: 0s;

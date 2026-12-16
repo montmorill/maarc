@@ -64,7 +64,7 @@ if(props.allowUndefined){
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .font-input {
     display: flex;
     flex-direction: column;

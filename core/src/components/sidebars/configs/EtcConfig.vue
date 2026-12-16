@@ -121,7 +121,7 @@ onUnmounted(()=>{
 </ConfigSection>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .browserInfo{
     text-align: left;
     &>div{

@@ -45,7 +45,7 @@ const emit = defineEmits<{
     </Prompt>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .promptDel{
     display: flex;
     flex-direction: column;

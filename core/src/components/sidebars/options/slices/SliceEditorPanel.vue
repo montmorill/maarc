@@ -40,7 +40,7 @@ const isFlashingTop = props.flashingRowIdx === indices?.fromIdx
   </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .editor-panel {
   padding: 8px;
   border-radius: 4px;

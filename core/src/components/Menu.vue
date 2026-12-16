@@ -158,25 +158,21 @@ onUnmounted(()=>{
     </div>
 </template>
 
-<style scoped lang="scss">
-@use '../styles/safeArea.scss' as safe;
+<style scoped>
 
-$btn-size: 36px;
-$gap: 10px;
-$dist-from-edge: 5px;
 
 .anotherMenu{
     z-index: 498;
     position: fixed;
-    right: calc(#{$dist-from-edge} + #{safe.$safe-right});
-    bottom: calc(#{$dist-from-edge} + #{safe.$safe-bottom});
+    right: calc(5px + var(--safe-right));
+    bottom: calc(5px + var(--safe-bottom));
     display: flex;
-    gap: $gap;
+    gap: 10px;
     .anotherMenuColumn{
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
-        gap: $gap;
+        gap: 10px;
     }
     .snapEnabled{
         box-shadow: 0px 0px 8px 0px var(--md-sys-color-success);
@@ -200,7 +196,7 @@ $dist-from-edge: 5px;
     }
 }
 .anotherMenuFolded{
-    right: calc(0px - #{$btn-size} - #{$dist-from-edge} - #{safe.$safe-right});
+    right: calc(0px - 36px - 5px - var(--safe-right));
     .anotherMenuColumn:first-child{
         opacity: 0.6;
     }
@@ -214,17 +210,17 @@ $dist-from-edge: 5px;
 .menu{
     z-index: 1002;
     position: fixed;
-    bottom: calc(#{$dist-from-edge} + #{safe.$safe-bottom});
-    left: calc(#{$dist-from-edge} + #{safe.$safe-left});
+    bottom: calc(5px + var(--safe-bottom));
+    left: calc(5px + var(--safe-left));
     display: flex;
     flex-direction: column;
-    gap: $gap;
+    gap: 10px;
 }
 
 .sqrBtn{
-    width: $btn-size;
-    height: $btn-size;
-    line-height: $btn-size;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
     font-size: 14px;
 }
 .saveBtn{
@@ -250,24 +246,24 @@ $dist-from-edge: 5px;
             right: -10px;
             top: -10px;
             animation: fadeOutIn 1s infinite;
-        }
-        @keyframes fadeOutIn {
-            0% {
-                opacity: 1;
-            }
-            45%{
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.1;
-            }
-            95% {
-                opacity: 0.1;
-            }
-            100% {
-                opacity: 1;
-            }
-        }
+        }    }
+}
+
+@keyframes fadeOutIn {
+    0% {
+        opacity: 1;
+    }
+    45%{
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.1;
+    }
+    95% {
+        opacity: 0.1;
+    }
+    100% {
+        opacity: 1;
     }
 }
 </style>

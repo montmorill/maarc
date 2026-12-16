@@ -583,11 +583,11 @@ defineExpose({ open })
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .mask {
     position: fixed;
     inset: 0;
-    // 卡片居中，但横屏时上下仍可能贴进状态栏/手势条，用安全区 padding 收缩居中区域
+    /* 卡片居中，但横屏时上下仍可能贴进状态栏/手势条，用安全区 padding 收缩居中区域 */
     padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
     box-sizing: border-box;
     background-color: rgba(0, 0, 0, 0.5);
@@ -615,7 +615,7 @@ defineExpose({ open })
     font-weight: bold;
     text-align: center;
 }
-// 标题行：标题保持居中，导入/导出按钮组绝对定位到最右侧
+/* 标题行：标题保持居中，导入/导出按钮组绝对定位到最右侧 */
 .titleRow {
     position: relative;
     display: flex;
@@ -662,8 +662,8 @@ defineExpose({ open })
         margin: 0;
     }
 }
-// 负边距让滚动区域撑满卡片宽度（抵消卡片 20px 内边距），内容左侧留卡片内边距的一半（10px）；
-// scrollbar-gutter: stable 让滚动条槽位常驻，滚动条出现/消失不会改变列表项宽度
+/* 负边距让滚动区域撑满卡片宽度（抵消卡片 20px 内边距），内容左侧留卡片内边距的一半（10px）； */
+/* scrollbar-gutter: stable 让滚动条槽位常驻，滚动条出现/消失不会改变列表项宽度 */
 .list {
     overflow-y: auto;
     overflow-x: hidden;
@@ -675,8 +675,8 @@ defineExpose({ open })
     min-height: 0;
     margin: 0 calc(-1 * var(--md-sys-spacing-4));
     padding-left: var(--md-sys-spacing-2);
-    // overlay 滚动条平台（macOS 默认、安卓/iOS）scrollbar-gutter 无效，
-    // 右侧不会预留槽位，需补对称的右 padding，否则列表偏右贴边（检测见 main.ts）
+    /* overlay 滚动条平台（macOS 默认、安卓/iOS）scrollbar-gutter 无效， */
+    /* 右侧不会预留槽位，需补对称的右 padding，否则列表偏右贴边（检测见 main.ts） */
     html.overlay-scrollbar & {
         padding-right: var(--md-sys-spacing-2);
     }

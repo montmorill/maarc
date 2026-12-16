@@ -70,7 +70,7 @@ function blur() {
 </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .editor{
     padding: 8px;
     border-radius: 4px;

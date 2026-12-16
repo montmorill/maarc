@@ -43,7 +43,7 @@ const { pending } = storeToRefs(overwriteConfirmStore)
     </Prompt>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .overwriteConfirm {
     width: min(360px, 100%);
     min-width: 0;

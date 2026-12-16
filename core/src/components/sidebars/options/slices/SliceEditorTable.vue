@@ -649,7 +649,7 @@ defineExpose({
 <LineTimeOptions ref="lineTimeOptions" :line="line"></LineTimeOptions>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .slice-editor {
   user-select: none;
   min-width: 0;
