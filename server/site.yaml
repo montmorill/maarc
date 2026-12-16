@@ -1,5 +1,5 @@
 # MAARC 站点配置
-# 后端读取后通过 GET /m/config 在运行时下发给 web 前端与 tauri 客户端，
+# 后端读取后通过 GET /maarc/config 在运行时下发给 web 前端与 tauri 客户端，
 # 修改后无需重新构建前端（服务重启后生效）。
 #
 # 本地覆盖：在同目录创建 site.local.yaml（已 git 忽略），只写需要覆盖的字段即可。

@@ -34,7 +34,7 @@ function getRateLimit(method: string, pathLower: string): { seconds: number; max
   if (pathLower.startsWith('/api/savefolder/')) return { seconds: 20, max: 40 }
   if (pathLower.startsWith('/api/userfavorite/')) return { seconds: 20, max: 60 }
   if (pathLower === '/dev/currentrequestcount') return { seconds: 120, max: 120 }
-  if (pathLower.startsWith('/api/') || pathLower.startsWith('/m/') || pathLower.startsWith('/sudo/') || pathLower.startsWith('/dev/')) {
+  if (pathLower.startsWith('/api/') || pathLower.startsWith('/maarc/') || pathLower.startsWith('/sudo/') || pathLower.startsWith('/dev/')) {
     return { seconds: 20, max: 20 }
   }
   return null
@@ -116,7 +116,7 @@ const app = new Elysia()
       const url = new URL(request.url)
       const pathLower = url.pathname.toLowerCase()
       // 公开配置（本项目新增接口，置于 /maarc 独立前缀，不占用上游冻结的 /api 命名空间）与客户端下载接口允许任意来源（tauri webview 等非站点源需要）
-      if (pathLower.startsWith('/api/clientapp/') || pathLower === '/m/config') return true
+      if (pathLower.startsWith('/api/clientapp/') || pathLower === '/maarc/config') return true
       return allowedOrigins.includes(origin.replace(/\/$/, ''))
     },
     credentials: true,

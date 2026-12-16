@@ -26,7 +26,7 @@ async function fetchCoreSiteConfig(): Promise<CoreSiteConfig> {
     const controller = new AbortController()
     const timer = globalThis.setTimeout(() => controller.abort(), 3000)
     try {
-        const res = await eden.m.config.get({ fetch: { signal: controller.signal } })
+        const res = await eden.maarc.config.get({ fetch: { signal: controller.signal } })
         if (res.error || !res.data) return {}
         return res.data
     } catch (e) {

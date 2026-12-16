@@ -109,3 +109,24 @@ export async function getFile(source: any, name: string): Promise<File | null> {
 export function clampInt(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n))
 }
+
+/** 把 Elysia 解析出的请求体（FormData/URLSearchParams/JSON）统一为普通对象，兼容表单提交 */
+export function bodyToPlainObject(body: any): any {
+  if (body instanceof FormData) {
+    const obj: any = {}
+    for (const [k, v] of body.entries()) {
+      if (k in obj) obj[k] = Array.isArray(obj[k]) ? [...obj[k], v] : [obj[k], v]
+      else obj[k] = v
+    }
+    return obj
+  }
+  if (typeof URLSearchParams !== 'undefined' && body instanceof URLSearchParams) {
+    const obj: any = {}
+    for (const [k, v] of body.entries()) {
+      if (k in obj) obj[k] = Array.isArray(obj[k]) ? [...obj[k], v] : [obj[k], v]
+      else obj[k] = v
+    }
+    return obj
+  }
+  return body ?? {}
+}

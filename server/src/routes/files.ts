@@ -1,13 +1,13 @@
 // 注意：本文件中的 /api/*、/sudo/*、/dev/*、/collab/snapshot、/proxy/* 等路由属于上游 AARC 兼容接口，
 // 路径、HTTP 方法与响应结构已冻结（清单见 src/compat/upstreamRoutes.ts，由 tests/upstreamCompat.test.ts 校验）。
-// 本项目新增接口请使用 /m/* 等独立前缀，不要挂到冻结路径下。
+// 本项目新增接口请使用 /maarc/* 等独立前缀，不要挂到冻结路径下。
 import fs from 'node:fs'
 import { Elysia } from 'elysia'
 import { and, eq } from 'drizzle-orm'
 import { authGrants, userFiles, users } from '../db/schema'
 import { getRequestCtx } from '../lib/context'
 import { RqEx } from '../lib/errors'
-import { getFile, getInt, getOptInt, getOptStr, getStr } from '../lib/query'
+import { bodyToPlainObject, getFile, getInt, getOptInt, getOptStr, getStr } from '../lib/query'
 import { calculateForBool } from '../services/authGrants'
 import {
   favoriteAdd, favoriteDeleteGroup, favoriteGetByTypeAndObjectId, favoriteGetGroups,
@@ -30,7 +30,8 @@ import {
 import type { UserFileDto } from '../types'
 
 function mergeParams(body: any, query: any) {
-  return { ...(query && typeof query === 'object' ? query : {}), ...(body && typeof body === 'object' && !Array.isArray(body) ? body : {}) }
+  const b = bodyToPlainObject(body)
+  return { ...(query && typeof query === 'object' ? query : {}), ...(b && typeof b === 'object' && !Array.isArray(b) ? b : {}) }
 }
 
 function parseUserFileType(v: any): UserFileType {
@@ -61,18 +62,7 @@ function parseFavoriteType(v: any): UserFavoriteType {
 }
 
 function toBodyObject(body: any): any {
-  if (body instanceof FormData) {
-    const obj: any = {}
-    for (const [k, v] of body.entries()) {
-      if (k in obj) {
-        obj[k] = Array.isArray(obj[k]) ? [...obj[k], v] : [obj[k], v]
-      } else {
-        obj[k] = v
-      }
-    }
-    return obj
-  }
-  return body ?? {}
+  return bodyToPlainObject(body)
 }
 
 function parseGroups(p: any, body: any): string[] {

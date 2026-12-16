@@ -79,6 +79,6 @@ server {
 - 构建静态产物：`bun run --filter @maarc/web build-here`，将 `web/dist/` 部署到 Nginx `root`。
 - 反代路径：`/api/`、`/sudo/`、`/dev/`、`/proxy/`、`/mini/`、`/save-svg/`、`/userfile/`、`/collab/snapshot`、`/chat`、`/collab`。
 - 开发环境也可先把 Vite 代理指向主站：`DEV_PROXY_TARGET=https://aarc.jowei19.com bun run dev:web`。
-- 主站没有 `/m/config`：可在 Nginx `root` 放一个 `m-config.json`（至少配置主站的 `turnstileSiteKey`），否则前端回退默认配置。
+- 主站没有 `/maarc/config`：可在 Nginx `root` 放一个 `maarc.config.json`（至少配置主站的 `turnstileSiteKey`），否则前端回退默认配置。
 - WebSocket 已统一为 SignalR JSON Hub 协议（前端使用 `@microsoft/signalr`，本地 `server/` 也实现同一协议）。
-- 当前已知限制：部分上游接口要求表单/query 格式而前端发送 JSON（如登录、`/sudo/*`、部分 save/userFile/userFavorite 接口），直连上游前仍需做请求格式适配，否则这些接口会失败。
+- 请求格式：前端通过 `core/src/utils/http/upstreamCompatFetch.ts` 把 Eden 的 JSON body 自动适配为上游期望的 `FormData`/query（覆盖登录、`/sudo/*` 以及部分 save/saveFolder/saveComment/userFile/userFavorite 接口）；本地后端也已兼容 FormData/query/JSON 三种格式。
