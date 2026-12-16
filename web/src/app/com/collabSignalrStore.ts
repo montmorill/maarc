@@ -1,5 +1,5 @@
 import { defineStore } from "pinia"
-import { HubConnectionBuilder, HubConnection, HubConnectionState, LogLevel } from "./wsHubConnection"
+import { HubConnectionBuilder, HubConnection, HubConnectionState, LogLevel } from "@microsoft/signalr"
 import { compressToBase64, decompressFromBase64 } from "lz-string"
 import { useApiStore } from "./apiStore"
 import { useUserInfoStore } from "../globalStores/userInfo"

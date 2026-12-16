@@ -13,7 +13,7 @@
  * - `/collab/snapshot`
  * - `/mini/*`、`/save-svg/*`、`/userfile/*`
  *
- * 注意：WebSocket `/chat`、`/collab` 仅路径相同，协议已由 SignalR 改为自定义 JSON-RPC，不属于本清单。
+ * 注意：WebSocket `/chat`、`/collab` 及其 SignalR 协商接口不属于 HTTP 控制器清单，但本地后端也已实现 SignalR JSON Hub 协议以兼容上游。
  */
 export type UpstreamHttpMethod = 'GET' | 'POST' | 'DELETE' | 'ALL'
 

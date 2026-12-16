@@ -80,4 +80,5 @@ server {
 - 反代路径：`/api/`、`/sudo/`、`/dev/`、`/proxy/`、`/mini/`、`/save-svg/`、`/userfile/`、`/collab/snapshot`、`/chat`、`/collab`。
 - 开发环境也可先把 Vite 代理指向主站：`DEV_PROXY_TARGET=https://aarc.jowei19.com bun run dev:web`。
 - 主站没有 `/m/config`：可在 Nginx `root` 放一个 `m-config.json`（至少配置主站的 `turnstileSiteKey`），否则前端回退默认配置。
-- 当前已知限制：部分上游接口要求表单/query 格式而前端发送 JSON，`/chat`、`/collab` 的 WebSocket 协议也与当前客户端不兼容；直连上游前需先做这两项适配，否则只有兼容的只读接口可正常工作。
+- WebSocket 已统一为 SignalR JSON Hub 协议（前端使用 `@microsoft/signalr`，本地 `server/` 也实现同一协议）。
+- 当前已知限制：部分上游接口要求表单/query 格式而前端发送 JSON（如登录、`/sudo/*`、部分 save/userFile/userFavorite 接口），直连上游前仍需做请求格式适配，否则这些接口会失败。

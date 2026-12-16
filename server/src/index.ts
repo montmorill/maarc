@@ -13,6 +13,7 @@ import { saveRoutes } from './routes/save'
 import { fileRoutes } from './routes/files'
 import { chatHub } from './ws/chat'
 import { collabHub } from './ws/collab'
+import { handleNegotiate } from './ws/rpc'
 
 // ---------------- 限流（对应 C# RateLimitMiddleware） ----------------
 interface RateBucket {
@@ -181,7 +182,11 @@ const app = new Elysia()
   .use(userRoutes)
   .use(saveRoutes)
   .use(fileRoutes)
-  // WebSocket hubs（SignalR 已替换为自定义 JSON-RPC over WebSocket）
+  // WebSocket hubs（ASP.NET SignalR JSON Hub 协议兼容，见 src/ws/rpc.ts）
+  .post('/chat/negotiate', ({ request }) => handleNegotiate(request))
+  .get('/chat/negotiate', ({ request }) => handleNegotiate(request))
+  .post('/collab/negotiate', ({ request }) => handleNegotiate(request))
+  .get('/collab/negotiate', ({ request }) => handleNegotiate(request))
   .ws('/chat', {
     open(ws) { chatHub.open(ws as any) },
     message(ws, message) { chatHub.message(ws as any, message) },

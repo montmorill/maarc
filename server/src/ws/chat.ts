@@ -5,7 +5,7 @@ import { RqEx } from '../lib/errors'
 import { verifyToken } from '../lib/jwt'
 import { UserType } from '../types'
 import {
-  handleRpcMessage, parseTokenFromWsData, sendEvent, userRowById, type WsLike,
+  closeHubConnection, handleRpcMessage, parseTokenFromWsData, sendEvent, userRowById, type WsLike,
 } from './rpc'
 
 interface ChatMessageDto {
@@ -53,6 +53,7 @@ class ChatHubState {
   }
 
   close(ws: WsLike) {
+    closeHubConnection(ws)
     const connId = ws.id
     this.connections.delete(connId)
     const uid = this.connectionUser.get(connId) ?? 0

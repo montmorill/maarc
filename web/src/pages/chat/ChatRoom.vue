@@ -18,7 +18,7 @@ import {
     SECOND_MS
 } from './consts'
 import { computed, nextTick, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue'
-import { HubConnectionState } from '@/app/com/wsHubConnection'
+import { HubConnectionState } from '@microsoft/signalr'
 import Notice from '@maarc/core/components/common/Notice.vue'
 import Prompt from '@maarc/core/components/common/Prompt.vue'
 

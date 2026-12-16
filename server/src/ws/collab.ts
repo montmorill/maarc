@@ -9,7 +9,7 @@ import { getDrizzle } from '../db/client'
 import { createCtx } from '../lib/context'
 import { AuthGrantOn, AuthGrantTypeOfSave, UserType } from '../types'
 import {
-  handleRpcMessage, parseTokenFromWsData, sendEvent, userRowById, type WsLike,
+  closeHubConnection, handleRpcMessage, parseTokenFromWsData, sendEvent, userRowById, type WsLike,
 } from './rpc'
 import type { CollabLeaveResult, CollabOpDto } from '../collab/roomManager'
 
@@ -55,6 +55,7 @@ class CollabHubState {
   }
 
   close(ws: WsLike) {
+    closeHubConnection(ws)
     const connId = ws.id
     this.connections.delete(connId)
     this.connectionUser.delete(connId)
