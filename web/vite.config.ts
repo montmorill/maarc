@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { appVersionMark } from '@aurouscia/vite-app-version'
 import fullReload from 'vite-plugin-full-reload'
@@ -6,11 +6,12 @@ import { resolve } from 'path'
 
 const __dirname = import.meta.dirname
 
+// 开发代理目标：默认指向线上后端，连接本地后端时可用环境变量 DEV_PROXY_TARGET 覆盖
+// 例如 PowerShell: $env:DEV_PROXY_TARGET = "http://localhost:5250"; bun run dev:web
+const devProxyTarget = process.env.DEV_PROXY_TARGET || 'https://aarc.jowei19.com'
+
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
-  const envDir = 'env'
-  const env = loadEnv(mode, resolve(__dirname, envDir), '')
-  
+export default defineConfig(() => {
   return {
     plugins: [
       vue(),
@@ -32,28 +33,24 @@ export default defineConfig(({ mode }) => {
       ],
       proxy: {
         '/proxy': {
-          target: env.VITE_DevProxyTarget,
+          target: devProxyTarget,
           changeOrigin: true,
         },
         '/api': {
-          target: env.VITE_DevProxyTarget,
+          target: devProxyTarget,
           changeOrigin: true,
         },
         '/sudo': {
-          target: env.VITE_DevProxyTarget,
-          changeOrigin: true,
-        },
-        '/f3sso': {
-          target: env.VITE_DevProxyTarget,
+          target: devProxyTarget,
           changeOrigin: true,
         },
         '/chat': {
-          target: env.VITE_DevProxyTarget,
+          target: devProxyTarget,
           changeOrigin: true,
           ws: true,
         },
         '/collab': {
-          target: env.VITE_DevProxyTarget,
+          target: devProxyTarget,
           changeOrigin: true,
           ws: true,
         }
@@ -88,6 +85,5 @@ export default defineConfig(({ mode }) => {
         '@': resolve(__dirname, './src')
       }
     },
-    envDir: envDir
   }
 })

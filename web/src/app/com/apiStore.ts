@@ -68,10 +68,8 @@ export const useApiStore = defineStore('api', () => {
     return true
   }
 
-  const rawBaseUrl = (import.meta.env.VITE_ApiUrlBase as string | undefined) ?? ''
-  const baseUrl = rawBaseUrl
-    ? rawBaseUrl.replace(/\/$/, '')
-    : (typeof window !== 'undefined' ? window.location.origin : 'http://localhost')
+  // web 前端与后端同源部署，直接使用当前源
+  const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'http://localhost'
 
   /** Eden Treaty 客户端：通过 headers 回调动态注入 JWT */
   const eden = treaty<App>(baseUrl, {

@@ -3,3 +3,4 @@ node_modules/
 server/Data/
 server/wwwroot/
 server/appsettingsLocal.json
+server/siteLocal.yaml

@@ -17,24 +17,10 @@ import M3Card from '@maarc/core/components/ui/M3Card.vue';
 import M3TextField from '@maarc/core/components/ui/M3TextField.vue';
 import M3Select from '@maarc/core/components/ui/M3Select.vue';
 import M3Switch from '@maarc/core/components/ui/M3Switch.vue';
+import { getSiteConfig } from '@/app/siteConfig';
 
-interface F3SsoAudienceIssuerOptions {
-    id: string;
-    displayName: string;
-    origin: string;
-    avatar: string;
-    clientId: string;
-}
-
-interface F3SsoAudienceOptions {
-    id: string;
-    enabled: boolean;
-    issuers: F3SsoAudienceIssuerOptions[];
-}
-
-const showAccountPasswordLogin = import.meta.env.VITE_ShowAccountPasswordLogin === 'true'
-const enableSsoLogin = import.meta.env.VITE_EnableSsoLogin === 'true'
-const apiUrlBase = import.meta.env.VITE_ApiUrlBase
+const site = getSiteConfig()
+const showAccountPasswordLogin = site.showAccountPasswordLogin
 
 const props = defineProps<{
     backAfterSuccess?:string
@@ -56,29 +42,6 @@ const { registerRoute } = useIdentitiesRoutesJump()
 
 const showRegisterBtn = computed<boolean>(()=>
     canRegister(userInfo.value?.id, userInfo.value?.type))
-
-const ssoConfig = ref<F3SsoAudienceOptions | undefined>()
-const ssoLoading = ref<boolean>(false)
-
-async function loadSsoConfig() {
-    console.log({enableSsoLogin})
-    ssoLoading.value = true
-    try {
-        const fetchUrl = `${apiUrlBase}/f3sso/aud/config`
-        const res = await fetch(fetchUrl)
-        if (!res.ok) return
-        ssoConfig.value = await res.json() as F3SsoAudienceOptions
-    } catch(e) {
-        console.error(e)
-        ssoConfig.value = undefined
-    } finally {
-        ssoLoading.value = false
-    }
-}
-
-function ssoLogin(issuer: F3SsoAudienceIssuerOptions) {
-    window.location.href = `${apiUrlBase}/f3sso/aud/auth?issuerId=${issuer.id}`
-}
 
 async function Login(){
     const loginResp = await api.auth.login(
@@ -133,7 +96,6 @@ const leftTimeDisplay = computed<string>(()=>{
 onMounted(async()=>{
     configStore.backCompat()
     await userInfoStore.getIdentityInfo(true);
-    await loadSsoConfig();
 })
 </script>
 
@@ -181,16 +143,6 @@ onMounted(async()=>{
                 <div>如果使用正规浏览器后问题仍存在，请向管理员报告</div>
             </div>
         </template>
-        <div v-if="enableSsoLogin" class="ssoLogin">
-            <div v-if="ssoLoading">正在加载 SSO 登录选项…</div>
-            <div v-else-if="ssoConfig?.enabled && ssoConfig.issuers.length > 0">
-                <div v-for="issuer in ssoConfig.issuers" :key="issuer.id" class="ssoIssuer">
-                    <M3Button variant="tonal" @click="ssoLogin(issuer)">
-                        使用 {{ issuer.displayName }} 账号登录
-                    </M3Button>
-                </div>
-            </div>
-        </div>
     </M3Card>
     <div class="loginInfo" v-if="userInfo">
         <div>

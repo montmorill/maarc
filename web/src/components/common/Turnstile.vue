@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref, onUnmounted } from 'vue'
+import { getSiteConfig } from '@/app/siteConfig'
 
 interface TurnstileWindow extends Window {
     turnstile?: {
@@ -22,7 +23,7 @@ const emit = defineEmits<{
 
 const TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
 
-const siteKey = import.meta.env.VITE_TurnstileSiteKey
+const siteKey = getSiteConfig().turnstileSiteKey
 const statusText = ref('')
 const statusError = ref(false)
 const isLoading = ref(false)

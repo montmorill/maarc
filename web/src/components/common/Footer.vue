@@ -1,6 +1,8 @@
 <script lang="ts" setup>
-const footerLinkLeft = import.meta.env.VITE_FooterLinkLeft
-const footerLinkRight = import.meta.env.VITE_FooterLinkRight
+import { getSiteConfig } from '@/app/siteConfig';
+const site = getSiteConfig()
+const footerLinkLeft = site.footerLinkLeft
+const footerLinkRight = site.footerLinkRight
 </script>
 
 <template>

@@ -35,10 +35,7 @@ export const useCollabSignalrStore = defineStore('collabSignalr', () => {
     let connectingPromise: Promise<HubConnection> | null = null
 
     function getHubUrl(): string {
-        const baseUrl = import.meta.env.VITE_ApiUrlBase as string | undefined
-        if (!baseUrl)
-            return '/collab'
-        return `${baseUrl.replace(/\/$/, '')}/collab`
+        return '/collab'
     }
 
     function setHandlers(h: CollabTransportHandlers): void {

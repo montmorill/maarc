@@ -4,13 +4,14 @@ import { useApiStore } from '@/app/com/apiStore';
 import { useUniqueComponentsStore } from '@maarc/core/app/globalStores/uniqueComponents';
 import SideBar from '@maarc/core/components/common/SideBar.vue';
 import { ref } from 'vue';
+import { getSiteConfig } from '@/app/siteConfig';
 
 const props = defineProps<{
     save:SaveDto
 }>()
 const api = useApiStore()
 const { showPop } = useUniqueComponentsStore()
-const rcInstance = import.meta.env.VITE_RailChess
+const rcInstance = getSiteConfig().railChess
 
 /** 上传存档数据到railChess实例，接口格式参考railChess项目 */
 async function uploadToRailChess(){
@@ -78,7 +79,7 @@ defineExpose({extend})
         <button @click="uploadToRailChess" class="upload-btn">上传存档并跳转</button>
     </template>
     <div v-else class="smallNoteVital">
-        请在env文件中配置轨交棋实例域名
+        请在站点配置（site.yaml）中配置轨交棋实例域名
     </div>
 </SideBar>
 </template>

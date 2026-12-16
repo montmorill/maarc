@@ -75,10 +75,8 @@ const loadFailed = ref(false)
 
 const { isMobile } = useBrowserInfoStore()
 
-const apiBase = import.meta.env.VITE_ApiUrlBase ?? ''
-
 onMounted(()=>{
-    fetch(`${apiBase}/api/clientApp/info`).then((res)=>{
+    fetch('/api/clientApp/info').then((res)=>{
         if(!res.ok)
             throw new Error(`HTTP ${res.status}`)
         return res.json()

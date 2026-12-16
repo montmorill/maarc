@@ -8,22 +8,30 @@ import '@anilkumarthakur/vue3-json-viewer/styles.css'
 import { appSetup } from './app/setup/appSetup'
 import { enforceNoGesture } from './utils/eventUtils/enforceNoGesture'
 import { configureCore } from '@maarc/core/app/coreConfig'
+import { loadSiteConfig, getSiteConfig } from './app/siteConfig'
 
-// 把 web 的环境变量注入 core（core 不直接读 import.meta.env）
-configureCore({
-    apiUrlBase: import.meta.env.VITE_ApiUrlBase,
-    guideResetPassword: import.meta.env.VITE_GuideResetPassword,
-    guideFindHelp: import.meta.env.VITE_GuideFindHelp,
-    guideExtra: import.meta.env.VITE_GuideExtra,
-    logMainCvsRendering: import.meta.env.VITE_LogMainCvsRendering === 'true',
-    adsTextLess: import.meta.env.VITE_AdsTextLess,
-    adsTextMore: import.meta.env.VITE_AdsTextMore
-})
+async function bootstrap() {
+    // 站点配置由后端运行时下发，拉取完成后再注入 core 并挂载应用
+    await loadSiteConfig()
+    const site = getSiteConfig()
 
-const pinia = createPinia().use(piniaPluginPersistedstate)
-const app = createApp(App).use(pinia);
+    // 把站点配置注入 core（core 不直接读 import.meta.env）；web 与后端同源，apiUrlBase 留空使用相对路径
+    configureCore({
+        guideResetPassword: site.guideResetPassword,
+        guideFindHelp: site.guideFindHelp,
+        guideExtra: site.guideExtra,
+        logMainCvsRendering: site.logMainCvsRendering,
+        adsTextLess: site.adsTextLess,
+        adsTextMore: site.adsTextMore
+    })
 
-const router = appSetup()
+    const pinia = createPinia().use(piniaPluginPersistedstate)
+    const app = createApp(App).use(pinia)
 
-enforceNoGesture()
-app.use(router).mount('#app')
+    const router = appSetup()
+
+    enforceNoGesture()
+    app.use(router).mount('#app')
+}
+
+bootstrap()

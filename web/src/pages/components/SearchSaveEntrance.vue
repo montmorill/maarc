@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue';
 import { useSavesRoutesJump } from '../saves/routes/routesJump';
 import { useRouter } from 'vue-router';
+import { getSiteConfig } from '@/app/siteConfig';
 
 const router = useRouter()
 const { searchSaveRoute } = useSavesRoutesJump()
@@ -12,7 +13,7 @@ function jump(){
 }
 
 const recommendList = ref<string[]>([])
-const hotSearch = import.meta.env.VITE_HotSearch as string|undefined
+const hotSearch = getSiteConfig().hotSearch
 onMounted(()=>{
     if(hotSearch && typeof hotSearch == 'string'){
         if(hotSearch == '*'){

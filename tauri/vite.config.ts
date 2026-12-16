@@ -9,7 +9,16 @@ const devHost = process.env.TAURI_DEV_HOST
 const localOrigins = ['http://127.0.0.1:5174', 'http://localhost:5174']
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  // 后端地址（部署配置）：tauri 页面源不是后端源，需在构建时显式指定
+  // 可用环境变量 MAARC_API_URL 覆盖；安卓真机/模拟器开发见 docs/android-init.md
+  const apiUrlBase = process.env.MAARC_API_URL
+    || (mode === 'development' ? 'http://localhost:5250' : 'https://aarc.jowei19.com')
+
+  return {
+  define: {
+    __API_URL_BASE__: JSON.stringify(apiUrlBase),
+  },
   plugins: [
     vue(),
     fullReload(["../core/src/**"])
@@ -45,5 +54,6 @@ export default defineConfig({
         }
       }
     }
+  }
   }
 })

@@ -1,6 +1,7 @@
 // "检查更新"：向 WebApi 询问当前平台（桌面=exe / 安卓=apk）最新产物的发布时间，
 // 与本机 gitInfo（构建时的提交 ID）比对判断是否最新；下载页地址亦由此导出。
 import { getGitInfo } from '@maarc/core/utils/gitInfo/gitInfoGet'
+import { apiUrlBase } from './appConfig'
 
 export interface LatestArtifact {
     type: string
@@ -20,17 +21,16 @@ export type UpdateCheckResult =
 
 // 平台判定与 WebView userAgent 一致：安卓 webview 的 UA 含 "Android"
 const clientType = /android/i.test(navigator.userAgent) ? 'apk' : 'exe'
-const apiBase = import.meta.env.VITE_ApiUrlBase ?? ''
 
 export async function checkForUpdate(): Promise<UpdateCheckResult> {
     let artifact: LatestArtifact
     try {
-        const res = await fetch(`${apiBase}/api/clientApp/latest?type=${clientType}`)
+        const res = await fetch(`${apiUrlBase}/api/clientApp/latest?type=${clientType}`)
         if (!res.ok)
             return { state: 'error', message: `服务器响应异常（HTTP ${res.status}）` }
         artifact = await res.json()
     } catch {
-        return { state: 'error', message: `无法连接 ${apiBase || '(未配置后端地址)'}` }
+        return { state: 'error', message: `无法连接 ${apiUrlBase}` }
     }
     const gitInfo = await getGitInfo()
     if (!gitInfo)
@@ -41,7 +41,7 @@ export async function checkForUpdate(): Promise<UpdateCheckResult> {
     return { state: 'update-available', artifact }
 }
 
-// 下载页（ClientDownload.vue 路由）地址；apiBase 在生产指向线上站点，dev 指向本地 WebApi（其 wwwroot 即站点产物）
+// 下载页（ClientDownload.vue 路由）地址；apiUrlBase 在生产指向线上站点，dev 指向本地 WebApi（其 wwwroot 即站点产物）
 export function clientDownloadPageUrl(): string {
-    return `${apiBase}/#/client-download`
+    return `${apiUrlBase}/#/client-download`
 }

@@ -50,7 +50,7 @@ core 不直接持有以下能力，全部由宿主提供。下列"web 实现"均
 
 ### 三、运行配置与构建期环境（宿主）
 
-- **运行配置**：core 不读 `import.meta.env`，所需配置由宿主在启动早期调用 `configureCore(config: CoreConfig)`（`app/coreConfig.ts`）注入，core 内经 `getCoreConfig()` 读取：`apiUrlBase`（代理转换/云端SVG分享链接）、`guideResetPassword`/`guideFindHelp`/`guideExtra`（指引文案）、`logMainCvsRendering`（渲染耗时日志）、`adsTextLess`/`adsTextMore`（导出图片水印文案）。未注入的项按 undefined/false 处理。web：`src/main.ts` 顶层以 `import.meta.env.VITE_*` 注入
+- **运行配置**：core 不读 `import.meta.env`，所需配置由宿主在启动早期调用 `configureCore(config: CoreConfig)`（`app/coreConfig.ts`）注入，core 内经 `getCoreConfig()` 读取：`apiUrlBase`（代理转换/云端SVG分享链接）、`guideResetPassword`/`guideFindHelp`/`guideExtra`（指引文案）、`logMainCvsRendering`（渲染耗时日志）、`adsTextLess`/`adsTextMore`（导出图片水印文案）。未注入的项按 undefined/false 处理。web：`src/main.ts` 启动时先拉取后端 `/api/config`（来源 `server/site.yaml` + `appsettings.json`）并注入（web 与后端同源，`apiUrlBase` 留空走相对路径）；tauri：`src/main.ts` 同样拉取 `/api/config`，并注入 `apiUrlBase`（由 `tauri/vite.config.ts` 注入），拉取失败时其余项留空
 - **全局样式**：core 自带 `src/styles/global.css`（base 元素样式 + `.sqrBtn` / `.withShadow` / `.statusDisplay` 等全局 class + `configSection` / `options` / `arrangableList` / `bangPanel` 四份 partial），**宿主必须全局引入一次**，否则 core 组件会静默变形。web：`src/styles/styles.css` 顶部 `@import '@maarc/core/styles/global.css'`（经包 `exports` 通配解析，由宿主 vite 编译）
 - **第三方组件全局 CSS**：core 组件使用 `@aurouscia/au-color-picker` 但不引入其样式表，由宿主加载。web：`main.ts:6` `import '@aurouscia/au-color-picker/style.css'`
 - **静态资源打包**：core 内以模块形式 import `@maarc/core/assets/ui/*.svg`，需宿主打包器支持静态资源 import（vite 默认支持）。
@@ -59,6 +59,6 @@ core 不直接持有以下能力，全部由宿主提供。下列"web 实现"均
 
 - **localStorage**：persist 插件的持久化存储，以及 `app/localConfig/editorLocalConfig.ts` 的 legacy 配置迁移直接读写 localStorage。宿主须运行在具备 localStorage 的环境（浏览器 / tauri webview 均可）。
 - **core 会直接发网络请求**：`utils/urlUtils/checkUrl.ts:3`（`fetch` HEAD 探测 URL 可用性）、`models/save/dataSourceOps.ts:19`（`fetch` 拉取数据源）——core 并非零出站请求，宿主环境须允许这些请求发出（未来计划随注入模式 provider 化，见 `web/docs/decoupling/decoupling.md` 第 19 步）。
-- **同源假设**：`utils/urlUtils/proxyUrl.ts:15`、`models/stores/iconStore.ts:40,174`、`components/sidebars/configs/CloudSvgConfig.vue:38` 用 `window.location.origin` 拼接 API/图标 URL，隐式要求后端与静态资源同源于页面；不同源时必须正确配置 `VITE_ApiUrlBase`。
+- **同源假设**：`utils/urlUtils/proxyUrl.ts:15`、`models/stores/iconStore.ts:40,174`、`components/sidebars/configs/CloudSvgConfig.vue:38` 用 `window.location.origin` 拼接 API/图标 URL，隐式要求后端与静态资源同源于页面；web 假定同源部署，tauri 必须通过 `configureCore({ apiUrlBase })` 指向实际后端。
 - **硬编码静态路径**：`models/save/upgrade/textTagIcons.ts:9-10` 的默认文本标签图标引用 `/icons/a/airport.svg`、`/icons/a/train.svg`，依赖宿主 `public/icons/` 目录提供。web：`web/public/icons/`。
 - **构建信息 `/gitInfo.json`**：`components/sidebars/configs/EtcConfig.vue` 底部显示分支/提交/构建时间（`utils/gitInfo/gitInfoGet.ts` 懒加载 fetch，失败则该行隐藏）。宿主应在 dev/build 前把 `gitInfo.json` 生成到自身 `public/` 下。web：`scripts/build.ts` 内调用 `src/utils/gitInfo/gitInfoGen.ts`；tauri：`scripts/gen-git-info.mjs`（已挂进 `dev`/`build` 脚本前置）。

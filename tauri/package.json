@@ -28,11 +28,11 @@
   },
   "dependencies": {
     "@aurouscia/au-color-picker": "^2.2.0",
+    "@maarc/core": "workspace:*",
     "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-dialog": "^2.9.0",
     "@tauri-apps/plugin-fs": "^2.8.0",
     "@tauri-apps/plugin-opener": "^2.7.3",
-    "@maarc/core": "workspace:*",
     "fflate": "^0.8.4",
     "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",

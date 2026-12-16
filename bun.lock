@@ -50,6 +50,7 @@
         "fflate": "^0.8.4",
         "lz-string": "^1.5.0",
         "nodemailer": "^10.6.7",
+        "schemastery": "^3.18.0",
       },
       "devDependencies": {
         "@types/bun": "^1.4.5",
@@ -63,7 +64,9 @@
       "version": "0.0.0",
       "dependencies": {
         "@aurouscia/au-color-picker": "^2.2.0",
+        "@elysiajs/eden": "^1.4.9",
         "@maarc/core": "workspace:*",
+        "@maarc/server": "workspace:*",
         "@tauri-apps/api": "^2.13.0",
         "@tauri-apps/plugin-dialog": "^2.9.0",
         "@tauri-apps/plugin-fs": "^2.8.0",

@@ -12,10 +12,13 @@
 ### 连接本地后端
 
 1. 先启动 `@maarc/server`（在 `@maarc/server` 目录运行 `bun run src/index.ts`，默认端口 5250）
-2. 在 `env` 目录中新建`.env.development.local`，填写如下内容：
+2. 开发代理目标默认是线上后端，启动前端时用 `DEV_PROXY_TARGET` 环境变量覆盖：
 
-    ```env
-    VITE_DevProxyTarget = "http://localhost:5250"
+    ```powershell
+    $env:DEV_PROXY_TARGET = "http://localhost:5250"; bun run dev
+    ```
+    ```sh
+    DEV_PROXY_TARGET=http://localhost:5250 bun run dev
     ```
 
 ### 注意

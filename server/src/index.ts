@@ -114,7 +114,8 @@ const app = new Elysia()
       if (!origin) return false
       const url = new URL(request.url)
       const pathLower = url.pathname.toLowerCase()
-      if (pathLower.startsWith('/api/clientapp/')) return true
+      // 公开配置与客户端下载接口允许任意来源（tauri webview 等非站点源需要）
+      if (pathLower.startsWith('/api/clientapp/') || pathLower === '/api/config') return true
       return allowedOrigins.includes(origin.replace(/\/$/, ''))
     },
     credentials: true,
@@ -233,6 +234,7 @@ const app = new Elysia()
   })
 
 export type App = typeof app
+export type { PublicSiteConfig } from './siteConfig'
 
 if (import.meta.main) {
   const port = Number(process.env.PORT ?? process.env.ASPNETCORE_HTTP_PORTS ?? 5250)

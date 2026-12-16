@@ -24,8 +24,6 @@ const emit = defineEmits<{
 
 const api = useApiStore()
 const { showPop } = useUniqueComponentsStore()
-const urlBase = import.meta.env.VITE_ApiUrlBase ?? ''
-
 const editSidebar = ref<InstanceType<typeof SideBar>>()
 const editingFile = ref<UserFileDto>()
 const editingName = ref('')
@@ -87,7 +85,7 @@ function deleteFile() {
                     <span class="svg-icon">SVG</span>
                 </div>
                 <img v-else
-                  :src="urlBase + (file.urlThumb || '')" 
+                  :src="file.urlThumb || ''"
                   :alt="file.displayName" 
                   class="preview-image" 
                   loading="lazy"

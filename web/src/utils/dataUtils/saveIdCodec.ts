@@ -1,7 +1,9 @@
+import { getSiteConfig } from '@/app/siteConfig'
+
 /**
  * 编辑器路由存档 id 编解码（仅展示混淆，不是安全措施，知道算法即可反解）。
  *
- * 支持两种编码模式（env VITE_SaveIdCodeLength 配置，取值 4 或 10，默认 10）：
+ * 支持两种编码模式（站点配置 saveId.codeLength 决定，取值 4 或 10，默认 4）：
  * - 10 位：code = base36((A + id × K) mod 36^10)，定长 10 位
  * - 4 位：code = 'a' + base36((A4 + id × K4) mod 36^4)，编码空间约 167 万，
  *   开头固定小写字母 a，整体定长 5 位
@@ -32,20 +34,18 @@ const OFFSET_4 = 234567n // A4，落在编码空间中后段
 const MULTIPLIER_INVERSE_4 = 1026509n // Ki4 = K4 在模 36^4 下的逆元
 const PREFIX_4 = 'a'
 
-/** 编码长度模式（env VITE_SaveIdCodeLength，仅 4 或 10 有效，默认 10） */
-const codeLength = import.meta.env.VITE_SaveIdCodeLength === '4' ? 4 : 10
-export const ENCODED_SAVE_ID_LENGTH = codeLength === 4 ? 5 : 10
-
 const legacyNumericPattern = /^\d{1,9}$/
 const encodedPattern4 = /^a[0-9a-z]{4}$/i
 const encodedPattern10 = /^[0-9A-Z]{10}$/i
 
-/** 使用新版编码URL的最低存档id（env 配置，未配置时默认为1即全部编码） */
-const encodeMinId = Number(import.meta.env.VITE_SaveIdEncodeMinId) || 1
+/** 编码长度模式（站点配置 saveId.codeLength，仅 4 或 10 有效） */
+function getCodeLength(): 4 | 10 {
+    return getSiteConfig().saveIdCodeLength === 4 ? 4 : 10
+}
 
 /** 该存档id是否应使用新版编码URL（低于阈值时维持旧数字URL） */
 export function shouldEncodeSaveId(id: number): boolean {
-    return id >= encodeMinId
+    return id >= getSiteConfig().saveIdEncodeMinId
 }
 
 function encodeWith(id: number, modulus: bigint, multiplier: bigint, offset: bigint, length: number): string {
@@ -65,7 +65,7 @@ function decodeWith(param: string, modulus: bigint, inverse: bigint, offset: big
 export function encodeSaveId(id: number): string {
     if (!Number.isInteger(id) || id < 1 || id > MAX_SAVE_ID)
         throw new Error(`无法编码的存档id: ${id}`)
-    if (codeLength === 4 && id < Number(MODULUS_4))
+    if (getCodeLength() === 4 && id < Number(MODULUS_4))
         return PREFIX_4 + encodeWith(id, MODULUS_4, MULTIPLIER_4, OFFSET_4, 4)
     return encodeWith(id, MODULUS_10, MULTIPLIER_10, OFFSET_10, 10)
 }

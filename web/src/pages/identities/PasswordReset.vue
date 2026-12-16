@@ -4,11 +4,12 @@ import { useUniqueComponentsStore } from '@maarc/core/app/globalStores/uniqueCom
 import Notice from '@maarc/core/components/common/Notice.vue';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useIdentitiesRoutesJump } from './routes/routesJump';
+import { getSiteConfig } from '@/app/siteConfig';
 
 const api = useApiStore()
 const { showPop } = useUniqueComponentsStore()
 const { loginRouteJump } = useIdentitiesRoutesJump()
-const contact = import.meta.env.VITE_GuideResetPassword || "请联系管理员"
+const contact = getSiteConfig().guideResetPassword || "请联系管理员"
 
 const email = ref<string>("");
 const answer = ref<string>("");

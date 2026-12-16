@@ -8,6 +8,7 @@ import { useIdentitiesRoutesJump } from './routes/routesJump';
 import { canRegister } from './models/utils';
 import Notice from '@maarc/core/components/common/Notice.vue';
 import Turnstile from '@/components/common/Turnstile.vue';
+import { getSiteConfig } from '@/app/siteConfig';
 
 const userName = ref<string>("");
 const password = ref<string>("");
@@ -15,7 +16,7 @@ const passwordRepeat = ref<string>("");
 const turnstileToken = ref<string>();
 const { loginRouteJump, passwordResetRoute } = useIdentitiesRoutesJump()
 
-const turnstileConfigured = !! import.meta.env.VITE_TurnstileSiteKey
+const turnstileConfigured = !! getSiteConfig().turnstileSiteKey
 const turnstileHidden = ref<boolean>(false)
 function handleTurnstileVerify(token:string){
     turnstileToken.value = token;

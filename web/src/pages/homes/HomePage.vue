@@ -16,12 +16,14 @@ import { useSaveListLocalConfigStore } from '@/app/localConfig/saveListLocalConf
 import { convertToProxyUrlIfNeeded } from '@maarc/core/utils/urlUtils/proxyUrl.ts';
 import Combinations from '../components/Combinations.vue';
 import { clientDownloadName, forkMaarcName } from '../etc/routes/routesNames.ts';
+import { getSiteConfig } from '@/app/siteConfig';
 
 const { setEnteredFrom } = useEnteredCanvasFromStore()
 const userInfoStore = useUserInfoStore()
 const { simpleCoopRulesDisplay } = storeToRefs(useSaveListLocalConfigStore())
-const isFork = import.meta.env.VITE_IsFork == "true"
-const welcome = import.meta.env.VITE_Welcome
+const site = getSiteConfig()
+const isFork = site.isFork
+const welcome = site.welcome
 const guideExtraExpanded = ref(false)
 
 onMounted(()=>{

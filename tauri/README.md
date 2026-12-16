@@ -20,7 +20,7 @@ bun run --filter @maarc/tauri android:build           # debug APK（universal，
 bun run --filter @maarc/tauri android:build:release   # release APK（按 ABI 分包；需先配签名）
 ```
 
-注意：tauri webview 下页面源是 `tauri://localhost`，API/数据源等出站请求依赖 `.env.development` 注入的 `VITE_ApiUrlBase`（默认 `http://localhost:5250`，对应 WebApi 的 "http" profile）与 `src-tauri/tauri.conf.json` 中的 CSP `connect-src *` 放行。
+注意：tauri webview 下页面源是 `tauri://localhost`，API/数据源等出站请求依赖 `tauri/vite.config.ts` 注入的后端地址（`__API_URL_BASE__`，见 `src/appConfig.ts`；开发默认 `http://localhost:5250`，生产默认 `https://aarc.jowei19.com`，可用环境变量 `MAARC_API_URL` 覆盖）与 `src-tauri/tauri.conf.json` 中的 CSP `connect-src *` 放行。
 
 ## 构建信息生成
 

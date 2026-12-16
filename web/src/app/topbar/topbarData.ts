@@ -7,9 +7,10 @@ import { userFileList, userFileMarket } from "@/pages/files/routes/routesNames";
 import { useUserListLocalConfigStore } from "../localConfig/userListLocalConfig";
 import { clientDownloadName, deriveMetroShuttleName, deriveRailchessName, deriveWikiName, donorsName, forkMaarcName, sponsorWxName } from "@/pages/etc/routes/routesNames";
 
-const isFork = import.meta.env.VITE_IsFork == "true"
+import { getSiteConfig } from "@/app/siteConfig";
 
 export async function getTopbarData(): Promise<TopbarModel> {
+    const isFork = getSiteConfig().isFork
     const common = useCommonLocalConfigStore()
     const userList = useUserListLocalConfigStore()
     const items: TopbarModelItem[] = [

@@ -41,11 +41,7 @@ export const useSignalrStore = defineStore('signalr', () => {
     let connectionEpoch = 0
 
     function getHubUrl(): string {
-        const baseUrl = import.meta.env.VITE_ApiUrlBase as string | undefined
-        if (!baseUrl) {
-            return '/chat'
-        }
-        return `${baseUrl.replace(/\/$/, '')}/chat`
+        return '/chat'
     }
 
     async function ensureConnected(): Promise<HubConnection> {

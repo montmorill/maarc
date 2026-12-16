@@ -7,8 +7,8 @@
 ## 路由与 isFork 分流
 
 - 路由注册位置：`web/src/pages/homes/routes/routesInit.ts`，当前 `path: "/"` 指向 `HomePage`（name 为 `homePage`，见 `routesNames.ts`）。
-- isFork 的读取方式沿用现有先例：`import.meta.env.VITE_IsFork == "true"`（参考 `HomePage.vue` 与 `web/src/app/topbar/topbarData.ts` 中的用法）。
-- 注意取值现状：基础 `web/env/.env` 中 `VITE_IsFork = "true"`（默认视为 fork），官方站由 `.env.local` / `.env.demo-au` 覆盖为 `"false"`。因此分流逻辑为：isFork 为否（非 fork，即官方站）→ `HomePageOfficial`；否则 → 旧版 `HomePage`。
+- isFork 改为读取运行时站点配置 `getSiteConfig().isFork`（`web/src/app/siteConfig.ts`，来源 `server/site.yaml` 经 `/api/config` 下发；参考 `HomePage.vue` 与 `web/src/app/topbar/topbarData.ts` 中的用法）。
+- 注意取值现状：`server/site.yaml` 默认 `isFork: true`（默认视为 fork），官方站由 `server/siteLocal.yaml` 覆盖为 `false`（示例见 `server/site.official.example.yaml`）。因此分流逻辑为：isFork 为否（非 fork，即官方站）→ `HomePageOfficial`；否则 → 旧版 `HomePage`。
 - 实现方式：在 `routesInit.ts` 中根据上述常量选择 `/` 的 component，两个页面组件均保留，旧版首页代码不做任何改动。
 
 ## 技术惯例（必须遵守）
@@ -137,7 +137,7 @@
 # 验收要点
 
 1. `bun run --filter @maarc/web type-check` 与 `bun run --filter @maarc/core type-check` 均通过（新增 Carousel 组件在 @maarc/core，改动后两边都要查）。
-2. 官方站环境（`VITE_IsFork = "false"`）访问 `/` 显示新首页；fork 环境（`"true"`）访问 `/` 仍显示旧首页且行为完全不变。
+2. 官方站环境（`isFork: false`）访问 `/` 显示新首页；fork 环境（`isFork: true`）访问 `/` 仍显示旧首页且行为完全不变。
 3. 走马灯：首屏自动 1→4（间隔 2s）并停在 4；中途任何拖拽/点击立即打断；移动端可触摸滑动。
 4. 转正提示：游客/正式用户两种状态文案与旧版条件一致；两者折叠状态刷新后保持。
 5. 最近更新：内容超过 50vh 时折叠态正确截断、渐变遮罩与"查看全部▼"可见，展开后完整显示且可收起；内容不足 50vh 时不出现遮罩与按钮；刷新页面后回到折叠态（不持久化）。

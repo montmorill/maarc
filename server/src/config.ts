@@ -27,6 +27,7 @@ export interface AppConfig {
     SmtpAccounts?: SmtpAccount[]
   }
   Turnstile?: {
+    SiteKey?: string
     Secret?: string
     VerifyUrl?: string
   }
@@ -41,7 +42,6 @@ export interface AppConfig {
     Permanent?: boolean
     Port?: number
   }
-  F3Sso?: any
   Collab?: Partial<CollabOptions>
   Cors?: {
     Origins?: string[]
@@ -90,7 +90,7 @@ export function parseJsonc(text: string): any {
   return JSON.parse(out)
 }
 
-function deepMerge(base: any, override: any): any {
+export function deepMerge(base: any, override: any): any {
   if (override === undefined) return base
   if (base === null || override === null) return override
   if (typeof base !== 'object' || typeof override !== 'object') return override

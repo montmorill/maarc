@@ -9,6 +9,7 @@ import { generateToken } from '../lib/jwt'
 import { encryptPassword } from '../lib/md5'
 import { getInt, getStr } from '../lib/query'
 import { nowText } from '../lib/time'
+import { getPublicSiteConfig, type PublicSiteConfig } from '../siteConfig'
 import { saveBackupFileService } from '../services/files'
 import { collabRoomManager } from '../services/collab'
 import { newestSavesCache } from '../services/cache'
@@ -59,6 +60,9 @@ function userInfoDto(ctx: RequestCtx): HttpUserInfo {
 }
 
 export const systemRoutes = new Elysia()
+  // ---------------- 站点配置 ----------------
+  .get('/api/config', (): PublicSiteConfig => getPublicSiteConfig())
+
   // ---------------- AuthController ----------------
   .post('/api/auth/login', ({ request, body, query }): LoginResponse => {
     const ctx = getRequestCtx(request)

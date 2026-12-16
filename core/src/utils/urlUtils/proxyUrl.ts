@@ -19,7 +19,7 @@ export function convertToProxyUrlIfNeeded(url: string, type:'icon'|'json') {
         return url
     }
     const encoded = encodeURIComponent(url)
-    const baseUrl = getCoreConfig().apiUrlBase
+    const baseUrl = getCoreConfig().apiUrlBase ?? ''
     return `${baseUrl}/proxy/${type}/${encoded}`
 }
 
