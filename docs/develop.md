@@ -113,7 +113,7 @@ bun run --filter @maarc/web build-here         # 输出到 web/dist/
 
 | 路径 | 内容 |
 | --- | --- |
-| `data/SqliteFiles/aarc.db` | SQLite 数据库，表在首次启动时自动创建 / 补齐 |
+| `data/database/maarc.db` | SQLite 数据库，表在首次启动时自动创建 / 补齐 |
 | `data/Backups/<saveId>/` | 存档历史备份 JSON |
 | `data/Miniatures/<saveId>/` | 存档缩略图 PNG |
 | `data/Svgs/` | 存档 SVG 文件 |
