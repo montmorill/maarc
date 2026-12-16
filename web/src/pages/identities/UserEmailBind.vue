@@ -20,7 +20,7 @@ const code = ref<string>("");
 const countdown = ref<number>(0);
 let timer: ReturnType<typeof setInterval> | null = null;
 
-const storageKey = 'aarc-emailCodeCountdown';
+const storageKey = 'maarc-emailCodeCountdown';
 
 const emailValid = computed<boolean>(() => email.value.includes('@'));
 

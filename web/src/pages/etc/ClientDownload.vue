@@ -3,7 +3,6 @@ import { computed, onMounted, ref } from 'vue'
 import copy from 'copy-to-clipboard'
 import { useUniqueComponentsStore } from '@maarc/core/app/globalStores/uniqueComponents'
 import { useBrowserInfoStore } from '@maarc/core/app/globalStores/browserInfo'
-import SolutionsCompare from '../components/SolutionsCompare.vue'
 import { createEdenClient } from '@/app/com/edenClient'
 
 interface ClientArtifact {
@@ -190,10 +189,6 @@ onMounted(()=>window.setTimeout(()=>{show.value = true}, 10))
                     </li>
                 </ul>
             </details>
-        </section>
-        <section class="section">
-            <h2 class="section-title">方案对比</h2>
-            <SolutionsCompare></SolutionsCompare>
         </section>
     </div>
 </template>

@@ -1,1 +1,1 @@
-export const localConfigKeyPrefix = 'aarc-localConfig'
+export const localConfigKeyPrefix = 'maarc-localConfig'

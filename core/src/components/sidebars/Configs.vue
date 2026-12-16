@@ -6,7 +6,6 @@ import TextTagConfig from './configs/TextTagConfig.vue';
 import LineGroupConfig from './configs/LineGroupConfig.vue';
 import LineStylesConfig from './configs/LineStylesConfig.vue';
 import EditorConfig from './configs/EditorConfig.vue';
-import FaqAsConfig from './configs/FaqAsConfig.vue';
 import TextTagIconConfig from './configs/TextTagIconConfig.vue';
 import PinyinConvertConfig from './configs/PinyinConvertConfig.vue';
 import SaveConfigReuse from './configs/SaveConfigReuse.vue';
@@ -61,7 +60,6 @@ defineExpose({
 
 <SaveConfigReuse></SaveConfigReuse>
 
-<FaqAsConfig></FaqAsConfig>
 
 <FreeSegmentConfig></FreeSegmentConfig>
 

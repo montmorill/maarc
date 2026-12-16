@@ -55,8 +55,7 @@ onMounted(()=>{
     </div>
     <h3>源码</h3>
     <div class="sources">
-        https://github.com/Aurouscia/aarc<br/>
-        https://gitee.com/au114514/aarc
+        https://github.com/montmorill/maarc
     </div>
     <h3>开源许可证</h3>
     <pre v-if="licenseText" class="license">{{ licenseText }}</pre>

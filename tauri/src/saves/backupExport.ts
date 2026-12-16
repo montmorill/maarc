@@ -1,5 +1,5 @@
 // 存档备份导出：把全部存档打包为 maarc-app-backup-<日期>.zip
-// （zip 内为 index.json 清单 + 每个存档一个 <存档名>.aarc.json，与 web 端单存档导出命名一致）
+// （zip 内为 index.json 清单 + 每个存档一个 <存档名>.maarc.json，与 web 端单存档导出命名一致）
 // - 安卓：写入公共下载目录 Download/MAARC/ 后调起系统"分享"面板，把 zip 发到其他应用
 //   （分享要求 content:// URI，应用私有目录的文件无法直接分享，故走公共目录副本）
 // - 桌面（Win/Mac）：弹目录选择对话框，zip 写入所选目录（对话框选中路径自动获得 fs 运行时 scope）
@@ -22,9 +22,9 @@ function backupZipStem(): string {
     return `maarc-app-backup-${timeStr('date')}`
 }
 
-// zip entry 名与 web 端单存档导出一致：<存档名>.aarc.json，文件系统非法字符经清洗替换
+// zip entry 名与 web 端单存档导出一致：<存档名>.maarc.json，文件系统非法字符经清洗替换
 function entryFileName(name: string, id: string): string {
-    return `${safeFileNamePart(name, id)}.aarc.json`
+    return `${safeFileNamePart(name, id)}.maarc.json`
 }
 
 async function buildBackupZip(): Promise<Uint8Array> {

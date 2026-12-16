@@ -205,7 +205,7 @@ async function downloadJson() {
         return
     const json = await api.save.loadData(editingSave.value.id, false)
     if (json) {
-        fileDownload(json, `${editingSave.value.name}.aarc.json`)
+        fileDownload(json, `${editingSave.value.name}.maarc.json`)
         showPop('已开始下载', 'success')
     }
 }

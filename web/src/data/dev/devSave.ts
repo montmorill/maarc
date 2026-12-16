@@ -440,13 +440,13 @@ export const devSave:Save = {
             id: 1000000,
             width: 50,
             name: '测试-机场',
-            url: 'http://wiki.jowei19.com/fcloud.svg'
+            url: 'http://example.com/fcloud.svg'
         },
         {
             id: 1000001,
             width: 50,
             name: '测试-火车站',
-            url: 'http://aarc.jowei19.com/icons/a/train.svg'
+            url: 'http://example.com/icons/a/train.svg'
         }
     ],
     patterns:[

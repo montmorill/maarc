@@ -20,7 +20,7 @@ const newPasswordRepeat = ref<string>("");
 const countdown = ref<number>(0);
 let timer: ReturnType<typeof setInterval> | null = null;
 
-const storageKey = 'aarc-pwdResetCodeCountdown';
+const storageKey = 'maarc-pwdResetCodeCountdown';
 
 const emailValid = computed<boolean>(() => email.value.includes('@'));
 

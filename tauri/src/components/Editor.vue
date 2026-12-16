@@ -15,7 +15,7 @@ import { setCurrentSaveIdRaw } from '@maarc/core/models/save/currentSaveId';
 import { saveStorage, newSaveId, SaveIndexEntry } from '../saves/saveStorage';
 
 // 无路由：当前存档 id 持久化在 localStorage，重启/切换（reload）后恢复
-const currentIdStorageKey = 'aarc-tauri-current-save'
+const currentIdStorageKey = 'maarc-tauri-current-save'
 const currentSaveId = ref('')
 const currentSaveName = ref('')
 

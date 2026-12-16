@@ -13,8 +13,7 @@ import {
 import type { AllFuncsReturnTypeOptional } from '@/utils/type/AllFuncsReturnTypeOptional'
 import { createEdenClient } from './edenClient'
 
-const jwtTokenStorageKeyLegacy = 'aarcAuthToken'
-const jwtTokenStorageKey = 'aarc-authToken'
+const jwtTokenStorageKey = 'maarc-authToken'
 const timeoutMs = 16 * 1000
 export const apiCancelableMs = 4 * 1000
 export const apiWaitKeyPrefix = 'api-'
@@ -39,13 +38,6 @@ function cleanBody<T extends Record<string, any>>(obj: T): Partial<T> {
 }
 
 export const useApiStore = defineStore('api', () => {
-  //旧版兼容性
-  const legacyKeyedValue = localStorage.getItem(jwtTokenStorageKeyLegacy)
-  if (legacyKeyedValue) {
-    localStorage.setItem(jwtTokenStorageKey, legacyKeyedValue)
-  }
-  localStorage.removeItem(jwtTokenStorageKeyLegacy)
-
   //初始化时，从localStorage中读取token
   const jwtToken = ref<string | null | undefined>(localStorage.getItem(jwtTokenStorageKey))
   const clearJwtToken = () => {

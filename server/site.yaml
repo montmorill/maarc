@@ -5,15 +5,12 @@
 # 本地覆盖：在同目录创建 site.local.yaml（已 git 忽略），只写需要覆盖的字段即可。
 # 数据库、JWT、Turnstile 密钥、注册权限等服务端配置仍在 appsettings.json。
 
-# 私服模式：隐藏官方首页内容和宣传
-isFork: true
-
 # 首页欢迎语
 welcome: ""
 # 首页推荐搜索："*" 使用内置城市列表，或用逗号分隔自定义词
 hotSearch: ""
 # 轨交棋实例地址，留空则不显示"转换为轨交棋"入口
-railChess: "https://railchess.jowei19.com"
+railChess: ""
 
 guide:
   # 忘记密码/重置密码处提示文案
@@ -25,14 +22,9 @@ guide:
 
 ads:
   # 导出图片水印文案（少）
-  textLess: "http://aarc.jowei19.com"
+  textLess: ""
   # 导出图片水印文案（多）
-  textMore: "http://aarc.jowei19.com 开源免费的线路图编辑器"
-
-footer:
-  # 页脚链接（HTML）
-  linkLeft: "<a href='https://gitee.com'>友情链接(左)</a>"
-  linkRight: "<a href='https://gitee.com'>友情链接(右)</a>"
+  textMore: ""
 
 login:
   # 是否显示账号密码登录/注册控件

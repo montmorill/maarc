@@ -38,17 +38,17 @@ bun install
 
 站点内容与运行时开关统一写在 `server/site.yaml`（由 schemastery schema 校验），后端启动时读取并通过 `GET /api/config` 下发给 web 前端与 tauri 客户端，**修改后无需重新构建前端**（重启后端生效）：
 
-- 首页：`isFork`、`welcome`、`hotSearch`、`railChess`
-- 页脚与文案：`footer.linkLeft/linkRight`、`guide.*`、`ads.*`
+- 首页：`welcome`、`hotSearch`、`railChess`
+- 文案与水印：`guide.*`、`ads.*`
 - 登录/注册：`login.showAccountPassword`；注册开关与最低用户类型沿用 `server/appsettings.json` 的 `Register` 节点，Turnstile SiteKey 放在 `Turnstile.SiteKey`
 - 存档 URL 编码：`saveId.encodeMinId`、`saveId.codeLength`
 - 调试：`logMainCvsRendering`（主画布渲染耗时日志）
 
-本地覆盖请创建 `server/site.local.yaml`（已 git 忽略，与 `site.yaml` 深度合并），只需写要覆盖的字段。官方站示例见 `server/site.official.example.yaml`。
+本地覆盖请创建 `server/site.local.yaml`（已 git 忽略，与 `site.yaml` 深度合并），只需写要覆盖的字段。
 
 ### 前端构建期环境变量
 
-- **开发代理目标**写在 `web/vite.config.ts`（默认 `https://aarc.jowei19.com`），无需 env 文件；连接本地后端时用环境变量 `DEV_PROXY_TARGET` 覆盖：
+- **开发代理目标**写在 `web/vite.config.ts`（默认 `http://localhost:5250`），无需 env 文件；连接本地后端时用环境变量 `DEV_PROXY_TARGET` 覆盖：
 
   ```sh
   # bash / sh
@@ -60,7 +60,7 @@ bun install
   ```
 
 - web 前端假定与后端**同源部署**，不再有 `VITE_ApiUrlBase` 等环境变量。
-- tauri 的后端地址在 `tauri/vite.config.ts` 中配置（开发默认 `http://localhost:5250`，生产默认 `https://aarc.jowei19.com`），通过 Vite `define` 注入为 `__API_URL_BASE__`（见 `tauri/src/appConfig.ts`）；自建站打包时可用环境变量 `MAARC_API_URL` 覆盖（安卓 release 必须为 https）。
+- tauri 的后端地址在 `tauri/vite.config.ts` 中配置（开发默认 `http://localhost:5250`，生产构建必须通过环境变量 `MAARC_API_URL` 指定），通过 Vite `define` 注入为 `__API_URL_BASE__`（见 `tauri/src/appConfig.ts`；安卓 release 必须为 https）。
 
 ## 开发调试
 

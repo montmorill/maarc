@@ -8,7 +8,7 @@ const __dirname = import.meta.dirname
 
 // 开发代理目标：默认指向线上后端，连接本地后端时可用环境变量 DEV_PROXY_TARGET 覆盖
 // 例如 PowerShell: $env:DEV_PROXY_TARGET = "http://localhost:5250"; bun run dev:web
-const devProxyTarget = process.env.DEV_PROXY_TARGET || 'https://aarc.jowei19.com'
+const devProxyTarget = process.env.DEV_PROXY_TARGET || 'http://localhost:5250'
 
 // https://vitejs.dev/config/
 export default defineConfig(() => {

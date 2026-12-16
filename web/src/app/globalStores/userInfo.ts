@@ -60,15 +60,11 @@ export const useUserInfoStore = defineStore('userInfo', ()=>{
         localStorage.setItem(localStorageKey, JSON.stringify(stored));
     }
 
-    //TODO：过段时间删除下面这行和旧key
-    localStorage.removeItem(localStorageKeyLegacy);
-
     return { userInfo, isAdmin, isLogined, isLoginedTourist, getIdentityInfo, clearCache }
 })
 
 
-const localStorageKeyLegacy = "aarcUserInfo";
-const localStorageKey = "aarc-userInfo";
+const localStorageKey = "maarc-userInfo";
 const logPrefix = "[身份信息]"
 const log = (msg:string, ...data:any[])=>console.log(`${logPrefix}${msg}`, ...data)
 const defaultValue:HttpUserInfo = {

@@ -2,9 +2,8 @@ import { Router } from "vue-router";
 import MySaves from "../MySaves.vue";
 import SaveWarns from "../SaveWarns.vue";
 import { addToRouter } from "@/app/router/addToRouter";
-import { mySavesName, saveDiffsName, saveToolsName, searchSaveName, saveFoldersName, saveWarnsName, userFavoritesName, recycleBinName } from "./routesNames";
+import { mySavesName, saveDiffsName, searchSaveName, saveFoldersName, saveWarnsName, userFavoritesName, recycleBinName } from "./routesNames";
 import SearchSave from "../SearchSave.vue";
-import SaveTools from "../SaveTools.vue";
 import SaveDiffs from "../SaveDiffs.vue";
 import SaveFolders from "../SaveFolders.vue";
 import UserFavorites from "../UserFavorites.vue";
@@ -30,11 +29,6 @@ const routes = [
         path:"/Saves/Search",
         component:SearchSave,
         name:searchSaveName
-    },
-    {
-        path:"/Saves/Tools",
-        component:SaveTools,
-        name:saveToolsName
     },
     {
         path:"/Saves/SaveDiffs",

@@ -45,15 +45,15 @@ describe('convertToProxyUrlIfNeeded', () => {
 
 describe('restoreUrlFromProxyIfNeeded', () => {
     it('应将相对代理 URL 还原为原始 URL', () => {
-        const content = '<image href="/proxy/icon/http%3A%2F%2Faarc.jowei19.com%2Ficons%2Fa%2Ftrain.svg" />'
+        const content = '<image href="/proxy/icon/http%3A%2F%2Fexample.com%2Ficons%2Fa%2Ftrain.svg" />'
         const result = restoreUrlFromProxyIfNeeded(content, 'icon')
-        expect(result).toBe('<image href="http://aarc.jowei19.com/icons/a/train.svg" />')
+        expect(result).toBe('<image href="http://example.com/icons/a/train.svg" />')
     })
 
     it('应将绝对代理 URL 还原为原始 URL', () => {
-        const content = '<image href="http://localhost:5250/proxy/icon/http%3A%2F%2Faarc.jowei19.com%2Ficons%2Fa%2Ftrain.svg" />'
+        const content = '<image href="http://localhost:5250/proxy/icon/http%3A%2F%2Fexample.com%2Ficons%2Fa%2Ftrain.svg" />'
         const result = restoreUrlFromProxyIfNeeded(content, 'icon')
-        expect(result).toBe('<image href="http://aarc.jowei19.com/icons/a/train.svg" />')
+        expect(result).toBe('<image href="http://example.com/icons/a/train.svg" />')
     })
 
     it('应支持 json 类型代理 URL', () => {

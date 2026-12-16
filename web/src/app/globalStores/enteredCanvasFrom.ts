@@ -52,7 +52,7 @@ export const useEnteredCanvasFromStore = defineStore(storeId,()=>{
     }
 }, {
     persist:{
-        key:`aarc-${storeId}`,
+        key: `maarc-${storeId}`,
         pick: ['route', 'commentPromptChecked']
     }
 })

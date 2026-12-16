@@ -1,17 +1,10 @@
-import { mySavesName, saveToolsName, searchSaveName, saveFoldersName, saveWarnsName, userFavoritesName, recycleBinName } from "@/pages/saves/routes/routesNames";
+import { mySavesName, searchSaveName, saveFoldersName, saveWarnsName, userFavoritesName, recycleBinName } from "@/pages/saves/routes/routesNames";
 import { TopbarModel, TopbarModelItem } from "./topbarModel";
 import { aboutName, loginName, userCreditName, userHistoriesName, userListName } from "@/pages/identities/routes/routesNames";
-import { faq } from "@/pages/homes/routes/routesNames";
-import { useCommonLocalConfigStore } from "@/app/localConfig/commonLocalConfig";
 import { userFileList, userFileMarket } from "@/pages/files/routes/routesNames";
 import { useUserListLocalConfigStore } from "../localConfig/userListLocalConfig";
-import { clientDownloadName, deriveMetroShuttleName, deriveRailchessName, deriveWikiName, donorsName, forkMaarcName, sponsorWxName } from "@/pages/etc/routes/routesNames";
-
-import { getSiteConfig } from "@/app/siteConfig";
 
 export async function getTopbarData(): Promise<TopbarModel> {
-    const isFork = getSiteConfig().isFork
-    const common = useCommonLocalConfigStore()
     const userList = useUserListLocalConfigStore()
     const items: TopbarModelItem[] = [
         {
@@ -59,43 +52,7 @@ export async function getTopbarData(): Promise<TopbarModel> {
                     link: { name: userFileMarket }
                 }
             ]
-        }
-    ]
-
-    if(!isFork){
-        items.push(
-        {
-            title: "衍生",
-            children: [
-                {
-                    title: 'MAARC 私服',
-                    link: { name:forkMaarcName }
-                },
-                {
-                    title: 'MAARC 本地版',
-                    link: { name:clientDownloadName }
-                },
-                {
-                    title: 'FCloud3 系统',
-                    link: { name:deriveWikiName }
-                },
-                {
-                    title: '多人在线轨交棋',
-                    link: { name:deriveRailchessName }
-                },
-                {
-                    title: 'MetroShuttle',
-                    link: { name:deriveMetroShuttleName }
-                },
-                {
-                    title: "更多工具",
-                    link: { name: saveToolsName }
-                }
-            ]
-        })
-    }
-
-    items.push(
+        },
         {
             title: "用户",
             children: [
@@ -137,39 +94,13 @@ export async function getTopbarData(): Promise<TopbarModel> {
                     link: { name: aboutName }
                 }
             ]
-        })
+        },
+        {
+            title: "登录",
+            link: { name: loginName }
+        }
+    ]
 
-    // 按设置决定是否加入"疑问"
-    const showFaqOnTopbar = common.showFaqOnTopbar
-    if (showFaqOnTopbar) {
-        items.push({
-            title: "疑问",
-            link: { name: faq }
-        })
-    }
-
-    if(!isFork){
-        items.push({
-            title: "资助",
-            children: [
-                {
-                    title: "资助入口",
-                    link: { name: sponsorWxName }
-                },
-                {
-                    title: "特别鸣谢",
-                    link: { name: donorsName }
-                }
-            ]
-        })
-    }
-    
-    // 登录必排在最后
-    items.push({
-        title: "登录",
-        link: { name: loginName }
-    })
-    
     const model:TopbarModel = {
         items: items
     }

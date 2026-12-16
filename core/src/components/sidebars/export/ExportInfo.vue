@@ -143,10 +143,7 @@ async function copyText(txt: string) {
             <tbody>
                 <tr>
                     <td>
-                        用于ficCloud系统
-                        <div class="smallNote">
-                            http://wiki.jowei19.com
-                        </div>
+                        用于 FCloud3 系统
                     </td>
                     <td>
                         <input v-model="wikiMode" type="checkbox">

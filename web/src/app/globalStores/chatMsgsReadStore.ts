@@ -58,7 +58,7 @@ export const useChatMsgsReadStore = defineStore(storeId, () => {
     }
 }, {
     persist: {
-        key: `aarc-${storeId}`,
+        key: `maarc-${storeId}`,
         pick: ['records']
     }
 })

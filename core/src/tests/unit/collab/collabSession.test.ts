@@ -722,7 +722,7 @@ describe('collabSessionStore 协作会话编排', () => {
         mock.handlers.onOp(mkOp(2, ptAdd(802)))
         await waitFor(() => session.currentSeq() === 2)
         session.notifySaved()
-        expect(ls.get('aarc-collab-saved-seq:1')).toBe('2')
+        expect(ls.get('maarc-collab-saved-seq:1')).toBe('2')
         // 一个已 ack 但广播还没回来的本人 op（ack 的是 seq 5，中间隔着他人 op，
         // pendingOwnSeqs={5}，水位不推进）
         mock.submitImpl = async () => 5
@@ -741,7 +741,7 @@ describe('collabSessionStore 协作会话编排', () => {
         await waitFor(() => session.state === 'synced')
 
         expect(session.currentSeq()).toBe(0)              // 水位已重置为新房水位
-        expect(ls.get('aarc-collab-saved-seq:1')).toBe('0')  // 标记重写为新房基线
+        expect(ls.get('maarc-collab-saved-seq:1')).toBe('0')  // 标记重写为新房基线
         expect(mock.syncOpsCalls).toEqual([])             // 不做增量补齐（旧 seq 已无意义）
         // 本地状态原样保留（含重启前已应用的远程 op）
         expect(useSaveStore().save!.points.map(p => p.id)).toEqual(expect.arrayContaining([801, 802]))
@@ -764,7 +764,7 @@ describe('collabSessionStore 协作会话编排', () => {
     }
 
     it('join：独房刷新重进 + 保存点标记（未保存过=0）→ 从队列恢复全部编辑，不请求快照', async () => {
-        stubLocalStorage({ 'aarc-collab-saved-seq:1': '0' })  // 开房时写入的标记，刷新后仍在
+        stubLocalStorage({ 'maarc-collab-saved-seq:1': '0' })  // 开房时写入的标记，刷新后仍在
         useSaveStore().save = createSave()  // DB 加载底（=房间基线，未保存过）
         mock.joinImpl = async () => ({
             latestSeq: 2, idPrefix: 5, ownerUserId: 1,
@@ -789,7 +789,7 @@ describe('collabSessionStore 协作会话编排', () => {
     })
 
     it('join：独房刷新重进 + 保存点标记 m → 只补保存点之后的 op（已落库的不重复应用）', async () => {
-        stubLocalStorage({ 'aarc-collab-saved-seq:1': '2' })  // 保存发生在水位 2
+        stubLocalStorage({ 'maarc-collab-saved-seq:1': '2' })  // 保存发生在水位 2
         const save = createSave()
         save.points = [{ id: 801, pos: [0, 0], dir: 0, sta: 0 }] as Save['points']  // DB 已含 op1 的效果
         useSaveStore().save = save
@@ -834,7 +834,7 @@ describe('collabSessionStore 协作会话编排', () => {
     })
 
     it('join：独房刷新重进但保存点之后的 op 被修剪（Gap）→ 保守续用 DB 状态', async () => {
-        stubLocalStorage({ 'aarc-collab-saved-seq:1': '2' })
+        stubLocalStorage({ 'maarc-collab-saved-seq:1': '2' })
         useSaveStore().save = createSave()
         mock.joinImpl = async () => ({
             latestSeq: 9, idPrefix: 5, ownerUserId: 1,

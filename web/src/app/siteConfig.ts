@@ -10,17 +10,14 @@ const publicEden = createEdenClient()
  * 后端不可用（如纯前端调试）时退回默认值，默认值与 server/site.yaml 保持一致。
  */
 export const defaultSiteConfig: PublicSiteConfig = {
-    isFork: true,
     welcome: '',
     hotSearch: '',
-    railChess: 'https://railchess.jowei19.com',
+    railChess: '',
     guideResetPassword: '请联系管理员重置',
     guideFindHelp: '',
     guideExtra: '',
-    adsTextLess: 'http://aarc.jowei19.com',
-    adsTextMore: 'http://aarc.jowei19.com 开源免费的线路图编辑器',
-    footerLinkLeft: "<a href='https://gitee.com'>友情链接(左)</a>",
-    footerLinkRight: "<a href='https://gitee.com'>友情链接(右)</a>",
+    adsTextLess: '',
+    adsTextMore: '',
     showAccountPasswordLogin: true,
     registerEnabled: true,
     registerRequireUserType: 0,

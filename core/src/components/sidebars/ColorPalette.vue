@@ -166,9 +166,6 @@ const emit = defineEmits<{
                 <button v-if="searchFilter" class="lite" @click="searchFilter=''">
                     清空搜索
                 </button>
-                <a v-else href="http://wiki.jowei19.com/#/w/yan-se-ku-geng-xin-ri-zhi" target="_blank">
-                    更新日志
-                </a>
             </div>
         </div>
     </div>

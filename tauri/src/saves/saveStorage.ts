@@ -1,6 +1,5 @@
 // 存档存储适配层（设计见 docs/fs-save-manager.md §3.1/§3.2）
 // 对外只暴露统一接口：tauri 环境读写 $APPLOCALDATA/saves/，浏览器 dev 降级为 localStorage 多存档。
-// 首次使用时自动迁移旧的单存档键 aarc-tauri-save-local。
 import { isTauri } from '@tauri-apps/api/core'
 import { BaseDirectory } from '@tauri-apps/api/path'
 import { exists, mkdir, readTextFile, remove, writeTextFile } from '@tauri-apps/plugin-fs'
@@ -105,8 +104,6 @@ function idxSetSaveGroup(idx: SaveIndex, saveId: string, groupId?: string): void
     s.groupId = groupId || undefined
 }
 
-const legacyStorageKey = 'aarc-tauri-save-local'
-
 // ---------- tauri fs 实现 ----------
 
 const savesDir = 'saves'
@@ -209,8 +206,8 @@ const tauriFsSaveStorage: SaveStorage = {
 
 // ---------- 浏览器 localStorage 实现 ----------
 
-const lsIndexKey = 'aarc-tauri-saves-index'
-const lsSaveKey = (id: string) => `aarc-tauri-save-${id}`
+const lsIndexKey = 'maarc-tauri-saves-index'
+const lsSaveKey = (id: string) => `maarc-tauri-save-${id}`
 
 function lsReadIndex(): SaveIndex {
     try {
@@ -294,70 +291,8 @@ const browserSaveStorage: SaveStorage = {
     }
 }
 
-// ---------- 公共入口：选实现 + 旧键迁移（只迁移一次） ----------
+// ---------- 公共入口：选实现 ----------
 
 const impl: SaveStorage = isTauri() ? tauriFsSaveStorage : browserSaveStorage
 
-let migrated: Promise<void> | undefined
-function ensureMigrated(): Promise<void> {
-    migrated ??= (async () => {
-        // 旧版单存档（tauri webview 的 localStorage 与浏览器同源同键），导入为"本地存档"
-        const legacy = localStorage.getItem(legacyStorageKey)
-        if (legacy === null)
-            return
-        try {
-            await impl.store(newSaveId(), '本地存档', JSON.parse(legacy))
-        } catch {
-            console.warn('[存档] 旧本地存档损坏，放弃迁移')
-        }
-        localStorage.removeItem(legacyStorageKey)
-    })()
-    return migrated
-}
-
-export const saveStorage: SaveStorage = {
-    async list() {
-        await ensureMigrated()
-        return impl.list()
-    },
-    async load(id) {
-        await ensureMigrated()
-        return impl.load(id)
-    },
-    async store(id, name, data) {
-        await ensureMigrated()
-        return impl.store(id, name, data)
-    },
-    async rename(id, name) {
-        await ensureMigrated()
-        return impl.rename(id, name)
-    },
-    async remove(id) {
-        await ensureMigrated()
-        return impl.remove(id)
-    },
-    async listGroups() {
-        await ensureMigrated()
-        return impl.listGroups()
-    },
-    async createGroup(name) {
-        await ensureMigrated()
-        return impl.createGroup(name)
-    },
-    async renameGroup(id, name) {
-        await ensureMigrated()
-        return impl.renameGroup(id, name)
-    },
-    async removeGroup(id) {
-        await ensureMigrated()
-        return impl.removeGroup(id)
-    },
-    async moveGroup(id, delta) {
-        await ensureMigrated()
-        return impl.moveGroup(id, delta)
-    },
-    async setSaveGroup(saveId, groupId) {
-        await ensureMigrated()
-        return impl.setSaveGroup(saveId, groupId)
-    }
-}
+export const saveStorage: SaveStorage = impl

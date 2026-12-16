@@ -5,7 +5,6 @@ import OverwriteConfirmPrompt from './components/common/userFile/OverwriteConfir
 import { useUniqueComponentsStore } from '@maarc/core/app/globalStores/uniqueComponents';
 import { storeToRefs } from 'pinia';
 import TopbarParent from './components/common/topbar/TopbarParent.vue';
-import Footer from './components/common/Footer.vue';
 import { onMounted, useTemplateRef } from 'vue';
 import { useApiStore } from './app/com/apiStore';
 import { UserFileType } from '@/app/com/apiTypes';
@@ -58,7 +57,6 @@ onMounted(()=>{
 <div class="mainOuter">
     <div class="main">
         <RouterView></RouterView>
-        <Footer v-if="topbarShow"></Footer>
     </div>
 </div>
 <Pop ref="pop"></Pop>

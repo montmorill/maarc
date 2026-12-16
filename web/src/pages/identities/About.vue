@@ -53,8 +53,7 @@ onBeforeMount(async () => {
             本项目的所有本地和云端功能都不会以任何方式收取费用
         </div>
         <div class="getSource">
-            <a href="https://gitee.com/au114514/aarc" target="_blank">Gitee(本体)</a>&nbsp;
-            <a href="https://github.com/Aurouscia/aarc" target="_blank">Github(自动同步镜像)</a>
+            <a href="https://github.com/montmorill/maarc" target="_blank">GitHub (montmorill/maarc)</a>
         </div>
         <div class="thankList">
             <div>源码贡献者：
@@ -81,7 +80,6 @@ onBeforeMount(async () => {
                 <a href="https://www.typescriptlang.org" target="_blank">TypeScript</a>、
                 <a href="https://sass-lang.com/" target="_blank">Sass</a>
             </div>
-            <div>域名和服务器提供者：Au的父亲(武汉被看见科技有限公司)</div>
             <div>首批活跃用户：滨蜀、四氨合铜离子、Xueshen234、南京精灵的灵芝、哦、NonstopExpress、Hikorta等</div>
         </div>
         <div class="copyright">

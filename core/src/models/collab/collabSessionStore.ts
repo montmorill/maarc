@@ -83,7 +83,7 @@ const cloneSaveData = rfdc()
 // 整页刷新/崩溃不触发清理，标记跨刷新存活；正常离房/关房（cleanupLocal）清除。
 // 客户端凭它在"仅自己一人的房间重进"时从保存点补齐队列（恢复未保存编辑，
 // 又避免把已落库的效果重复应用）；标记缺失（他端保存过等）时保守跳过历史 op。
-const savedSeqMarkerKey = (sid: number) => `aarc-collab-saved-seq:${sid}`
+const savedSeqMarkerKey = (sid: number) => `maarc-collab-saved-seq:${sid}`
 
 function readSavedSeqMarker(sid: number): number | null {
     try {
