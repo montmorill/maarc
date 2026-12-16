@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "bun run --filter @maarc/web build",
+    "dev": "bun run --parallel --filter @maarc/server --filter @maarc/web dev",
     "dev:web": "bun run --filter @maarc/web dev",
     "dev:tauri": "bun run --filter @maarc/tauri dev",
     "dev:server": "bun run --filter @maarc/server dev",
