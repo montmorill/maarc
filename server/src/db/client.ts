@@ -5,18 +5,6 @@ import { drizzle } from 'drizzle-orm/bun-sqlite'
 import * as schema from './schema'
 import { getConfig } from '../config'
 
-function parseSqliteDataSource(connStr: string): string {
-  const parts = connStr.split(';').map(s => s.trim()).filter(Boolean)
-  for (const part of parts) {
-    const idx = part.indexOf('=')
-    if (idx < 0) continue
-    const k = part.slice(0, idx).trim()
-    const v = part.slice(idx + 1).trim()
-    if (k.toLowerCase() === 'data source') return v
-  }
-  throw new Error('sqlite连接字符串中未能找到<Data Source=xxx>')
-}
-
 const createTableSql = `
 CREATE TABLE IF NOT EXISTS "Users" (
   "Id" INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -158,11 +146,8 @@ CREATE INDEX IF NOT EXISTS "IX_SaveDiffs_SaveId_UserId" ON "SaveDiffs" ("SaveId"
 let instance: ReturnType<typeof createDb> | undefined
 
 function createDb() {
-  const cfg = getConfig()
-  if ((cfg.Db?.Type ?? '').toLowerCase() !== 'sqlite') {
-    throw new Error(`数据库类型配置异常，应为:sqlite（当前: ${cfg.Db?.Type}）`)
-  }
-  const file = parseSqliteDataSource(cfg.Db.ConnStr)
+  const file = getConfig().Database?.Path ?? ''
+  if (!file) throw new Error('未找到配置项 server.database.path')
   const abs = path.isAbsolute(file) ? file : path.resolve(process.cwd(), file)
   fs.mkdirSync(path.dirname(abs), { recursive: true })
   const sqlite = new Database(abs)

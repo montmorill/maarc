@@ -7,7 +7,7 @@ export interface CoreConfig {
     /** API 基础 URL（代理转换、云端SVG分享链接用）；部分场景缺省时回退 window.location.origin */
     apiUrlBase?: string
     /** 主画布渲染耗时日志开关 */
-    logMainCvsRendering?: boolean
+    logRenderTime?: boolean
 }
 
 let coreConfig: CoreConfig = {}

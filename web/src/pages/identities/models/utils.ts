@@ -16,12 +16,12 @@ export function userTypeReadable(t?:UserType){
  * @param userType 当前用户Type
  */
 export function canRegister(userId?:number, userType?:UserType):boolean{
-    const { registerEnabled, registerRequireUserType } = getSiteConfig()
-    if(!registerEnabled)
+    const { registrationEnabled, registrationRequireUserType } = getSiteConfig()
+    if(!registrationEnabled)
         return false
-    if(registerRequireUserType <= UserType.Tourist)
+    if(registrationRequireUserType <= UserType.Tourist)
         return true
     if(!userId)
         return false
-    return (userType ?? 0) >= registerRequireUserType
+    return (userType ?? 0) >= registrationRequireUserType
 }

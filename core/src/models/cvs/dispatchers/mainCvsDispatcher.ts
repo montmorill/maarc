@@ -88,7 +88,7 @@ export const useMainCvsDispatcher = defineStore('mainCvsDispatcher', ()=>{
         }
     }
     const isRendering = ref(false)
-    const logRendering = getCoreConfig().logMainCvsRendering === true
+    const logRendering = getCoreConfig().logRenderTime === true
     const { tic, toc } = useTimeSpanClock(logRendering)
     const visitorMode = ref(false)
     function renderMainCvs(options:MainCvsRenderingOptions){

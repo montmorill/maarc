@@ -3,7 +3,7 @@ import { getSiteConfig } from '@/app/siteConfig'
 /**
  * 编辑器路由存档 id 编解码（仅展示混淆，不是安全措施，知道算法即可反解）。
  *
- * 支持两种编码模式（站点配置 saveId.codeLength 决定，取值 4 或 10，默认 4）：
+ * 支持两种编码模式（站点配置 site.save-id.code-length 决定，取值 4 或 10，默认 4）：
  * - 10 位：code = base36((A + id × K) mod 36^10)，定长 10 位
  * - 4 位：code = 'a' + base36((A4 + id × K4) mod 36^4)，编码空间约 167 万，
  *   开头固定小写字母 a，整体定长 5 位
@@ -38,14 +38,14 @@ const legacyNumericPattern = /^\d{1,9}$/
 const encodedPattern4 = /^a[0-9a-z]{4}$/i
 const encodedPattern10 = /^[0-9A-Z]{10}$/i
 
-/** 编码长度模式（站点配置 saveId.codeLength，仅 4 或 10 有效） */
+/** 编码长度模式（站点配置 site.save-id.code-length，仅 4 或 10 有效） */
 function getCodeLength(): 4 | 10 {
     return getSiteConfig().saveIdCodeLength === 4 ? 4 : 10
 }
 
 /** 该存档id是否应使用新版编码URL（低于阈值时维持旧数字URL） */
 export function shouldEncodeSaveId(id: number): boolean {
-    return id >= getSiteConfig().saveIdEncodeMinId
+    return id >= getSiteConfig().encodeSaveIdFrom
 }
 
 function encodeWith(id: number, modulus: bigint, multiplier: bigint, offset: bigint, length: number): string {

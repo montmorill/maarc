@@ -11,8 +11,8 @@ function sign(data: string, secret: string): string {
 
 export function generateToken(userId: number, expireHrs = 24): string {
   const cfg = getConfig()
-  const domain = cfg.Jwt?.Domain ?? (() => { throw new Error('未找到配置项Jwt:Domain') })()
-  const secret = cfg.Jwt?.SecretKey ?? (() => { throw new Error('未找到配置项Jwt:SecretKey') })()
+  const issuer = cfg.Jwt?.Issuer ?? (() => { throw new Error('未找到配置项 server.jwt.issuer') })()
+  const secret = cfg.Jwt?.SecretKey ?? (() => { throw new Error('未找到配置项 server.jwt.secret-key') })()
   expireHrs = Math.min(8760, Math.max(3, expireHrs))
   const now = Math.floor(Date.now() / 1000)
   const header = { alg: 'HS256', typ: 'JWT' }
@@ -20,8 +20,8 @@ export function generateToken(userId: number, expireHrs = 24): string {
     nbf: now,
     exp: now + expireHrs * 3600,
     nameid: String(userId),
-    iss: domain,
-    aud: domain,
+    iss: issuer,
+    aud: issuer,
   }
   const head = b64url(JSON.stringify(header))
   const body = b64url(JSON.stringify(payload))
@@ -40,9 +40,9 @@ export function verifyToken(token: string | null | undefined): TokenInfo | null 
   const parts = token.split('.')
   if (parts.length !== 3) return null
   const cfg = getConfig()
-  const domain = cfg.Jwt?.Domain
+  const issuer = cfg.Jwt?.Issuer
   const secret = cfg.Jwt?.SecretKey
-  if (!domain || !secret) return null
+  if (!issuer || !secret) return null
   const [head, body, sig] = parts
   const expected = sign(`${head}.${body}`, secret)
   try {
@@ -58,7 +58,7 @@ export function verifyToken(token: string | null | undefined): TokenInfo | null 
   } catch {
     return null
   }
-  if (payload.iss !== domain || payload.aud !== domain) return null
+  if (payload.iss !== issuer || payload.aud !== issuer) return null
   const now = Math.floor(Date.now() / 1000)
   if (typeof payload.nbf === 'number' && payload.nbf > now + 30) return null
   if (typeof payload.exp !== 'number' || payload.exp < now - 30) return null

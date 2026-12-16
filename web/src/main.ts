@@ -17,7 +17,7 @@ async function bootstrap() {
 
     // 把站点配置注入 core（core 不直接读 import.meta.env）；web 与后端同源，apiUrlBase 留空使用相对路径
     configureCore({
-        logMainCvsRendering: site.logMainCvsRendering
+        logRenderTime: site.logRenderTime
     })
 
     const pinia = createPinia().use(piniaPluginPersistedstate)

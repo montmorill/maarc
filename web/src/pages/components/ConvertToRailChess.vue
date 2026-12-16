@@ -11,7 +11,7 @@ const props = defineProps<{
 }>()
 const api = useApiStore()
 const { showPop } = useUniqueComponentsStore()
-const rcInstance = getSiteConfig().railChess
+const rcInstance = getSiteConfig().railChessUrl
 
 /** 上传存档数据到railChess实例，接口格式参考railChess项目 */
 async function uploadToRailChess(){

@@ -19,7 +19,7 @@ import M3Switch from '@maarc/core/components/ui/M3Switch.vue';
 import { getSiteConfig } from '@/app/siteConfig';
 
 const site = getSiteConfig()
-const showAccountPasswordLogin = site.showAccountPasswordLogin
+const showAccountPasswordLogin = site.passwordLoginEnabled
 
 const props = defineProps<{
     backAfterSuccess?:string

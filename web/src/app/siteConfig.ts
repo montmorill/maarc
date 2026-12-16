@@ -10,14 +10,14 @@ const publicEden = createEdenClient()
  * 后端不可用（如纯前端调试）时退回默认值，默认值与 server/config.yaml 的 site 段保持一致。
  */
 export const defaultSiteConfig: PublicSiteConfig = {
-    railChess: '',
-    showAccountPasswordLogin: true,
-    registerEnabled: true,
-    registerRequireUserType: 0,
+    railChessUrl: '',
+    passwordLoginEnabled: true,
+    registrationEnabled: true,
+    registrationRequireUserType: 0,
     turnstileSiteKey: '',
-    saveIdEncodeMinId: 999999999,
+    encodeSaveIdFrom: 999999999,
     saveIdCodeLength: 4,
-    logMainCvsRendering: false,
+    logRenderTime: false,
 }
 
 let current: PublicSiteConfig = { ...defaultSiteConfig }

@@ -123,22 +123,8 @@ const app = new Elysia()
     methods: '*',
     allowedHeaders: '*',
   }))
-  // HTTPS 重定向（可选配置）
-  .onRequest(({ request, set }) => {
-    const cfgNow = getConfig()
+  .onRequest(({ request }) => {
     const url = new URL(request.url)
-    if (cfgNow.HttpsRedirection?.Enabled) {
-      const proto = request.headers.get('x-forwarded-proto')
-      if (url.protocol === 'http:' && proto !== 'https') {
-        const port = cfgNow.HttpsRedirection.Port ?? 443
-        const hostname = url.hostname
-        const target = `https://${hostname}${port === 443 ? '' : ':' + port}${url.pathname}${url.search}`
-        const status = cfgNow.HttpsRedirection.Permanent ? 308 : 307
-        set.status = status
-        set.headers['location'] = target
-        return new Response(null, { status, headers: { location: target } })
-      }
-    }
     const pathLower = url.pathname.toLowerCase()
     if (!pathLower.startsWith('/dev/currentrequestcount')) {
       incrementRequestCount()

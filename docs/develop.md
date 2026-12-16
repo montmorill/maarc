@@ -24,7 +24,7 @@ bun install
 - `server/config.yaml`：默认配置（`server:` 为后端服务配置，`site:` 为站点运行时公开配置）
 - `server/config.local.yaml`：可选的本地覆盖配置（已 git 忽略，与默认配置深度合并）
 
-本地开发通常无需改动数据库配置；务必不要将生产环境的 `MasterKey`、`Jwt.SecretKey` 提交到仓库。
+本地开发通常无需改动数据库配置；务必不要将生产环境的 `server.master-key`、`server.jwt.secret-key` 提交到仓库。
 
 | 环境变量 | 说明 | 默认值 |
 | --- | --- | --- |
@@ -38,10 +38,10 @@ bun install
 
 站点内容与运行时开关统一写在 `server/config.yaml` 的 `site:` 段（由 schemastery schema 校验），后端启动时读取并通过 `GET /maarc/config` 下发给 web 前端与 tauri 客户端，**修改后无需重新构建前端**（重启后端生效）：
 
-- 首页：`railChess`（轨交棋实例地址，留空则不显示导出入口）
-- 登录/注册：`login.showAccountPassword`；注册开关与最低用户类型沿用 `server/config.yaml` 的 `server.Register` 节点，Turnstile SiteKey 放在 `server.Turnstile.SiteKey`
-- 存档 URL 编码：`saveId.encodeMinId`、`saveId.codeLength`
-- 调试：`logMainCvsRendering`（主画布渲染耗时日志）
+- 首页/登录：`site.rail-chess-url`（轨交棋实例地址，留空则不显示导出入口）、`site.password-login-enabled`
+- 注册开关与最低用户类型：`server.registration.enabled`、`server.registration.require-user-type`；Turnstile SiteKey：`server.turnstile.site-key`
+- 存档 URL 编码：`site.save-id.encode-from`、`site.save-id.code-length`
+- 调试：`site.log-render-time`（主画布渲染耗时日志）
 
 本地覆盖请创建 `server/config.local.yaml`（已 git 忽略，与 `config.yaml` 深度合并），只需写要覆盖的字段（例如只写 `site:` 或 `server:` 下的部分字段）。
 

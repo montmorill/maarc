@@ -12,15 +12,12 @@ export interface SmtpAccount {
 }
 
 export interface AppConfig {
-  Db: {
-    Type: string
-    ConnStr: string
-    CompatibilityLevel?: number
+  Database: {
+    Path: string
   }
   MasterKey?: string
   Jwt: {
-    Name?: string
-    Domain: string
+    Issuer: string
     SecretKey: string
   }
   Email?: {
@@ -31,22 +28,14 @@ export interface AppConfig {
     Secret?: string
     VerifyUrl?: string
   }
-  Serilog?: any
-  AutoMapper?: any
   Register?: {
     Enabled?: boolean
     RequireUserType?: number
-  }
-  HttpsRedirection?: {
-    Enabled?: boolean
-    Permanent?: boolean
-    Port?: number
   }
   Collab?: Partial<CollabOptions>
   Cors?: {
     Origins?: string[]
   }
-  [key: string]: any
 }
 
 export function deepMerge(base: any, override: any): any {
@@ -82,13 +71,50 @@ export function getConfigRoot(): any {
   return cachedRootConfig
 }
 
+/** 将 config.yaml 的 server 段（kebab-case）转换为后端内部使用的配置结构 */
+function normalizeServerConfig(raw: any): AppConfig {
+  const s = raw && typeof raw === 'object' ? raw : {}
+  const smtpAccounts = s.email?.['smtp-accounts']
+  return {
+    Database: {
+      Path: s.database?.path ?? '',
+    },
+    MasterKey: s['master-key'],
+    Jwt: {
+      Issuer: s.jwt?.issuer ?? '',
+      SecretKey: s.jwt?.['secret-key'] ?? '',
+    },
+    Email: {
+      SmtpAccounts: Array.isArray(smtpAccounts)
+        ? smtpAccounts.map((a: any) => ({
+          Server: a?.host ?? '',
+          Port: Number(a?.port ?? 0),
+          Account: a?.username ?? '',
+          Password: a?.password ?? '',
+          SenderName: a?.['from-name'] ?? '',
+          SenderAddress: a?.['from-address'] ?? '',
+        }))
+        : [],
+    },
+    Turnstile: {
+      SiteKey: s.turnstile?.['site-key'],
+      Secret: s.turnstile?.secret,
+      VerifyUrl: s.turnstile?.['verify-url'],
+    },
+    Register: {
+      Enabled: s.registration?.enabled,
+      RequireUserType: s.registration?.['require-user-type'],
+    },
+    Collab: s.collab,
+    Cors: s.cors ? { Origins: s.cors.origins } : undefined,
+  }
+}
+
 let cachedConfig: AppConfig | undefined
 /** 后端服务配置（config.yaml 的 server 段） */
 export function getConfig(): AppConfig {
   if (cachedConfig) return cachedConfig
-  const root = getConfigRoot()
-  const server = root?.server
-  cachedConfig = (server && typeof server === 'object' ? server : {}) as AppConfig
+  cachedConfig = normalizeServerConfig(getConfigRoot()?.server)
   return cachedConfig
 }
 

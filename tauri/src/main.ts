@@ -13,7 +13,7 @@ import { apiUrlBase } from './appConfig'
 import { eden } from './edenClient'
 
 interface CoreSiteConfig {
-    logMainCvsRendering?: boolean
+    logRenderTime?: boolean
 }
 
 // 站点配置由后端运行时下发；离线或请求失败时保持与旧版一致的空配置
@@ -39,7 +39,7 @@ async function bootstrap() {
     // 把宿主环境变量与站点配置注入 core（core 不直接读 import.meta.env）
     configureCore({
         apiUrlBase,
-        logMainCvsRendering: site.logMainCvsRendering === true
+        logRenderTime: site.logRenderTime === true
     })
 
     // tauri 内 webview 的浏览器下载不可靠：注入原生"另存为"+写盘实现
