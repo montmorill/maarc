@@ -1,6 +1,5 @@
 node_modules/
 .vscode/
-server/Data/
-server/wwwroot/
-server/appsettingsLocal.json
-server/siteLocal.yaml
+data/
+dist/
+*.local.*

@@ -22,7 +22,7 @@ bun install
 ### 后端
 
 - `server/appsettings.json`：默认配置
-- `server/appsettingsLocal.json`：可选的本地覆盖配置（已 git 忽略，与默认配置深度合并）
+- `server/appsettings.local.json`：可选的本地覆盖配置（已 git 忽略，与默认配置深度合并）
 
 本地开发通常无需改动数据库配置；务必不要将生产环境的 `MasterKey`、`Jwt.SecretKey` 提交到仓库。
 
@@ -30,9 +30,9 @@ bun install
 | --- | --- | --- |
 | `PORT` | 服务监听端口 | `5250` |
 | `HOST` | 服务监听地址 | `0.0.0.0` |
-| `MAARC_CONTENT_ROOT` | 配置与 `Data/` 的根目录 | 服务进程工作目录 |
+| `MAARC_CONTENT_ROOT` | 配置与 `data/` 的根目录 | 服务进程工作目录 |
 
-通过根脚本启动时，工作目录为 `server/`，数据默认位于 `server/Data/`。
+通过根脚本启动时，工作目录为 `server/`，数据默认位于 `server/data/`。
 
 ### 站点配置（运行时）
 
@@ -44,7 +44,7 @@ bun install
 - 存档 URL 编码：`saveId.encodeMinId`、`saveId.codeLength`
 - 调试：`logMainCvsRendering`（主画布渲染耗时日志）
 
-本地覆盖请创建 `server/siteLocal.yaml`（已 git 忽略，与 `site.yaml` 深度合并），只需写要覆盖的字段。官方站示例见 `server/site.official.example.yaml`。
+本地覆盖请创建 `server/site.local.yaml`（已 git 忽略，与 `site.yaml` 深度合并），只需写要覆盖的字段。官方站示例见 `server/site.official.example.yaml`。
 
 ### 前端构建期环境变量
 
@@ -78,7 +78,7 @@ bun run dev:web
 
 开发服务器默认运行在 `http://127.0.0.1:5173`，Vite 代理覆盖 `/api`、`/sudo`、`/chat`、`/collab`、`/proxy` 等路径并支持 WebSocket。
 
-开发调试前通常需要先执行一次 `bun run build`，将前端构建到 `server/wwwroot/`。
+开发调试前通常需要先执行一次 `bun run build`，将前端构建到 `server/dist/`。
 
 ### Tauri
 
@@ -103,22 +103,22 @@ bun run --filter @maarc/tauri type-check
 bun run --filter @maarc/core test:run
 
 # 构建
-bun run build                                  # 输出到 server/wwwroot/
+bun run build                                  # 输出到 server/dist/
 bun run --filter @maarc/web build-here         # 输出到 web/dist/
 ```
 
 ## 数据目录
 
-默认位于 `server/Data/`（可用 `MAARC_CONTENT_ROOT` 覆盖），为运行时数据，已被 git 忽略：
+默认位于 `server/data/`（可用 `MAARC_CONTENT_ROOT` 覆盖），为运行时数据，已被 git 忽略：
 
 | 路径 | 内容 |
 | --- | --- |
-| `Data/SqliteFiles/aarc.db` | SQLite 数据库，表在首次启动时自动创建 / 补齐 |
-| `Data/Backups/<saveId>/` | 存档历史备份 JSON |
-| `Data/Miniatures/<saveId>/` | 存档缩略图 PNG |
-| `Data/Svgs/` | 存档 SVG 文件 |
-| `Data/UserFiles/` | 用户上传文件及缩略图 |
-| `Data/ClientApp/` | 桌面客户端产物清单与下载统计 |
+| `data/SqliteFiles/aarc.db` | SQLite 数据库，表在首次启动时自动创建 / 补齐 |
+| `data/Backups/<saveId>/` | 存档历史备份 JSON |
+| `data/Miniatures/<saveId>/` | 存档缩略图 PNG |
+| `data/Svgs/` | 存档 SVG 文件 |
+| `data/UserFiles/` | 用户上传文件及缩略图 |
+| `data/ClientApp/` | 桌面客户端产物清单与下载统计 |
 
 ## 首次运行
 

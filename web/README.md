@@ -29,7 +29,7 @@
 
 编译前端代码
 ```bash
-npm run build # 结果会输出到后端的wwwroot目录下
+npm run build # 结果会输出到后端的 dist 目录下
 # 或
 npm run build-here # 结果会输出到./dist目录下
 ```

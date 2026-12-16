@@ -126,8 +126,8 @@ MAARC/                          # 仓库根（现有后端不动）
    - `MAARC.WebApi/Services/App/OpenApi/NSwagTsGenService.cs:11` 的 `defaultOutputPath`（硬编码的 ts 客户端输出路径）
    - 根 `AGENTS.md`、`README.md`、`web/AGENTS.md`
    - `.dockerignore` 无 maarc 路径引用，无需改动
-   - 注意：`vite.config.ts` 的 `outDir: "../MAARC.WebApi/wwwroot"` **无需改动**——`maarc` → `@maarc/web` 为同级改名，目录深度不变（本文档早先版本对此判断有误）
-5. ✅ 已验证：根目录 `bun install`（lockfile importers 迁移为 `@maarc/web`）、`bun run --filter @maarc/web type-check`、`bun run --filter @maarc/web build`（产物正确输出到 `MAARC.WebApi/wwwroot`）、`dotnet build`、完整 `docker build`。
+   - 注意：`vite.config.ts` 的 `outDir: "../MAARC.WebApi/dist"` **无需改动**——`maarc` → `@maarc/web` 为同级改名，目录深度不变（本文档早先版本对此判断有误）
+5. ✅ 已验证：根目录 `bun install`（lockfile importers 迁移为 `@maarc/web`）、`bun run --filter @maarc/web type-check`、`bun run --filter @maarc/web build`（产物正确输出到 `MAARC.WebApi/dist`）、`dotnet build`、完整 `docker build`。
 
 ### 阶段 2：core 包骨架与文件迁移（已完成，2026-09）
 
@@ -145,7 +145,7 @@ MAARC/                          # 仓库根（现有后端不动）
 
 ### 阶段 4：验证与收尾
 
-14. `bun run type-check`、`bun run test:run`（vitest 配置随测试迁至 core，注意 `proxyUrl.ts:12` 等有 `typeof window === 'undefined'` 的测试守卫）、`bun run build`，产物仍输出到 `MAARC.WebApi/wwwroot`。（2026-09 迁移后已验证：`bun install`、analyze-deps（371 文件、无逃逸）、type-check、test:run（701 通过）、build 全部通过。）
+14. `bun run type-check`、`bun run test:run`（vitest 配置随测试迁至 core，注意 `proxyUrl.ts:12` 等有 `typeof window === 'undefined'` 的测试守卫）、`bun run build`，产物仍输出到 `MAARC.WebApi/dist`。（2026-09 迁移后已验证：`bun install`、analyze-deps（371 文件、无逃逸）、type-check、test:run（701 通过）、build 全部通过。）
 15. 手动回归清单：编辑器打开/保存/离开拦截、缩略图上传、svg 云上传、图标收藏夹（双向回调）、导出图片、Pop/Wait 弹窗、路由返回来源页、demo 模式。
 16. 更新两级 `AGENTS.md`（启动命令、type-check 命令的作用范围）与根 README。
 
@@ -174,7 +174,7 @@ MAARC/                          # 仓库根（现有后端不动）
 5. **persist 插件由宿主注册**：core 内 5 个 store 的持久化依赖它；`editorLocalConfig.ts:28-35` 的 legacy localStorage 迁移也要随宿主环境测试。
 6. ~~**全局 scss 隐式依赖（§4 第 10 步）**：样式缺失不会报错，只会静默变形——迁移后需目检全部 core 组件。~~ ✅ 已解决（2026-09，第 10 步）：core 样式已 self-contained（`core/src/styles/global.scss`），宿主契约简化为"全局引入一次"；迁移正确性由构建产物 CSS 规则集合 diff 为零验证。
 7. ~~**`import.meta.env` 散落 core 闭包 5 个文件**~~ ✅ 已解决（2026-09）：core 新增 `app/coreConfig.ts` 配置注入入口（`configureCore`/`getCoreConfig`），全部改读注入配置，`import.meta` 清零；web 在 `main.ts` 注入。tauri 不再有此项阻碍。
-8. **构建耦合点**：outDir 指向后端 wwwroot、fullReload 监听列表、`scripts/build.ts` 的两个拷贝动作、Dockerfile/gen-ts-client 的路径——workspace 化后全部要跟着改。
+8. **构建耦合点**：outDir 指向后端 dist、fullReload 监听列表、`scripts/build.ts` 的两个拷贝动作、Dockerfile/gen-ts-client 的路径——workspace 化后全部要跟着改。
 9. **vue/pinia 单实例约束**：若未来 core 改为预构建产物（而非源码导出），必须用 `peerDependencies` + vite `dedupe`，否则会出现双 pinia 实例导致 store 错位。源码导出方案下无此问题。
 
 ## 6. 有利条件

@@ -4,7 +4,7 @@ import Schema from 'schemastery'
 import { contentRoot, deepMerge, getConfig } from './config'
 
 /**
- * 站点配置（site.yaml / siteLocal.yaml）。
+ * 站点配置（site.yaml / site.local.yaml）。
  * 这些配置属于运行时站点内容与开关，由后端读取并通过 GET /api/config 下发给前端和客户端；
  * 修改后无需重新构建前端（服务端会缓存，重启服务后生效）。
  */
@@ -93,14 +93,14 @@ function loadYamlFile(name: string): any {
 
 let cachedSiteConfig: SiteConfig | undefined
 
-/** 读取并校验站点配置（site.yaml 为基础，siteLocal.yaml 覆盖） */
+/** 读取并校验站点配置（site.yaml 为基础，site.local.yaml 覆盖） */
 export function getSiteConfig(): SiteConfig {
   if (cachedSiteConfig) return cachedSiteConfig
   try {
-    const raw = deepMerge(loadYamlFile('site.yaml'), loadYamlFile('siteLocal.yaml'))
+    const raw = deepMerge(loadYamlFile('site.yaml'), loadYamlFile('site.local.yaml'))
     cachedSiteConfig = SiteConfigSchema(raw) as SiteConfig
   } catch (e) {
-    throw new Error(`站点配置（site.yaml / siteLocal.yaml）有误：${e instanceof Error ? e.message : String(e)}`)
+    throw new Error(`站点配置（site.yaml / site.local.yaml）有误：${e instanceof Error ? e.message : String(e)}`)
   }
   return cachedSiteConfig
 }

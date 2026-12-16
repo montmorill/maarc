@@ -13,11 +13,11 @@ bun install
 bun run build
 ```
 
-`bun run build` 会将前端产物输出到 `server/wwwroot/`，由后端统一托管。
+`bun run build` 会将前端产物输出到 `server/dist/`，由后端统一托管。
 
 ## 2. 生产配置
 
-不要直接修改并提交 `server/appsettings.json`，建议新建 `server/appsettingsLocal.json` 覆盖生产配置（已被 git 忽略）。至少修改：
+不要直接修改并提交 `server/appsettings.json`，建议新建 `server/appsettings.local.json` 覆盖生产配置（已被 git 忽略）。至少修改：
 
 - `MasterKey`：管理操作主密码
 - `Jwt.SecretKey`：JWT 签名密钥
@@ -38,9 +38,9 @@ bun run start:server
 | --- | --- | --- |
 | `PORT` | 服务监听端口 | `5250` |
 | `HOST` | 服务监听地址 | `0.0.0.0` |
-| `MAARC_CONTENT_ROOT` | 配置与 `Data/` 的根目录 | 服务进程工作目录 |
+| `MAARC_CONTENT_ROOT` | 配置与 `data/` 的根目录 | 服务进程工作目录 |
 
-使用 systemd、pm2 等进程管理器托管，并确保持久化 `server/Data/`（或 `MAARC_CONTENT_ROOT` 指定的目录）。该目录包含 SQLite 数据库、存档备份、缩略图、SVG、用户文件等运行时数据。
+使用 systemd、pm2 等进程管理器托管，并确保持久化 `server/data/`（或 `MAARC_CONTENT_ROOT` 指定的目录）。该目录包含 SQLite 数据库、存档备份、缩略图、SVG、用户文件等运行时数据。
 
 ## 4. Nginx 反向代理
 

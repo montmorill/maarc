@@ -42,7 +42,7 @@ export async function checkForUpdate(): Promise<UpdateCheckResult> {
     return { state: 'update-available', artifact }
 }
 
-// 下载页（ClientDownload.vue 路由）地址；apiUrlBase 在生产指向线上站点，dev 指向本地 WebApi（其 wwwroot 即站点产物）
+// 下载页（ClientDownload.vue 路由）地址；apiUrlBase 在生产指向线上站点，dev 指向本地 WebApi（其 dist 即站点产物）
 export function clientDownloadPageUrl(): string {
     return `${apiUrlBase}/#/client-download`
 }

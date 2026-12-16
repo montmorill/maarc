@@ -114,7 +114,7 @@ let cachedConfig: AppConfig | undefined
 export function getConfig(): AppConfig {
   if (cachedConfig) return cachedConfig
   const base = loadConfigFile('appsettings.json')
-  const local = loadConfigFile('appsettingsLocal.json')
+  const local = loadConfigFile('appsettings.local.json')
   cachedConfig = deepMerge(base, local) as AppConfig
   return cachedConfig
 }

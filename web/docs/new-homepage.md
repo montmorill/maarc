@@ -8,7 +8,7 @@
 
 - 路由注册位置：`web/src/pages/homes/routes/routesInit.ts`，当前 `path: "/"` 指向 `HomePage`（name 为 `homePage`，见 `routesNames.ts`）。
 - isFork 改为读取运行时站点配置 `getSiteConfig().isFork`（`web/src/app/siteConfig.ts`，来源 `server/site.yaml` 经 `/api/config` 下发；参考 `HomePage.vue` 与 `web/src/app/topbar/topbarData.ts` 中的用法）。
-- 注意取值现状：`server/site.yaml` 默认 `isFork: true`（默认视为 fork），官方站由 `server/siteLocal.yaml` 覆盖为 `false`（示例见 `server/site.official.example.yaml`）。因此分流逻辑为：isFork 为否（非 fork，即官方站）→ `HomePageOfficial`；否则 → 旧版 `HomePage`。
+- 注意取值现状：`server/site.yaml` 默认 `isFork: true`（默认视为 fork），官方站由 `server/site.local.yaml` 覆盖为 `false`（示例见 `server/site.official.example.yaml`）。因此分流逻辑为：isFork 为否（非 fork，即官方站）→ `HomePageOfficial`；否则 → 旧版 `HomePage`。
 - 实现方式：在 `routesInit.ts` 中根据上述常量选择 `/` 的 component，两个页面组件均保留，旧版首页代码不做任何改动。
 
 ## 技术惯例（必须遵守）

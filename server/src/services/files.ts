@@ -13,7 +13,7 @@ function ensureDir(dir: string) {
 
 // ---------------- SaveBackupFileService ----------------
 export class SaveBackupFileService {
-  readonly backupFileBaseDir = 'Data/Backups'
+  readonly backupFileBaseDir = 'data/Backups'
   readonly backupFileMaxCountPerId = 8
   readonly backupFileCreateThresholdMins = 20
 
@@ -123,7 +123,7 @@ export class SaveBackupFileService {
 
 // ---------------- SaveMiniatureFileService ----------------
 export class SaveMiniatureFileService {
-  readonly miniFileBaseDir = 'Data/Miniatures'
+  readonly miniFileBaseDir = 'data/Miniatures'
   readonly miniFileAccessPath = '/mini'
   private urlCache = new Map<number, string | null>()
 
@@ -192,7 +192,7 @@ export class SaveMiniatureFileService {
 
 // ---------------- SaveSvgFileService ----------------
 export class SaveSvgFileService {
-  readonly svgFileBaseDir = 'Data/Svgs'
+  readonly svgFileBaseDir = 'data/Svgs'
   readonly svgFileAccessPath = '/save-svg'
   private existCache = new Map<number, boolean>()
 
@@ -225,7 +225,7 @@ export class SaveSvgFileService {
 
 // ---------------- UserFileService ----------------
 export class UserFileService {
-  readonly userFileBaseDir = 'Data/UserFiles'
+  readonly userFileBaseDir = 'data/UserFiles'
   readonly userFileAccessPath = '/userfile'
   readonly userFileThumbAccessPath = '/userfile/thumb'
   readonly userFileThumbNameSuffix = '_tb'
@@ -314,7 +314,7 @@ export class UserFileService {
 
 // ---------------- ClientAppService ----------------
 export class ClientAppService {
-  readonly baseDir = 'Data/ClientApp'
+  readonly baseDir = 'data/ClientApp'
   readonly infoFileName = 'clientArtifacts.json'
   readonly statsFileName = 'clientDownloadStats.json'
 

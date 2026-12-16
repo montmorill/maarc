@@ -2,7 +2,7 @@
 # 后端读取后通过 GET /api/config 在运行时下发给 web 前端与 tauri 客户端，
 # 修改后无需重新构建前端（服务重启后生效）。
 #
-# 本地覆盖：在同目录创建 siteLocal.yaml（已 git 忽略），只写需要覆盖的字段即可。
+# 本地覆盖：在同目录创建 site.local.yaml（已 git 忽略），只写需要覆盖的字段即可。
 # 数据库、JWT、Turnstile 密钥、注册权限等服务端配置仍在 appsettings.json。
 
 # 私服模式：隐藏官方首页内容和宣传

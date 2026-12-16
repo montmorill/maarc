@@ -1,7 +1,7 @@
 # 官方站 aarc.jowei19.com 使用的站点配置示例。
-# 复制为 siteLocal.yaml 后生效（会覆盖 site.yaml 中的同名字段）。
+# 复制为 site.local.yaml 后生效（会覆盖 site.yaml 中的同名字段）。
 # 其中 Turnstile SiteKey、Register 等配置属于 appsettings.json，
-# 需在 appsettingsLocal.json 中同步设置（Turnstile.SiteKey = "0x4AAAAAACDeSCoxUTFvjjQw"）。
+# 需在 appsettings.local.json 中同步设置（Turnstile.SiteKey = "0x4AAAAAACDeSCoxUTFvjjQw"）。
 
 isFork: false
 welcome: ""

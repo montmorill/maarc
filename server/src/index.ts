@@ -195,7 +195,7 @@ const app = new Elysia()
   // 静态文件：缩略图
   .get('/mini/*', ({ request, params }) => {
     const rel = params['*'] ?? ''
-    const base = dataPath('Data', 'Miniatures')
+    const base = dataPath('data', 'Miniatures')
     const target = safeJoin(base, rel)
     if (!target) return new Response('Not Found', { status: 404 })
     return serveFile(request, target)
@@ -203,7 +203,7 @@ const app = new Elysia()
   // 静态文件：存档 SVG
   .get('/save-svg/*', ({ request, params }) => {
     const rel = params['*'] ?? ''
-    const base = dataPath('Data', 'Svgs')
+    const base = dataPath('data', 'Svgs')
     const target = safeJoin(base, rel)
     if (!target) return new Response('Not Found', { status: 404 })
     const resp = serveFile(request, target, {
@@ -217,15 +217,15 @@ const app = new Elysia()
   // 静态文件：用户资源
   .get('/userfile/*', ({ request, params }) => {
     const rel = params['*'] ?? ''
-    const base = dataPath('Data', 'UserFiles')
+    const base = dataPath('data', 'UserFiles')
     const target = safeJoin(base, rel)
     if (!target) return new Response('Not Found', { status: 404 })
     return serveFile(request, target)
   })
-  // 静态文件：前端站点（wwwroot）
+  // 静态文件：前端站点（dist）
   .get('/*', ({ request, params }) => {
     const rel = params['*'] ?? ''
-    const base = path.join(contentRoot, 'wwwroot')
+    const base = path.join(contentRoot, 'dist')
     const target = safeJoin(base, rel === '' ? 'index.html' : rel)
     if (!target || !fs.existsSync(target) || !fs.statSync(target).isFile()) {
       return new Response('Not Found', { status: 404 })

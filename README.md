@@ -39,7 +39,7 @@ bun run build
 bun run start:server
 ```
 
-构建产物输出到 `server/wwwroot/`，默认监听 `http://localhost:5250`。首次运行前请修改 `server/appsettings.json`（或新建 `server/appsettingsLocal.json`）中的 `MasterKey` 与 `Jwt.SecretKey`，随后访问 `/#/sudo` 初始化管理员。
+构建产物输出到 `server/dist/`，默认监听 `http://localhost:5250`。首次运行前请修改 `server/appsettings.json`（或新建 `server/appsettings.local.json`）中的 `MasterKey` 与 `Jwt.SecretKey`，随后访问 `/#/sudo` 初始化管理员。
 
 - [开发指南](docs/develop.md)：环境要求、配置、前后端调试、数据目录与常用命令
 - [部署指南](docs/deploy.md)：Linux 部署、进程管理与 Nginx / WebSocket 配置

@@ -113,9 +113,9 @@ upload(userFile, userFileThumb, displayName, intro, type, signal?): Promise<bool
 
 ### 磁盘存储：`Services/Files/UserFileService.cs`
 
-- 根目录：`<ContentRoot>/Data/UserFiles`
+- 根目录：`<ContentRoot>/data/UserFiles`
 - **命名规则**：计算文件内容 MD5（小写十六进制），文件名 = `md5 + 原后缀(小写)`，
-  放入以 **md5 前两位**命名的一级子目录（如 `Data/UserFiles/ab/ab12cd….png`），
+  放入以 **md5 前两位**命名的一级子目录（如 `data/UserFiles/ab/ab12cd….png`），
   见 `UserFileService.cs:8-9`、`:47-50`。
   内容相同的文件直接复用，不重复写盘（去重）；数据库 `StoreName` 只存文件名，
   访问时由 md5 前两位推导子目录。
@@ -126,7 +126,7 @@ upload(userFile, userFileThumb, displayName, intro, type, signal?): Promise<bool
 
 ### 读取/下载
 
-无专用下载 API。`Data/UserFiles` 通过静态文件中间件直接挂载到 **`/userfile`**
+无专用下载 API。`data/UserFiles` 通过静态文件中间件直接挂载到 **`/userfile`**
 （`UserFileMapping.UseUserFiles`，`UserFileService.cs:155`，注册于 `FilesServices.cs:22`）：
 
 - 原文件 URL：`/userfile/{md5前两位}/{md5}.{ext}`
