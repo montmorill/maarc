@@ -69,3 +69,15 @@ server {
 ## 5. 初始化管理员
 
 首次启动后访问 `https://<域名>/#/sudo`，输入 `MasterKey` 初始化管理员账号，并妥善保存生成的密码。
+
+## 6. 反向代理到上游 AARC 主站（可选，实验性）
+
+如果希望 **MAARC web 前端** 使用 **上游 AARC 主站** 的后端（而不是本仓库的 `server/`），可以在同源下用 Nginx 同时托管 MAARC web 静态产物并把上游兼容路径反向代理到主站，示例配置见 [`docs/nginx-upstream-proxy.conf`](nginx-upstream-proxy.conf)。
+
+要点：
+
+- 构建静态产物：`bun run --filter @maarc/web build-here`，将 `web/dist/` 部署到 Nginx `root`。
+- 反代路径：`/api/`、`/sudo/`、`/dev/`、`/proxy/`、`/mini/`、`/save-svg/`、`/userfile/`、`/collab/snapshot`、`/chat`、`/collab`。
+- 开发环境也可先把 Vite 代理指向主站：`DEV_PROXY_TARGET=https://aarc.jowei19.com bun run dev:web`。
+- 主站没有 `/m/config`：可在 Nginx `root` 放一个 `m-config.json`（至少配置主站的 `turnstileSiteKey`），否则前端回退默认配置。
+- 当前已知限制：部分上游接口要求表单/query 格式而前端发送 JSON，`/chat`、`/collab` 的 WebSocket 协议也与当前客户端不兼容；直连上游前需先做这两项适配，否则只有兼容的只读接口可正常工作。

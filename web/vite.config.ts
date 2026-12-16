@@ -53,6 +53,18 @@ export default defineConfig(() => {
           target: devProxyTarget,
           changeOrigin: true,
           ws: true,
+        },
+        '/mini': {
+          target: devProxyTarget,
+          changeOrigin: true,
+        },
+        '/save-svg': {
+          target: devProxyTarget,
+          changeOrigin: true,
+        },
+        '/userfile': {
+          target: devProxyTarget,
+          changeOrigin: true,
         }
       }
     },
