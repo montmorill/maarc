@@ -17,12 +17,12 @@ bun run build
 
 ## 2. 生产配置
 
-不要直接修改并提交 `server/appsettings.json`，建议新建 `server/appsettings.local.json` 覆盖生产配置（已被 git 忽略）。至少修改：
+不要直接修改并提交 `server/config.yaml`，建议新建 `server/config.local.yaml` 覆盖生产配置（已被 git 忽略，与默认配置深度合并）。至少修改 `server:` 段中的：
 
 - `MasterKey`：管理操作主密码
 - `Jwt.SecretKey`：JWT 签名密钥
 
-如由 Nginx 终止 HTTPS，请保持 `HttpsRedirection.Enabled` 为 `false`；如需后端自行重定向，可按需开启并设置端口。其他配置（SMTP、Turnstile、注册策略等）见 `server/appsettings.json` 内注释。
+如由 Nginx 终止 HTTPS，请保持 `server.HttpsRedirection.Enabled` 为 `false`；如需后端自行重定向，可按需开启并设置端口。其他配置（SMTP、Turnstile、注册策略、站点公开配置 `site:` 段等）见 `server/config.yaml` 内注释。
 
 ## 3. 运行服务
 

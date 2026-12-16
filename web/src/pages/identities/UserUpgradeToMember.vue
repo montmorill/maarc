@@ -2,7 +2,6 @@
 import { useApiStore } from '@/app/com/apiStore';
 import { useUniqueComponentsStore } from '@maarc/core/app/globalStores/uniqueComponents';
 import { useUserInfoStore } from '@/app/globalStores/userInfo';
-import { guideInfo } from '@maarc/core/app/guideInfo';
 import { useRouter, useRoute, RouterLink } from 'vue-router';
 import { computed } from 'vue';
 import { clientDownloadName, forkMaarcName } from '@/pages/etc/routes/routesNames';
@@ -102,7 +101,6 @@ async function upgradeToMember() {
                 <div class="rule">
                     没有邮箱？请试试使用<a href="https://mail.qq.com">QQ邮箱</a>，每个QQ号自带QQ邮箱😀
                 </div>
-                <div class="rule" v-if="guideInfo.findHelp">如果无法接收到邮件，或遇到其他问题：{{ guideInfo.findHelp }}</div>
             </div>
             <button
                 class="upgrade-btn"

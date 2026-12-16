@@ -5,19 +5,12 @@ import { createEdenClient } from './com/edenClient'
 const publicEden = createEdenClient()
 
 /**
- * 站点公开配置：启动时从后端 GET /maarc/config 拉取（数据源为 server/site.yaml 与 appsettings.json）。
+ * 站点公开配置：启动时从后端 GET /maarc/config 拉取（数据源为 server/config.yaml）。
  * 拉取在 main.ts 挂载应用前完成，因此各组件可在 setup / 渲染阶段直接通过 getSiteConfig() 同步读取。
- * 后端不可用（如纯前端调试）时退回默认值，默认值与 server/site.yaml 保持一致。
+ * 后端不可用（如纯前端调试）时退回默认值，默认值与 server/config.yaml 的 site 段保持一致。
  */
 export const defaultSiteConfig: PublicSiteConfig = {
-    welcome: '',
-    hotSearch: '',
     railChess: '',
-    guideResetPassword: '请联系管理员重置',
-    guideFindHelp: '',
-    guideExtra: '',
-    adsTextLess: '',
-    adsTextMore: '',
     showAccountPasswordLogin: true,
     registerEnabled: true,
     registerRequireUserType: 0,

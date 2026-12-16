@@ -1,34 +1,14 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import Schema from 'schemastery'
-import { contentRoot, deepMerge, getConfig } from './config'
+import { getConfig, getConfigRoot } from './config'
 
 /**
- * 站点配置（site.yaml / site.local.yaml）。
+ * 站点配置（config.yaml 的 site 段，可被 config.local.yaml 的 site 段覆盖）。
  * 这些配置属于运行时站点内容与开关，由后端读取并通过 GET /maarc/config 下发给前端和客户端；
  * 修改后无需重新构建前端（服务端会缓存，重启服务后生效）。
  */
 export interface SiteConfig {
-  /** 首页欢迎语 */
-  welcome: string
-  /** 首页推荐搜索：'*' 使用内置城市列表，或逗号分隔的自定义词 */
-  hotSearch: string
   /** 轨交棋实例地址，留空则不显示导出入口 */
   railChess: string
-  guide: {
-    /** 密码错误/重置处提示文案 */
-    resetPassword: string
-    /** 寻求帮助联系方式 */
-    findHelp: string
-    /** 附加信息（可含 HTML） */
-    extra: string
-  }
-  ads: {
-    /** 导出图片水印文案（少） */
-    textLess: string
-    /** 导出图片水印文案（多） */
-    textMore: string
-  }
   login: {
     /** 是否显示账号密码登录/注册控件 */
     showAccountPassword: boolean
@@ -44,18 +24,7 @@ export interface SiteConfig {
 }
 
 export const SiteConfigSchema = Schema.object({
-  welcome: Schema.string().default('').description('首页欢迎语'),
-  hotSearch: Schema.string().default('').description('首页推荐搜索'),
   railChess: Schema.string().default('').description('轨交棋实例地址'),
-  guide: Schema.object({
-    resetPassword: Schema.string().default('请联系管理员重置').description('重置密码提示'),
-    findHelp: Schema.string().default('').description('寻求帮助联系方式'),
-    extra: Schema.string().default('').description('附加信息（可含 HTML）'),
-  }).description('指引文案'),
-  ads: Schema.object({
-    textLess: Schema.string().default('').description('导出图片水印（少）'),
-    textMore: Schema.string().default('').description('导出图片水印（多）'),
-  }).description('导出图片水印'),
   login: Schema.object({
     showAccountPassword: Schema.boolean().default(true).description('是否显示账号密码登录'),
   }).description('登录相关'),
@@ -66,42 +35,23 @@ export const SiteConfigSchema = Schema.object({
   logMainCvsRendering: Schema.boolean().default(false).description('主画布渲染耗时日志开关'),
 })
 
-function loadYamlFile(name: string): any {
-  const p = path.resolve(contentRoot, name)
-  if (!fs.existsSync(p)) return {}
-  const text = fs.readFileSync(p, 'utf8')
-  const parsed = Bun.YAML.parse(text)
-  if (parsed == null) return {}
-  if (typeof parsed !== 'object' || Array.isArray(parsed)) {
-    throw new Error(`${name} 顶层必须是对象`)
-  }
-  return parsed
-}
-
 let cachedSiteConfig: SiteConfig | undefined
 
-/** 读取并校验站点配置（site.yaml 为基础，site.local.yaml 覆盖） */
+/** 读取并校验 config.yaml 的 site 段（config.local.yaml 可覆盖） */
 export function getSiteConfig(): SiteConfig {
   if (cachedSiteConfig) return cachedSiteConfig
   try {
-    const raw = deepMerge(loadYamlFile('site.yaml'), loadYamlFile('site.local.yaml'))
+    const raw = getConfigRoot()?.site ?? {}
     cachedSiteConfig = SiteConfigSchema(raw) as SiteConfig
   } catch (e) {
-    throw new Error(`站点配置（site.yaml / site.local.yaml）有误：${e instanceof Error ? e.message : String(e)}`)
+    throw new Error(`config.yaml 的 site 配置有误：${e instanceof Error ? e.message : String(e)}`)
   }
   return cachedSiteConfig
 }
 
 /** 通过 GET /maarc/config 下发给客户端的公开站点配置 */
 export interface PublicSiteConfig {
-  welcome: string
-  hotSearch: string
   railChess: string
-  guideResetPassword: string
-  guideFindHelp: string
-  guideExtra: string
-  adsTextLess: string
-  adsTextMore: string
   showAccountPasswordLogin: boolean
   registerEnabled: boolean
   registerRequireUserType: number
@@ -112,21 +62,14 @@ export interface PublicSiteConfig {
 }
 
 /**
- * 汇总 site.yaml 与后端 appsettings.json 中与前端展示相关的配置，
+ * 汇总 config.yaml 的 site 段与 server 段中与前端展示相关的配置，
  * 避免前后端两份配置不一致（注册开关、Turnstile SiteKey 等）。
  */
 export function getPublicSiteConfig(): PublicSiteConfig {
   const site = getSiteConfig()
   const cfg = getConfig()
   return {
-    welcome: site.welcome,
-    hotSearch: site.hotSearch,
     railChess: site.railChess,
-    guideResetPassword: site.guide.resetPassword,
-    guideFindHelp: site.guide.findHelp,
-    guideExtra: site.guide.extra,
-    adsTextLess: site.ads.textLess,
-    adsTextMore: site.ads.textMore,
     showAccountPasswordLogin: site.login.showAccountPassword,
     registerEnabled: cfg.Register?.Enabled ?? true,
     registerRequireUserType: cfg.Register?.RequireUserType ?? 0,

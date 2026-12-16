@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { guideInfo } from '@maarc/core/app/guideInfo';
 import { onMounted, ref } from 'vue';
 
 const githubUrl = 'https://github.com/montmorill/maarc'
@@ -41,9 +40,6 @@ onMounted(()=>window.setTimeout(()=>{show.value = true}, 10))
             </div>
         </section>
 
-        <footer class="footer">
-            <p>开发/部署遇到问题：{{ guideInfo.findHelp }}</p>
-        </footer>
     </div>
 </template>
 

@@ -7,7 +7,6 @@ import { useEnteredCanvasFromStore } from '@/app/globalStores/enteredCanvasFrom'
 import { useUniqueComponentsStore } from '@maarc/core/app/globalStores/uniqueComponents';
 import { useRouter } from 'vue-router';
 import { useSavesRoutesJump } from './routes/routesJump';
-import { guideInfo } from '@maarc/core/app/guideInfo';
 import folderIcon from '@/assets/ui/folder.svg';
 import SaveList from './components/SaveList.vue';
 import { WithIntroShow } from '@/utils/type/WithIntroShow';
@@ -111,9 +110,6 @@ onMounted(async () => {
         </button>
     </div>
 
-    <div v-if="guideInfo.findHelp" style="color: var(--md-sys-color-on-surface-variant); font-size: 14px; text-align: center; margin-top: 10px;">
-        遇到问题：{{ guideInfo.findHelp }}
-    </div>
 </template>
 
 <style scoped>

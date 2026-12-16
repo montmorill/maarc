@@ -2,7 +2,6 @@
 import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { storeToRefs } from 'pinia';
-import { guideInfo } from '@maarc/core/app/guideInfo';
 import { useUserInfoStore } from '@/app/globalStores/userInfo';
 import { useApiStore } from '@/app/com/apiStore';
 import { useUniqueComponentsStore } from '@maarc/core/app/globalStores/uniqueComponents';
@@ -33,7 +32,7 @@ const { isIPhoneOrIPad } = useBrowserInfoStore()
 const userName = ref<string>("")
 const password = ref<string>("")
 const setExpire = ref<boolean>(false);
-const failedGuide = ref<string>();
+const failedGuide = ref<boolean>(false);
 const userInfoStore = useUserInfoStore()
 const { userInfo } = storeToRefs(userInfoStore)
 const api = useApiStore()
@@ -60,8 +59,7 @@ async function Login(){
             router.push("/")
         }
     }else{
-        const way = guideInfo.resetPassword || "请联系管理员重置"
-        failedGuide.value = "如果忘记密码，" + way
+        failedGuide.value = true
     }
 };
 async function Logout() {

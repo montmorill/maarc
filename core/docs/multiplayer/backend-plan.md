@@ -337,7 +337,7 @@ public class CollabSnapshotResult
 - **SignalR 消息上限**：默认 `MaximumReceiveMessageSize = 32KB` 放不下 256KB 的 patch，须在 `AddSignalR(o => ...)` 中调大（建议 512 KB，为 JSON 包装膨胀留余量）；快照走 HTTP 不受此限，但快照上传 endpoint 需自身的 body 大小上限（如 8 MB）与频率限制
 - **房间规模**：每房间成员上限（如 10 人），超限拒绝加入
 - **房主断网宽限期**（2026-09 修订，§7.1）：房主断连后房间保留的时长，超时视同主动关房。集中到 `CollabOptions.OwnerOfflineGraceSeconds`（建议默认 30 秒）；定时器可用 `Task.Delay` + 取消令牌或轮询 `LastActiveAt`，到点校验房主连接确未恢复再关房
-- 所有限制值集中到 `CollabOptions`（可由 `appsettings.json` 覆盖，默认硬编码）
+- 所有限制值集中到 `CollabOptions`（可由 `config.yaml` 的 `server.Collab` 覆盖，默认硬编码）
 
 ## 12. 实现步骤
 

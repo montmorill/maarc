@@ -227,13 +227,6 @@ export const exportImageConfigSchema = objectField({
         default: 1,
         when: (_value, _parent, root) => root?.fileFormat !== 'png' && root?.fileFormat !== 'svg',
     }),
-    ads: selectField('宣传水印', [
-        { value: 'no', label: '无' },
-        { value: 'less', label: '简略' },
-        { value: 'more', label: '详细' },
-    ], {
-        default: 'no',
-    }),
 }, { label: '导出图片设置' })
 
 /** 导出本地配置整体结构描述（便于检视字段/默认值，不直接渲染成单一表单） */
@@ -262,11 +255,6 @@ export const exportLocalConfigSchema = objectField({
         { value: 'max', label: '上限' },
         { value: 'exact', label: '指定' },
     ], { default: 'max' }),
-    ads: selectField('宣传水印', [
-        { value: 'no', label: '无' },
-        { value: 'less', label: '简略' },
-        { value: 'more', label: '详细' },
-    ], { default: 'no' }),
     watermark: exportWatermarkSchema,
     accentuation: exportAccentuationSchema,
     time: exportTimeSchema,

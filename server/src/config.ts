@@ -49,47 +49,6 @@ export interface AppConfig {
   [key: string]: any
 }
 
-/** 去掉 JSONC 中的注释与尾逗号（保持字符串内容不变） */
-export function parseJsonc(text: string): any {
-  let out = ''
-  let inString = false
-  let quote = ''
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i]
-    const next = text[i + 1]
-    if (inString) {
-      out += ch
-      if (ch === '\\') {
-        out += next ?? ''
-        i++
-      } else if (ch === quote) {
-        inString = false
-      }
-      continue
-    }
-    if (ch === '"' || ch === "'") {
-      inString = true
-      quote = ch
-      out += ch
-      continue
-    }
-    if (ch === '/' && next === '/') {
-      while (i < text.length && text[i] !== '\n') i++
-      out += '\n'
-      continue
-    }
-    if (ch === '/' && next === '*') {
-      i += 2
-      while (i < text.length && !(text[i] === '*' && text[i + 1] === '/')) i++
-      i++
-      continue
-    }
-    out += ch
-  }
-  out = out.replace(/,(\s*[}\]])/g, '$1')
-  return JSON.parse(out)
-}
-
 export function deepMerge(base: any, override: any): any {
   if (override === undefined) return base
   if (base === null || override === null) return override
@@ -104,18 +63,32 @@ export function deepMerge(base: any, override: any): any {
 
 export const contentRoot = process.env.MAARC_CONTENT_ROOT || process.cwd()
 
-function loadConfigFile(name: string): any {
+function loadYamlFile(name: string): any {
   const p = path.resolve(contentRoot, name)
   if (!fs.existsSync(p)) return {}
-  return parseJsonc(fs.readFileSync(p, 'utf8'))
+  const parsed = Bun.YAML.parse(fs.readFileSync(p, 'utf8'))
+  if (parsed == null) return {}
+  if (typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error(`${name} 顶层必须是对象`)
+  }
+  return parsed
+}
+
+let cachedRootConfig: any
+/** 读取 config.yaml + config.local.yaml 合并后的完整配置（含 server/site 两段） */
+export function getConfigRoot(): any {
+  if (cachedRootConfig) return cachedRootConfig
+  cachedRootConfig = deepMerge(loadYamlFile('config.yaml'), loadYamlFile('config.local.yaml'))
+  return cachedRootConfig
 }
 
 let cachedConfig: AppConfig | undefined
+/** 后端服务配置（config.yaml 的 server 段） */
 export function getConfig(): AppConfig {
   if (cachedConfig) return cachedConfig
-  const base = loadConfigFile('appsettings.json')
-  const local = loadConfigFile('appsettings.local.json')
-  cachedConfig = deepMerge(base, local) as AppConfig
+  const root = getConfigRoot()
+  const server = root?.server
+  cachedConfig = (server && typeof server === 'object' ? server : {}) as AppConfig
   return cachedConfig
 }
 

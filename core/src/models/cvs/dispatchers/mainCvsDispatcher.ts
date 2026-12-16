@@ -13,8 +13,7 @@ import { useConfigStore } from "@maarc/core/models/stores/configStore";
 import { timestampMS } from "@maarc/core/utils/timeUtils/timestamp";
 import { useTimeSpanClock } from "@maarc/core/utils/timeUtils/timeSpanClock";
 import { CvsContext, CvsBlock } from "../common/cvsContext";
-import { useAdsCvsWorker } from "../workers/adsCvsWorker";
-import { AdsRenderType, ExportGridLayer, ExportGridLevel } from "@maarc/core/app/localConfig/exportLocalConfig";
+import { ExportGridLayer, ExportGridLevel } from "@maarc/core/app/localConfig/exportLocalConfig";
 import { usePointLinkStore } from "@maarc/core/models/stores/pointLinkStore";
 import { usePointLinkCvsWorker } from "../workers/pointLinkCvsWorker";
 import { useWatermarkCvsWorker } from "../workers/watermarkCvsWorker";
@@ -37,8 +36,6 @@ export interface MainCvsRenderingOptions{
     suppressRenderedCallback?: boolean
     /** 指定画布上下文 */
     ctx?: CvsContext
-    /** 广告水印 (no/less/more) */
-    withAds?: AdsRenderType
     /** 背景参考图 */
     withBgRefImage?: boolean
     /** 导出网格线 (none/under/over) */
@@ -63,7 +60,6 @@ export const useMainCvsDispatcher = defineStore('mainCvsDispatcher', ()=>{
     const { renderAllTerrainSmooth } = useTerrainSmoothCvsWorker()
     const { renderAllTextTags } = useTextTagCvsWorker()
     const { renderAllLinks } = usePointLinkCvsWorker()
-    const { renderAds } = useAdsCvsWorker()
     const { renderWatermark } = useWatermarkCvsWorker()
     const { renderBgRefImage } = useBgRefImageCvsWorker()
     const { renderGrid } = useGridCvsWorker()
@@ -143,10 +139,6 @@ export const useMainCvsDispatcher = defineStore('mainCvsDispatcher', ()=>{
         tic('站名')
         renderAllTextTags(ctx, 'notSunken')
         toc('标签')
-        
-        if(options.withAds){
-            renderAds(ctx, options.withAds)
-        }
         if(forExport && options.withGridLayer === 'over'){
             renderGridForExport(ctx, options.withGridLevel)
         }
@@ -164,7 +156,7 @@ export const useMainCvsDispatcher = defineStore('mainCvsDispatcher', ()=>{
         if(!suppressRenderedCallback)
             notifyMainCvsRendered()
     }
-    async function renderMainCvsToSvgBlob(options?: Pick<MainCvsRenderingOptions, 'withAds' | 'withBgRefImage' | 'withGridLayer' | 'withGridLevel'>):Promise<Blob>{
+    async function renderMainCvsToSvgBlob(options?: Pick<MainCvsRenderingOptions, 'withBgRefImage' | 'withGridLayer' | 'withGridLevel'>):Promise<Blob>{
         const cvsWidth = saveStore.cvsWidth
         const cvsHeight = saveStore.cvsHeight
         const svgCtx = new SvgCanvasContext({ width: cvsWidth, height: cvsHeight })
@@ -176,7 +168,6 @@ export const useMainCvsDispatcher = defineStore('mainCvsDispatcher', ()=>{
                 movedStaNames: [],
                 suppressRenderedCallback: true,
                 ctx,
-                withAds: options?.withAds ?? 'no',
                 withBgRefImage: options?.withBgRefImage ?? false,
                 withGridLayer: options?.withGridLayer ?? 'none',
                 withGridLevel: options?.withGridLevel

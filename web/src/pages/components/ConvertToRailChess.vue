@@ -79,7 +79,7 @@ defineExpose({extend})
         <button @click="uploadToRailChess" class="upload-btn">上传存档并跳转</button>
     </template>
     <div v-else class="smallNoteVital">
-        请在站点配置（site.yaml）中配置轨交棋实例域名
+        请在站点配置（config.yaml 的 site 段）中配置轨交棋实例域名
     </div>
 </SideBar>
 </template>

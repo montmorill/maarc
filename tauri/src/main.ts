@@ -13,11 +13,6 @@ import { apiUrlBase } from './appConfig'
 import { eden } from './edenClient'
 
 interface CoreSiteConfig {
-    guideResetPassword?: string
-    guideFindHelp?: string
-    guideExtra?: string
-    adsTextLess?: string
-    adsTextMore?: string
     logMainCvsRendering?: boolean
 }
 
@@ -28,7 +23,8 @@ async function fetchCoreSiteConfig(): Promise<CoreSiteConfig> {
     try {
         const res = await eden.maarc.config.get({ fetch: { signal: controller.signal } })
         if (res.error || !res.data) return {}
-        return res.data
+        if (typeof res.data !== 'object') return {}
+        return res.data as CoreSiteConfig
     } catch (e) {
         console.warn('[siteConfig] 无法获取站点配置，使用默认值：', e)
         return {}
@@ -43,11 +39,6 @@ async function bootstrap() {
     // 把宿主环境变量与站点配置注入 core（core 不直接读 import.meta.env）
     configureCore({
         apiUrlBase,
-        guideResetPassword: site.guideResetPassword,
-        guideFindHelp: site.guideFindHelp,
-        guideExtra: site.guideExtra,
-        adsTextLess: site.adsTextLess,
-        adsTextMore: site.adsTextMore,
         logMainCvsRendering: site.logMainCvsRendering === true
     })
 

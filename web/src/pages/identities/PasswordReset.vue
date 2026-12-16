@@ -4,12 +4,10 @@ import { useUniqueComponentsStore } from '@maarc/core/app/globalStores/uniqueCom
 import Notice from '@maarc/core/components/common/Notice.vue';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useIdentitiesRoutesJump } from './routes/routesJump';
-import { getSiteConfig } from '@/app/siteConfig';
 
 const api = useApiStore()
 const { showPop } = useUniqueComponentsStore()
 const { loginRouteJump } = useIdentitiesRoutesJump()
-const contact = getSiteConfig().guideResetPassword || "请联系管理员"
 
 const email = ref<string>("");
 const answer = ref<string>("");
@@ -133,7 +131,7 @@ onUnmounted(() => {
         <h1>忘记密码</h1>
         <Notice :type="'info'" :title="'说明'">
             输入已绑定的邮箱和密码重置问题的答案，验证通过后系统将发送重置验证码到邮箱<br/>
-            未绑定邮箱或未设置重置问答的账号无法自助重置，如果无法重置，或遇到其他问题，{{ contact }}
+            未绑定邮箱或未设置重置问答的账号无法自助重置。
         </Notice>
         <div class="form">
             <div class="row">

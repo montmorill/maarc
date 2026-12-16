@@ -50,7 +50,7 @@ core 不直接持有以下能力，全部由宿主提供。下列"web 实现"均
 
 ### 三、运行配置与构建期环境（宿主）
 
-- **运行配置**：core 不读 `import.meta.env`，所需配置由宿主在启动早期调用 `configureCore(config: CoreConfig)`（`app/coreConfig.ts`）注入，core 内经 `getCoreConfig()` 读取：`apiUrlBase`（代理转换/云端SVG分享链接）、`guideResetPassword`/`guideFindHelp`/`guideExtra`（指引文案）、`logMainCvsRendering`（渲染耗时日志）、`adsTextLess`/`adsTextMore`（导出图片水印文案）。未注入的项按 undefined/false 处理。web：`src/main.ts` 启动时先拉取后端 `/maarc/config`（来源 `server/site.yaml` + `appsettings.json`）并注入（web 与后端同源，`apiUrlBase` 留空走相对路径）；tauri：`src/main.ts` 同样拉取 `/maarc/config`，并注入 `apiUrlBase`（由 `tauri/vite.config.ts` 注入），拉取失败时其余项留空
+- **运行配置**：core 不读 `import.meta.env`，所需配置由宿主在启动早期调用 `configureCore(config: CoreConfig)`（`app/coreConfig.ts`）注入，core 内经 `getCoreConfig()` 读取：`apiUrlBase`（代理转换/云端SVG分享链接）、`logMainCvsRendering`（渲染耗时日志）。未注入的项按 undefined/false 处理。web：`src/main.ts` 启动时先拉取后端 `/maarc/config`（来源 `server/config.yaml`）并注入（web 与后端同源，`apiUrlBase` 留空走相对路径）；tauri：`src/main.ts` 同样拉取 `/maarc/config`，并注入 `apiUrlBase`（由 `tauri/vite.config.ts` 注入），拉取失败时其余项留空
 - **全局样式**：core 自带 `src/styles/global.css`（base 元素样式 + `.sqrBtn` / `.withShadow` / `.statusDisplay` 等全局 class + `configSection` / `options` / `arrangableList` / `bangPanel` 四份 partial），**宿主必须全局引入一次**，否则 core 组件会静默变形。web：`src/styles/styles.css` 顶部 `@import '@maarc/core/styles/global.css'`（经包 `exports` 通配解析，由宿主 vite 编译）
 - **第三方组件全局 CSS**：core 组件使用 `@aurouscia/au-color-picker` 但不引入其样式表，由宿主加载。web：`main.ts:6` `import '@aurouscia/au-color-picker/style.css'`
 - **静态资源打包**：core 内以模块形式 import `@maarc/core/assets/ui/*.svg`，需宿主打包器支持静态资源 import（vite 默认支持）。

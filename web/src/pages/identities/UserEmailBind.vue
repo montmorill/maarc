@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useApiStore } from '@/app/com/apiStore';
 import { useUniqueComponentsStore } from '@maarc/core/app/globalStores/uniqueComponents';
-import { guideInfo } from '@maarc/core/app/guideInfo';
 import Notice from '@maarc/core/components/common/Notice.vue';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -134,7 +133,6 @@ onUnmounted(() => {
         </div>
         <Notice v-if="codeRequested" :type="'info'" :title="'提示'">
             如果确认邮箱正确但收不到邮件，请耐心等待一段时间。验证码不会过期，同一邮箱+验证码在数小时后仍能通过验证。
-            <div v-if="guideInfo.findHelp">如果遇到问题：{{ guideInfo.findHelp }}</div>
         </Notice>
     </div>
 </template>

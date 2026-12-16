@@ -18,7 +18,6 @@ export async function renderAndUploadCloudSvg(saveId: number): Promise<boolean> 
     const mainCvsDispatcher = useMainCvsDispatcher()
     try {
         const svgBlob = await mainCvsDispatcher.renderMainCvsToSvgBlob({
-            withAds: 'no',
             withBgRefImage: false,
             withGridLayer: 'none'
         })

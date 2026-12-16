@@ -37,7 +37,7 @@ const { showPop } = useUniqueComponentsStore()
 const renderOptionsStore = useRenderOptionsStore()
 const exportLocalConfig = useExportLocalConfigStore()
 const { 
-    fileNameStyle, fileFormat, fileQuality, pixelRestrict, pixelRestrictMode, ads, bgRefImage, animationMini, miniImage, grid
+    fileNameStyle, fileFormat, fileQuality, pixelRestrict, pixelRestrictMode, bgRefImage, animationMini, miniImage, grid
 } = storeToRefs(exportLocalConfig)
 
 // 使用 composables
@@ -78,7 +78,6 @@ const {
 
 async function renderMainCvsToSvgBlob(): Promise<Blob | null> {
     return await mainCvsDispatcher.renderMainCvsToSvgBlob({
-        withAds: ads.value,
         withBgRefImage: bgRefImage.value,
         withGridLayer: grid.value.layer,
         withGridLevel: grid.value.level
@@ -97,7 +96,6 @@ async function renderMainCvsToBlob(): Promise<Blob | null> {
         movedStaNames:[],
         suppressRenderedCallback:true,
         ctx,
-        withAds: ads.value,
         withBgRefImage: bgRefImage.value,
         withGridLayer: grid.value.layer,
         withGridLevel: grid.value.level
@@ -297,12 +295,6 @@ function getExportRenderSize():{scale:number, cvsWidth:number, cvsHeight:number}
     }
 }
 
-watch(ads, ()=>{
-    if(ads.value && ads.value !== 'no'){
-        showPop('感谢支持', 'success')
-    }
-})
-
 defineExpose({
     comeOut: ()=>{sidebar.value?.extend()},
     fold: ()=>{sidebar.value?.fold()}
@@ -395,14 +387,6 @@ const showFileFormatPrompt = ref(false)
                     <input v-model.number="fileQuality" type="range" :min="0" :max="1" :step="0.01"/>
                     <div class="rangeDisplay">{{ fileQuality?.toFixed(2) }}</div>
                 </div>
-            </div>
-            <div class="configItem">
-                <div class="itemName">宣传水印</div>
-                <select v-model="ads">
-                    <option :value="'no'">无</option>
-                    <option :value="'less'">简略</option>
-                    <option :value="'more'">详细</option>
-                </select>
             </div>
             <button @click="downloadMainCvsAsImage" class="ok">导出为图片</button>
             <button @click="downloadMiniatureCvsAsImage" class="minor">导出为略缩图</button>

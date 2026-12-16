@@ -17,12 +17,7 @@ async function bootstrap() {
 
     // 把站点配置注入 core（core 不直接读 import.meta.env）；web 与后端同源，apiUrlBase 留空使用相对路径
     configureCore({
-        guideResetPassword: site.guideResetPassword,
-        guideFindHelp: site.guideFindHelp,
-        guideExtra: site.guideExtra,
-        logMainCvsRendering: site.logMainCvsRendering,
-        adsTextLess: site.adsTextLess,
-        adsTextMore: site.adsTextMore
+        logMainCvsRendering: site.logMainCvsRendering
     })
 
     const pinia = createPinia().use(piniaPluginPersistedstate)

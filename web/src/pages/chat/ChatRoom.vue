@@ -5,7 +5,6 @@ import { useUserInfoStore } from '@/app/globalStores/userInfo'
 import { useApiStore } from '@/app/com/apiStore'
 import { useUniqueComponentsStore } from '@maarc/core/app/globalStores/uniqueComponents'
 import { UserType } from '@/app/com/apiTypes'
-import { guideInfo } from '@maarc/core/app/guideInfo'
 import { useChatMsgsReadStore } from '@/app/globalStores/chatMsgsReadStore'
 import SideBar from '@maarc/core/components/common/SideBar.vue'
 import KickingSidebar from './KickingSidebar.vue'
@@ -19,7 +18,6 @@ import {
 } from './consts'
 import { computed, nextTick, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue'
 import { HubConnectionState } from '@microsoft/signalr'
-import Notice from '@maarc/core/components/common/Notice.vue'
 import Prompt from '@maarc/core/components/common/Prompt.vue'
 
 const props = defineProps<{
@@ -378,9 +376,6 @@ onUnmounted(async () => {
             <div class="disabledTip">启用后方可发送消息和请出挂机者</div>
             <button v-if="isOwner" class="enableBtn" @click="tryEnable">启用</button>
             <div v-else class="contactTip">请联系存档所有者启用</div>
-            <Notice v-if="isOwner" :type="'info'">
-                如果遇到类似“丢消息”的问题，请反馈：{{ guideInfo.findHelp }}
-            </Notice>
         </div>
     </SideBar>
     <KickingSidebar v-if="effectiveEnabled" ref="kickingSidebar" :saveId="saveId" :isOwner="isOwner" />

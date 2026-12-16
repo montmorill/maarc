@@ -6,18 +6,8 @@
 export interface CoreConfig {
     /** API 基础 URL（代理转换、云端SVG分享链接用）；部分场景缺省时回退 window.location.origin */
     apiUrlBase?: string
-    /** 指引文案：重置密码方式 */
-    guideResetPassword?: string
-    /** 指引文案：求助/反馈渠道 */
-    guideFindHelp?: string
-    /** 指引文案：附加信息（可含 HTML） */
-    guideExtra?: string
     /** 主画布渲染耗时日志开关 */
     logMainCvsRendering?: boolean
-    /** 导出图片广告水印文案（少） */
-    adsTextLess?: string
-    /** 导出图片广告水印文案（多） */
-    adsTextMore?: string
 }
 
 let coreConfig: CoreConfig = {}

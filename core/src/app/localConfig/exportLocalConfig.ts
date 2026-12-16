@@ -3,7 +3,6 @@ import { ref } from "vue";
 import { localConfigKeyPrefix } from "./common/keyPrefix";
 
 export type ExportFileNameStyle = 'plain'|'date'|'dateTime'|'lineCount'
-export type AdsRenderType = 'no'|'less'|'more'
 export type ExportGridLayer = 'none'|'under'|'over'
 export type ExportGridLevel = 1|2|3|4|5
 export interface ExportWatermarkLocalConfig{
@@ -50,7 +49,6 @@ export const useExportLocalConfigStore = defineStore('exportLocalConfig',()=>{
     const fileQuality = ref(1)
     const pixelRestrict = ref<string|number>('')
     const pixelRestrictMode = ref<'max'|'exact'>('max')
-    const ads = ref<AdsRenderType>('no')
 
     const watermark = ref<ExportWatermarkLocalConfig>(waterMarkDefault())
     function waterMarkDefault():ExportWatermarkLocalConfig{
@@ -104,7 +102,6 @@ export const useExportLocalConfigStore = defineStore('exportLocalConfig',()=>{
         fileQuality,
         pixelRestrict,
         pixelRestrictMode,
-        ads,
         watermark,
         watermarkReset,
         waterMarkDefault,
