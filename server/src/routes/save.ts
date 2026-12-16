@@ -1,3 +1,6 @@
+// 注意：本文件中的 /api/*、/sudo/*、/dev/*、/collab/snapshot、/proxy/* 等路由属于上游 AARC 兼容接口，
+// 路径、HTTP 方法与响应结构已冻结（清单见 src/compat/upstreamRoutes.ts，由 tests/upstreamCompat.test.ts 校验）。
+// 本项目新增接口请使用 /m/* 等独立前缀，不要挂到冻结路径下。
 import fs from 'node:fs'
 import { Elysia } from 'elysia'
 import { gunzipSync } from 'node:zlib'

@@ -36,7 +36,7 @@ bun install
 
 ### 站点配置（运行时）
 
-站点内容与运行时开关统一写在 `server/site.yaml`（由 schemastery schema 校验），后端启动时读取并通过 `GET /api/config` 下发给 web 前端与 tauri 客户端，**修改后无需重新构建前端**（重启后端生效）：
+站点内容与运行时开关统一写在 `server/site.yaml`（由 schemastery schema 校验），后端启动时读取并通过 `GET /m/config` 下发给 web 前端与 tauri 客户端，**修改后无需重新构建前端**（重启后端生效）：
 
 - 首页：`welcome`、`hotSearch`、`railChess`
 - 文案与水印：`guide.*`、`ads.*`
@@ -63,6 +63,14 @@ bun install
 - tauri 的后端地址在 `tauri/vite.config.ts` 中配置（开发默认 `http://localhost:5250`，生产构建必须通过环境变量 `MAARC_API_URL` 指定），通过 Vite `define` 注入为 `__API_URL_BASE__`（见 `tauri/src/appConfig.ts`；安卓 release 必须为 https）。
 
 ## 开发调试
+
+### 一键启动（后端 + Web）
+
+```sh
+bun dev                # 并行启动 @maarc/server 与 @maarc/web
+```
+
+也可以按下文分别启动。
 
 ### 后端
 
@@ -130,6 +138,12 @@ bun run --filter @maarc/web build-here         # 输出到 web/dist/
 - OpenAPI JSON：`/swagger/v1/swagger.json`
 - 聊天 WebSocket：`/chat`
 - 协作 WebSocket：`/collab`（HTTP 快照接口：`/collab/snapshot`）
+
+### 上游 AARC 兼容接口（冻结）
+
+`/api/*`、`/sudo/*`、`/dev/*`、`/proxy/*`、`/collab/snapshot` 及 `/mini/*`、`/save-svg/*`、`/userfile/*` 与上游 AARC 的 HTTP 接口保持路径/方法/响应结构兼容，清单冻结在 `server/src/compat/upstreamRoutes.ts`，由 `server/src/tests/upstreamCompat.test.ts`（`bun test`）校验双向一致：删除、改动或在该路径下新增未登记接口都会导致测试失败。
+
+MAARC 自身新增的接口统一放在 **`/m/*`** 前缀下（如 `GET /m/config`），不要占用上述冻结命名空间。
 
 ## UI 与 Material Design
 

@@ -5,7 +5,7 @@ import { contentRoot, deepMerge, getConfig } from './config'
 
 /**
  * 站点配置（site.yaml / site.local.yaml）。
- * 这些配置属于运行时站点内容与开关，由后端读取并通过 GET /api/config 下发给前端和客户端；
+ * 这些配置属于运行时站点内容与开关，由后端读取并通过 GET /m/config 下发给前端和客户端；
  * 修改后无需重新构建前端（服务端会缓存，重启服务后生效）。
  */
 export interface SiteConfig {
@@ -92,7 +92,7 @@ export function getSiteConfig(): SiteConfig {
   return cachedSiteConfig
 }
 
-/** 通过 GET /api/config 下发给客户端的公开站点配置 */
+/** 通过 GET /m/config 下发给客户端的公开站点配置 */
 export interface PublicSiteConfig {
   welcome: string
   hotSearch: string

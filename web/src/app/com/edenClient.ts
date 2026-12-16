@@ -8,7 +8,7 @@ export function resolveWebOrigin(): string {
 
 /**
  * 创建 Eden Treaty 客户端。
- * 传入 getToken 时自动为请求附带 JWT；不传则用于公开接口（如 /api/config、/api/clientApp/*）。
+ * 传入 getToken 时自动为请求附带 JWT；不传则用于公开接口（如 /m/config、/api/clientApp/*）。
  */
 export function createEdenClient(getToken?: () => string | null | undefined) {
   return treaty<App>(resolveWebOrigin(), {
