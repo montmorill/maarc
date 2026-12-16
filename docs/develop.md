@@ -55,7 +55,7 @@ bun run dev:server     # 开发模式，文件变更自动重启
 ### Web 前端
 
 ```sh
-bun run --filter @maarc/web dev
+bun run dev:web
 ```
 
 开发服务器默认运行在 `http://127.0.0.1:5173`，Vite 代理覆盖 `/api`、`/sudo`、`/chat`、`/collab`、`/proxy` 等路径并支持 WebSocket。
@@ -65,7 +65,7 @@ bun run --filter @maarc/web dev
 ### Tauri
 
 ```sh
-bun run --filter @maarc/tauri dev          # 浏览器开发模式（5174）
+bun run dev:tauri                          # 浏览器开发模式（5174）
 bun run --filter @maarc/tauri tauri:dev    # 桌面窗口开发
 bun run --filter @maarc/tauri gen:icons    # 生成桌面 / Android 图标
 ```
