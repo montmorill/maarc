@@ -2,6 +2,7 @@
 // 与本机 gitInfo（构建时的提交 ID）比对判断是否最新；下载页地址亦由此导出。
 import { getGitInfo } from '@maarc/core/utils/gitInfo/gitInfoGet'
 import { apiUrlBase } from './appConfig'
+import { eden } from './edenClient'
 
 export interface LatestArtifact {
     type: string
@@ -25,10 +26,10 @@ const clientType = /android/i.test(navigator.userAgent) ? 'apk' : 'exe'
 export async function checkForUpdate(): Promise<UpdateCheckResult> {
     let artifact: LatestArtifact
     try {
-        const res = await fetch(`${apiUrlBase}/api/clientApp/latest?type=${clientType}`)
-        if (!res.ok)
-            return { state: 'error', message: `服务器响应异常（HTTP ${res.status}）` }
-        artifact = await res.json()
+        const res = await eden.api.clientApp.latest.get({ query: { type: clientType } })
+        if (res.error || !res.data)
+            return { state: 'error', message: `服务器响应异常（HTTP ${res.status ?? 0}）` }
+        artifact = res.data
     } catch {
         return { state: 'error', message: `无法连接 ${apiUrlBase}` }
     }

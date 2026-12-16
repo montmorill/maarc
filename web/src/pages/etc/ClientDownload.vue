@@ -4,6 +4,7 @@ import copy from 'copy-to-clipboard'
 import { useUniqueComponentsStore } from '@maarc/core/app/globalStores/uniqueComponents'
 import { useBrowserInfoStore } from '@maarc/core/app/globalStores/browserInfo'
 import SolutionsCompare from '../components/SolutionsCompare.vue'
+import { createEdenClient } from '@/app/com/edenClient'
 
 interface ClientArtifact {
     type: string
@@ -74,17 +75,18 @@ const artifacts = ref<ClientArtifact[]>()
 const loadFailed = ref(false)
 
 const { isMobile } = useBrowserInfoStore()
+const publicEden = createEdenClient()
 
-onMounted(()=>{
-    fetch('/api/clientApp/info').then((res)=>{
-        if(!res.ok)
-            throw new Error(`HTTP ${res.status}`)
-        return res.json()
-    }).then((json)=>{
-        artifacts.value = json
-    }).catch(()=>{
+onMounted(async()=>{
+    try {
+        const res = await publicEden.api.clientApp.info.get()
+        if (res.error || !res.data)
+            throw res.error ?? new Error('客户端产物信息为空')
+        artifacts.value = res.data
+    } catch (e) {
+        console.error(e)
         loadFailed.value = true
-    })
+    }
 })
 
 function latestOf(type: string){

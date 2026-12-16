@@ -1,4 +1,8 @@
 import type { PublicSiteConfig } from '@maarc/server'
+import { createEdenClient } from './com/edenClient'
+
+/** 公开接口客户端（无需登录、不经过 pinia store，可在应用挂载前使用） */
+const publicEden = createEdenClient()
 
 /**
  * 站点公开配置：启动时从后端 GET /api/config 拉取（数据源为 server/site.yaml 与 appsettings.json）。
@@ -39,11 +43,10 @@ export async function loadSiteConfig(): Promise<void> {
     const controller = new AbortController()
     const timer = globalThis.setTimeout(() => controller.abort(), fetchTimeoutMs)
     try {
-        const res = await fetch('/api/config', { signal: controller.signal })
-        if (!res.ok)
-            throw new Error(`HTTP ${res.status}`)
-        const data = await res.json() as Partial<PublicSiteConfig>
-        current = { ...defaultSiteConfig, ...data }
+        const res = await publicEden.api.config.get({ fetch: { signal: controller.signal } })
+        if (res.error || !res.data)
+            throw res.error ?? new Error('站点配置为空')
+        current = { ...defaultSiteConfig, ...res.data }
     } catch (e) {
         console.warn('[siteConfig] 无法获取站点配置，使用默认值：', e)
     } finally {

@@ -10,6 +10,7 @@ import { isTauri } from '@tauri-apps/api/core'
 import { tauriFileSaver } from './fileSaver'
 import { saveStorage } from './saves/saveStorage'
 import { apiUrlBase } from './appConfig'
+import { eden } from './edenClient'
 
 interface CoreSiteConfig {
     guideResetPassword?: string
@@ -22,13 +23,12 @@ interface CoreSiteConfig {
 
 // 站点配置由后端运行时下发；离线或请求失败时保持与旧版一致的空配置
 async function fetchCoreSiteConfig(): Promise<CoreSiteConfig> {
-    const base = apiUrlBase.replace(/\/$/, '')
     const controller = new AbortController()
     const timer = globalThis.setTimeout(() => controller.abort(), 3000)
     try {
-        const res = await fetch(`${base}/api/config`, { signal: controller.signal })
-        if (!res.ok) return {}
-        return await res.json() as CoreSiteConfig
+        const res = await eden.api.config.get({ fetch: { signal: controller.signal } })
+        if (res.error || !res.data) return {}
+        return res.data
     } catch (e) {
         console.warn('[siteConfig] 无法获取站点配置，使用默认值：', e)
         return {}

@@ -28,7 +28,9 @@
   },
   "dependencies": {
     "@aurouscia/au-color-picker": "^2.2.0",
+    "@elysiajs/eden": "^1.4.9",
     "@maarc/core": "workspace:*",
+    "@maarc/server": "workspace:*",
     "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-dialog": "^2.9.0",
     "@tauri-apps/plugin-fs": "^2.8.0",

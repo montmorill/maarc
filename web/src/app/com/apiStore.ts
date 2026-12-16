@@ -1,5 +1,3 @@
-import { treaty } from '@elysiajs/eden'
-import type { App } from '@maarc/server'
 import { defineStore } from 'pinia'
 import { useUniqueComponentsStore } from '@maarc/core/app/globalStores/uniqueComponents'
 import { ref } from 'vue'
@@ -13,6 +11,7 @@ import {
   type UserFavoriteStatusDto, type UserFileDto, type UserHistoryDto, type UserUpdateRequest,
 } from './apiTypes'
 import type { AllFuncsReturnTypeOptional } from '@/utils/type/AllFuncsReturnTypeOptional'
+import { createEdenClient } from './edenClient'
 
 const jwtTokenStorageKeyLegacy = 'aarcAuthToken'
 const jwtTokenStorageKey = 'aarc-authToken'
@@ -68,14 +67,8 @@ export const useApiStore = defineStore('api', () => {
     return true
   }
 
-  // web 前端与后端同源部署，直接使用当前源
-  const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'http://localhost'
-
   /** Eden Treaty 客户端：通过 headers 回调动态注入 JWT */
-  const eden = treaty<App>(baseUrl, {
-    headers: () => (jwtToken.value ? { Authorization: `Bearer ${jwtToken.value}` } : {}),
-    parseDate: false,
-  })
+  const eden = createEdenClient(() => jwtToken.value)
 
   const { showPop, showWait } = useUniqueComponentsStore()
 
